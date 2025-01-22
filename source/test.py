@@ -13,7 +13,7 @@ html = """
     <title>Test document</title>
     <link rel="stylesheet" href="styles/styles.css">
     <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
-    <script src="JScode/code.js"></script>
+    <script src="code/code.js"></script>
 </head>
 <body>
     Test.py

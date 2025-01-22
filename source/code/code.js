@@ -60,5 +60,5 @@
 //     }
 // }
 alert("JS présent")
-element = document.getElementById("nojs")
-element.style.color = "rgb(240, 255, 255)"
+element = document.getElementById("noJS")
+element.styles.color = "rgb(240, 255, 255)"

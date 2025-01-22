@@ -6,6 +6,7 @@ html = """<!DOCTYPE html>
 <head>
 	<meta charset="UTF-8">
 	<title> Ma page </title>
+    <script src="source/code/code.js"></script>
 </head>
 <body>
 	<h1> Bienvenue</h1>
