@@ -1,7 +1,8 @@
 import cgi
 print("Content-type: text/html; charset=UTF-8\n")
 
-html = """<!DOCTYPE html>
+html = """
+<!DOCTYPE html>
 <html lang="fr">
 <head>
 	<meta charset="UTF-8">
@@ -18,6 +19,7 @@ html = """<!DOCTYPE html>
 		</p>
     </form>
 </body>
-</html>"""
+</html>
+"""
 
 print(html)
