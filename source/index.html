@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="code/index.js"></script>
+</head>
+<body>
+    <form method="POST" action="javascript:void(0);" onSubmit="print_datas()">
+        <label for="name">Quel est votre nom ? :  </label><input id="inputName" type="text" size="20" name='name'><br><br>
+        <label for="age">Quel est votre age ? :  </label><input id="inputAge" type="text" size="20" name='age'><br><br>
+        <label for="color">Quel est votre couleur préférée ? :</label><input id="inputColor" type="color" name='color'><br><br>
+        <label for="intelligence">Sur combien vous pensez vous intelligent ? : </label><input onchange="sync_range()" id="inputIntelligence" type="range" min="0" max="10" name='intelligence'><label for="intelligence" id="labelIntelligence">5/10</label><br><br>
+        <button type="button" onclick="print_datas()">Envoyer</button>
+    </form>
+    <div id="popup">
+        <div class="letter_by_letter"> Votre nom est : "<span id="popupName"></span>"<br> </div>
+        <div class="letter_by_letter">Votre age est : "<span id="popupAge"></span>"<br></div>
+        <div class="letter_by_letter">Votre couleur préférée est : <span id="popupColor"></span><br></div>
+        <div class="letter_by_letter">Vous pensez avoir une note d'intelligence de : <span id="popupIntelligence"></span>/10</div>
+        <div class="letter_by_letter">
+            Voulez vous le vérifier ? <br>
+            <button type="button">Oui</button> <button type="button">Oui</button>
+        </div>
+    </div>
+    <style>
+        body{
+            font-size: 20px;
+            text-align: center;
+        }
+        #popup{
+            display: none;
+
+            position: absolute;
+            top: 50%; left: 50%; 
+            transform: translate(-50%, -50%); /* décalage de 50% de sa propre taille */
+
+            width: 750px;     
+            height: 500px;       
+            padding: 50px;
+
+            font-size: 35px;
+            text-align: left;
+
+                       
+            background-color:grey;
+        }
+        #popup div{
+            margin-block: 25px;
+        }
+    </style>
+</body>
+</html>
