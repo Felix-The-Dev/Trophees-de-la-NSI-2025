@@ -61,17 +61,20 @@ function print_datas() {
         popupColor.innerHTML = inputColor.value
         popupIntelligence.innerHTML = inputIntelligence.value
 
-        
+        var yes_button = document.getElementById("yes_verify")
+        var no_button = document.getElementById("no_verify")
         // On modifie les boutons en fonction de la note d'intelligence que s'auto donne le joueur
-        button_yes = "Oui"
-        button_no = "Non"
         if (inputIntelligence.value > 7) {
-            button_yes = "Oui, pourquoi pas"
-            button_no = "Non, je n'ai pas besoin de test pour savoir que je suis un génie"
+            yes_button.innerHTML = "Oui, pourquoi pas !"
+            no_button.innerHTML = "Non, je n'ai pas besoin de test pour savoir que je suis un génie !"
         }
         else if (inputIntelligence.value < 3) {
-            button_yes = "Oui, même si c'est sans doute peine perdu"
-            button_no = "Non, j'ai trop peur de l'humiliation'"
+            yes_button.innerHTML = "Oui, même si c'est sans doute peine perdu"
+            no_button.innerHTML = "Non, j'ai trop peur de l'humiliation"
+        }
+        else {
+            yes_button.innerHTML = "Oui"
+            no_button.innerHTML = "Non"
         }
 
 
@@ -80,10 +83,15 @@ function print_datas() {
 
         letter_by_letter(".letter_by_letter", 50, on_end=function () {
             setTimeout(function () {
+                glitch_popup_in()
+                
+                setTimeout(function () {
+                    glitch_popup_out()
+                }, 200)
 
                 letter_by_letter(".letter_by_letter2", 150, on_end=function () {
                     setTimeout(function () {
-
+                        
                         buttons_do_you_want_to_check = document.getElementById('buttons_do_you_want_to_check')
                         buttons_do_you_want_to_check.style.visibility="visible"
 
@@ -108,7 +116,7 @@ function sync_range() {
 }
 function glitch_popup_in() {
     popup = document.getElementById("popup") 
-    popup.className = "glitch-popup";
+    popup.className = "div_glitch";
 }
 function glitch_popup_out() {
     popup = document.getElementById("popup") 

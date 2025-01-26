@@ -1,0 +1,108 @@
+.text_glitch{
+    display: inline-block;
+    animation: text_glitch 1s linear infinite;
+    margin-inline-start: 5px;
+    margin-inline-end: 10px;
+}
+
+.div_glitch{
+    animation: div_glitch 2s linear infinite;
+}
+
+.button_glitch:hover{
+    opacity: 0.9;
+    text-shadow: 0px -10px #ec2225, 0px 10px #00c2cb, -10px 0px #ec2225, 10px 0px #00c2cb;
+}
+.button_glitch::before{
+    content: attr(data-text);
+    font-size: 300px;
+    position: absolute;
+    display: none;
+    color: #e0ffff;
+    z-index: -1;
+}
+.button_glitch:active::before{
+    display: block;
+    animation: button_glitch 12ms ease-in-out infinite;
+    z-index: 1;
+}
+
+
+
+
+@keyframes text_glitch{
+    0.25%{
+        transform: translate(1%,1%) skew(-3deg);
+    }
+    0.5%{
+        transform: translate(2%,0px) skew(0deg);
+    }
+    60.25%{
+        transform: translate(2%,0px) skew(0deg);
+    }
+    60.5%{
+        transform: translate(0,0) skew(30deg); 
+        text-shadow: none;            
+    }
+    62%{
+        transform: translate(1%,1%) skew(-3deg);
+        font-weight:400;
+        text-shadow: 0.1em 0 0 #00fffb, -0.06em -0.08em 0 #fb00ff,
+        0.05em 0.05em 0 #fffb00;
+    }
+}
+@keyframes div_glitch{
+    2%{
+        transform: translate(-49%, -49%) skew(-10deg);
+        background-color: #fb00ff;
+    }
+    4%{
+        transform: translate(-49%,-50%) skew(0deg);
+        background-color: rgb(203, 203, 203);
+    }
+    61%{
+        transform: translate(-49%,-50%) skew(0deg);
+        background-color: rgb(203, 203, 203);
+    }
+    65%{
+        transform: translate(-50%,-50%) skew(30deg); 
+        background-color: #00fffb;
+        text-shadow: none;            
+    }
+    68%{
+        transform: translate(-49%,-49%) skew(-10deg);
+        background-color: rgb(203, 203, 203);
+        font-weight:400;
+        text-shadow: 0.1em 0 0 #00fffb, -0.06em -0.08em 0 #fb00ff,
+        0.05em 0.05em 0 #fffb00;
+    }
+}
+
+
+@keyframes button_glitch{
+  0%, 100%{
+    top: 22%;
+    left: 30%;
+    opacity: 1;
+  }
+  20%{
+    top: 30%;
+    left: 20%;
+    opacity: 0.7;
+  }
+  40%{
+    top: 36%;
+    left: 30%;
+    opacity: 0.2;
+  }
+  60%{
+    top: 30%;
+    left: 40%;
+    opacity: 0.3;
+  }
+  80%{
+    top: 30%;
+    left: 30%;
+    opacity: 0.9;
+  }
+}
