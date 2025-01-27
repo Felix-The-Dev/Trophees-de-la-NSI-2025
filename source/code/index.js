@@ -122,3 +122,8 @@ function glitch_popup_out() {
     popup = document.getElementById("popup") 
     popup.className = ""
 }
+
+
+
+
+
