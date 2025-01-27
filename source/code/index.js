@@ -34,40 +34,8 @@ function letter_by_letter(classname=".letter_by_letter", speed=100, on_end=false
     });
 }
 
-function get_datas() {
-    var inputName = document.getElementById("inputName")
-    var inputAge = document.getElementById("inputAge")
-    
-    let inputE = document.querySelectorAll('e')
-
-    let couleur = ""
-
-    for (let i = 0; i < baliseCouleur.length; i++) {
-
-        if (baliseCouleur[i].checked) {
-
-            couleur = baliseCouleur[i].value
-
-            break
-
-        }
-
-    }
-
-    console.log(couleur)
-
-    var inputColor = document.getElementById("inputColor")
-    var inputIntelligence = document.getElementById("inputIntelligence")
-    
-    return {
-        username: inputName.value,
-        userage: inputName.value,
-        e: inputName.value,
-    }
-}
-
 function print_datas() {
-
+    
     var popupName = document.getElementById("popupName")
     var popupAge = document.getElementById("popupAge")
     var popupColor = document.getElementById("popupColor")
@@ -139,8 +107,12 @@ function print_datas() {
     }
 }
 
+
+
+
+
+
 function sync_range() {
-        console.log("data_printed")
         var inputIntelligence = document.getElementById("inputIntelligence")
         var labelIntelligence = document.getElementById("labelIntelligence")
         labelIntelligence.innerHTML = inputIntelligence.value + "/10"
@@ -155,7 +127,69 @@ function glitch_popup_out() {
     popup.className = ""
 }
 
+
+
+
+
+function yes_pressed() {
+
+    datas = get_datas();
+    datas["userFirstChoice"] = true // On ajoute aux données le choix de l'utilisateur
+    sendData(datas, "map.py");
+}
+
+function no_pressed() {
+    document.querySelector('body').className = 'background_glitch'
+
+    document.getElementById('shadow_if_no').className = "shadow_you_have_no_choice" // Fait apparaitre le "Crois-tu avoir le choix ???"
+    setTimeout(() => {
+        datas = get_datas();
+        datas["userFirstChoice"] = false // On ajoute aux données le choix de l'utilisateur (oui ou non vérifier cette note d'intelligence = joueur au jeu)
+        sendData(datas, "map.py");
+    }, 5000);
+}
+
+
+
+
+function get_datas() {
+    /**
+     * Récupère les données entrées par l'utilisateur
+     */
+    var inputName = document.getElementById("inputName")
+    var inputAge = document.getElementById("inputAge")
+    
+    // on récupère le bouton radio coché "e ou non"
+    let inputE = document.querySelectorAll('e')
+    let e = ""
+    for (let i = 0; i < inputE.length; i++) {
+        if (inputE[i].checked) {
+            e = inputE[i].value
+            break
+        }
+    }
+
+
+
+    var inputColor = document.getElementById("inputColor")
+    var inputIntelligence = document.getElementById("inputIntelligence")
+    datas = {
+        "userName": inputName.value,
+        "userAge": inputAge.value,
+        "e": e,
+        "userFavoriteColor": inputColor.value,
+        "userIntelligence": inputIntelligence.value
+    }
+    console.log(datas)
+    return datas
+}
+
+
+
 function sendData(data, traitement) {
+    /**
+     * Envoie les données fournies à une prochaine page traitement en post et effectue la redirection
+     */
     const XHR = new XMLHttpRequest();
     const FD = new FormData();
   
@@ -164,14 +198,12 @@ function sendData(data, traitement) {
       FD.append(name, value);
     }
   
-    // On définit ce qui se produit lorsque
-    // les données sont bien envoyées
+    // On définit ce qui se produit lorsque les données sont bien envoyées
     XHR.addEventListener("load", (event) => {
       alert("Les données ont été envoyées et la réponse chargée.");
     });
   
-    // On définit ce qui se produit en cas
-    // d'erreur
+    // On définit ce qui se produit en cas d'erreur
     XHR.addEventListener("error", (event) => {
       alert("Une erreur est survenue.");
     });
@@ -179,11 +211,11 @@ function sendData(data, traitement) {
     // On prépare la requête
     XHR.open("POST", traitement);
   
-    // On envoie l'objet FormData : les en-têtes HTTP sont
-    // paramétrés automatiquement
+    // On envoie l'objet FormData : les en-têtes HTTP sontparamétrés automatiquement
     XHR.send(FD);
   }
-  sendData({ test: "ok" });
+
+//  sendData(get_datas(), "map.py");
 
 
 

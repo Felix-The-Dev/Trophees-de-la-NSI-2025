@@ -7,31 +7,14 @@
 </head>
 <body>
     <div class="container">
-        Du texte,<span class="glitch">test glitch 404</span>
+
     </div>
-    <style>
-        @import url('https://fonts.googleapis.com/css?family=Fira+Mono:400');
-
-.glitch{
-    display: inline-block;
-    font-size: 50px;
-    animation: glitch_pos 2s linear infinite;
-  
-}
-
-@keyframes glitch_pos{
-  2%,64%{
-    transform: translate(5px,5px) skew(-3deg);
-  }
-  4%,60%{
-    transform: translate(5px,0px) skew(0deg);
-  }
-  62%{
-    transform: translate(0,0) skew(30deg); 
-    
-  }
-}
-
-    </style>
+    <script>
+      container = document.querySelector("#container")
+      container.innerHTML.toggle("test", "")
+      setTimeout(() => {
+        container.innerHTML.toggle("test")
+      }, 500);
+    </script>
 </body>
 </html>
