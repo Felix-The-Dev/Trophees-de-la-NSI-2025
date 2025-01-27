@@ -34,6 +34,38 @@ function letter_by_letter(classname=".letter_by_letter", speed=100, on_end=false
     });
 }
 
+function get_datas() {
+    var inputName = document.getElementById("inputName")
+    var inputAge = document.getElementById("inputAge")
+    
+    let inputE = document.querySelectorAll('e')
+
+    let couleur = ""
+
+    for (let i = 0; i < baliseCouleur.length; i++) {
+
+        if (baliseCouleur[i].checked) {
+
+            couleur = baliseCouleur[i].value
+
+            break
+
+        }
+
+    }
+
+    console.log(couleur)
+
+    var inputColor = document.getElementById("inputColor")
+    var inputIntelligence = document.getElementById("inputIntelligence")
+    
+    return {
+        username: inputName.value,
+        userage: inputName.value,
+        e: inputName.value,
+    }
+}
+
 function print_datas() {
 
     var popupName = document.getElementById("popupName")
@@ -123,7 +155,35 @@ function glitch_popup_out() {
     popup.className = ""
 }
 
-
+function sendData(data, traitement) {
+    const XHR = new XMLHttpRequest();
+    const FD = new FormData();
+  
+    // On inscrit les données dans l'objet FormData
+    for (const [name, value] of Object.entries(data)) {
+      FD.append(name, value);
+    }
+  
+    // On définit ce qui se produit lorsque
+    // les données sont bien envoyées
+    XHR.addEventListener("load", (event) => {
+      alert("Les données ont été envoyées et la réponse chargée.");
+    });
+  
+    // On définit ce qui se produit en cas
+    // d'erreur
+    XHR.addEventListener("error", (event) => {
+      alert("Une erreur est survenue.");
+    });
+  
+    // On prépare la requête
+    XHR.open("POST", traitement);
+  
+    // On envoie l'objet FormData : les en-têtes HTTP sont
+    // paramétrés automatiquement
+    XHR.send(FD);
+  }
+  sendData({ test: "ok" });
 
 
 
