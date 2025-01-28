@@ -1,3 +1,7 @@
+
+import http.server
+import socket
+
 def launch_serveur(localhost=True):
     # choisir un port et indiquer l'IP du serveur
     ipv4 = socket.gethostbyname(socket.gethostname())
@@ -16,7 +20,7 @@ def launch_serveur(localhost=True):
     # Le gestionnaire fonctionne avec l'interface de scripts CGI
     handler = http.server.CGIHTTPRequestHandler
     # Les scripts seront dans le répertoire racine et dans game
-    handler.cgi_directories=["/game", "/"]
+    handler.cgi_directories=["/"]
     
     httpd = server(address, handler)
     

@@ -136,6 +136,7 @@ function yes_pressed() {
     datas = get_datas();
     datas["userFirstChoice"] = true // On ajoute aux données le choix de l'utilisateur
     sendData(datas, "map.py");
+    window.location.href = "map.py";
 }
 
 function no_pressed() {
@@ -146,6 +147,7 @@ function no_pressed() {
         datas = get_datas();
         datas["userFirstChoice"] = false // On ajoute aux données le choix de l'utilisateur (oui ou non vérifier cette note d'intelligence = joueur au jeu)
         sendData(datas, "map.py");
+        window.location.href = "map.py";
     }, 5000);
 }
 
