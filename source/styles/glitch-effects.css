@@ -9,6 +9,11 @@
     animation: div_glitch 2s linear infinite;
 }
 
+.div_very_glitched{
+    animation: div_glitch 0.5s linear infinite;
+    animation: swell_deflate 1s linear infinite;
+}
+
 .background_glitch{
     background-color: black;
     animation: background_glitch 5s linear infinite;
@@ -94,6 +99,18 @@
         0.05em 0.05em 0 #fffb00;
     }
 }
+@keyframes swell_deflate{
+    0%{
+        transform: scale(50%)
+    }
+    50%{
+        transform: scale(75%)         
+    }
+    100%{
+        transform: scale(50%)         
+    }
+}
+
 
 @keyframes background_glitch{
     0%{

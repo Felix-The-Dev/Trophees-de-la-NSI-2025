@@ -141,13 +141,28 @@ function yes_pressed() {
 
 function no_pressed() {
     document.querySelector('body').className = 'background_glitch'
+    popup = document.getElementById("popup")
+    popup.className = "div_very_glitched";
 
+    // On duplique 10 fois les popups (gros effet glitch ^^ )
+    for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+            another_popup = popup.cloneNode(true)
+            another_popup.style.top = Math.floor(Math.random() * 100-20).toString()+"%"
+            another_popup.style.left = Math.floor(Math.random() * 100-20).toString()+"%"
+            document.querySelector('body').appendChild(another_popup)
+            console.log(Math.floor(Math.random() * 100))
+            console.log(another_popup.style.left)
+        }, i*200);
+    }
+
+    
     document.getElementById('shadow_if_no').className = "shadow_you_have_no_choice" // Fait apparaitre le "Crois-tu avoir le choix ???"
     setTimeout(() => {
         datas = get_datas();
         datas["userFirstChoice"] = false // On ajoute aux données le choix de l'utilisateur (oui ou non vérifier cette note d'intelligence = joueur au jeu)
         sendData(datas, "map.py");
-        window.location.href = "map.py";
+        // window.location.href = "map.py";
     }, 5000);
 }
 
