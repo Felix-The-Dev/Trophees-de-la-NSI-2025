@@ -42,17 +42,20 @@
 }
 
 .shadow_you_have_no_choice{
-    display: block;
-    position: absolute;
-    z-index: 1;
-
-    font-size: 200px;
-    color: #ffe8e0;
-
-    animation: button_glitch 12ms ease-in-out infinite;
+    opacity: 0.9;
+    text-shadow: 0px -10px #ec2225, 0px 10px #00c2cb, -10px 0px #ec2225, 10px 0px #00c2cb;
 
 }
+.shadow_you_have_no_choice::before{
+    content: attr(data-text);
+    font-size: 300px;
+    position: absolute;
+    color: #e0ffff;
 
+    display: block;
+    animation: button_glitch 12ms ease-in-out infinite;
+    z-index: 1;
+}
 
 
 @keyframes text_glitch{
