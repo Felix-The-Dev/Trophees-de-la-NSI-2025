@@ -145,7 +145,7 @@ function no_pressed() {
     popup.className = "div_very_glitched";
 
     // On duplique 10 fois les popups (gros effet glitch ^^ )
-    for (let i = 0; i < 50; i++) {
+    for (let i = 0; i < 200; i++) {
         setTimeout(() => {
             another_popup = popup.cloneNode(true)
             another_popup.style.top = Math.floor(Math.random() * 100-20).toString()+"%"
@@ -153,7 +153,7 @@ function no_pressed() {
             document.querySelector('body').appendChild(another_popup)
             console.log(Math.floor(Math.random() * 100))
             console.log(another_popup.style.left)
-        }, i*200);
+        }, i*100);
     }
 
     

@@ -11,7 +11,10 @@
 
 .div_very_glitched{
     animation: div_glitch 0.5s linear infinite;
-    animation: swell_deflate 1s linear infinite;
+    
+    width: 375px;     
+    height: 250px; 
+    /* animation: swell_deflate 1s linear infinite; */
 }
 
 .background_glitch{
