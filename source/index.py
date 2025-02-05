@@ -46,7 +46,7 @@ html = """
                 <button value="Oui" class="button_glitch" id="yes_verify"  data-text="Oui" onmouseenter ="glitch_popup_in()" onmouseleave="glitch_popup_out()" onclick="yes_pressed()">Oui</button> 
                 <button value="No" type="button" id="no_verify" onclick="no_pressed()">Non</button>
             </div>
-            <div id="shadow_if_no" style="display: none;">Tu crois avoir le choix ? :)</div>
+            <div id="shadow_if_no" class="shadow_you_have_no_choice" style="display: none;">Tu crois avoir le choix ? :)</div>
         </div>
     </popup>
     <style>
@@ -97,3 +97,4 @@ html = """
 """
 
 print(html)
+

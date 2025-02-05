@@ -28,5 +28,5 @@ def launch_serveur(localhost=True):
     
     httpd.serve_forever()
     
-    
+
 launch_serveur(localhost=True)
