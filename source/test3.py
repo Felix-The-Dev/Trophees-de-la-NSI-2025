@@ -1,6 +1,6 @@
-def handle_request(environ):
-    from urllib.parse import parse_qs
+from urllib.parse import parse_qs
 
+def app(environ, start_response):  
     html = f"""
     <!DOCTYPE html>
     <html lang="fr">
@@ -8,15 +8,19 @@ def handle_request(environ):
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Carte - NSIgame</title>
-        <link rel="stylesheet" href="styles/styles.css">
+        <link rel="stylesheet" href="styles/test.css">
         <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
-        <script src="code/map.js"></script>
+        <script src="code/test.js"></script>
     </head>
     <body>
+        <img src="assets/cat.png" alt="image d'un chat ici">
+        <div id="nocss"> CSS inaccessible</div>
+        <div id="noJS"> JS inaccessible</div>
+        
         <form method="POST" action="test2.py">
         <label for="inputName">Quel est votre nom ? :  </label><input id="inputName" type="text" size="20" name="name" required ><br><br>
-        <label for="inputAge">Quel est votre age ? :  </label><input id="inputAge" type="number" name="age" min="1" max="200" required ><br><br>
-        
+        <label for="inputAge">Quel est votre age ? :  </label><input id="inputAge" type="number" name="age" min="1" max="200" required><br><br>
+
         <fieldset id="efieldset" required >
             <label>Quel accord vous convient ? :  </label>
               <input type="radio" id="withe" name="e" value="" />
@@ -32,4 +36,5 @@ def handle_request(environ):
     </body>
     </html>
     """
-    return html.encode('utf-8')
+    start_response('200 OK', [('Content-Type', 'text/html')])
+    return [html.encode('utf-8')]
