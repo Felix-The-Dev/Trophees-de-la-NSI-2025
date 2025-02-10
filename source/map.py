@@ -5,7 +5,7 @@ print("Content-type: text/html; charset=UTF-8 with BOM\n\n")
 
 
 cgitb.enable()
-    
+
 # Avec le module cgi, on récupère les données du formulaire
 form = cgi.FieldStorage()
 userName = form.getvalue("userName")

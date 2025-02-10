@@ -16,15 +16,17 @@ def serve_static_file(environ, start_response, path):
         return [b'File not found']
 
 def application(environ, start_response):
-    path = environ.get('PATH_INFO', '/').lstrip('/')
+    path = environ.get('PATH_INFO', '/source').lstrip('/')
 
-    # Vérifie si le chemin correspond à un fichier statique
-    if path.startswith(('assets/', 'styles/', 'code/')):
+    # Vérifie si le chemin correspond à un fichier statique (css, js, images...)
+    _, ext = os.path.splitext(path)
+    if ext not in {".py"}:
         return serve_static_file(environ, start_response, path)
+
 
     if not path or path.endswith('.py'):
         if not path:
-            path = 'test1.py'  # Page par défaut si aucune page n'est spécifiée
+            path = 'index.py'  # Page par défaut si aucune page n'est spécifiée
 
         module_name = path.replace('.py', '').replace(os.sep, '.')
         if os.path.exists(module_name + '.py'):
@@ -41,3 +43,4 @@ def application(environ, start_response):
 httpd = make_server('localhost', 8051, application)
 print("Serving on port 8051...")
 httpd.serve_forever()
+

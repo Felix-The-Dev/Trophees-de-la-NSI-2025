@@ -10,7 +10,6 @@ def app(environ, start_response):
         <title>Carte - NSIgame</title>
         <link rel="stylesheet" href="styles/test.css">
         <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
-        <script src="code/test.js"></script>
     </head>
     <body>
         <img src="assets/cat.png" alt="image d'un chat ici">
@@ -33,6 +32,7 @@ def app(environ, start_response):
         <label for="inputIntelligence">Sur combien vous pensez vous intelligent ? : </label><input onchange="sync_range()" id="inputIntelligence" type="range" min="0" max="10" value="5" name="intelligence" required ><label for="inputIntelligence" id="labelIntelligence">5/10</label><br><br>
         <input type="submit" value="Envoyer">
     </form>
+    <script src="code/test.js"></script>
     </body>
     </html>
     """
