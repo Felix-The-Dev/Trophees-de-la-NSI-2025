@@ -39,8 +39,9 @@ def application(environ, start_response):
     else:
         start_response('404 Not Found', [('Content-Type', 'text/plain')])
         return [b'Page not found']
-
-httpd = make_server('localhost', 8051, application)
-print("Serving on port 8051...")
+    
+port = 80
+httpd = make_server('localhost', port, application)
+print(f"Serveur lancé sur le port {port} Pour accéder au jeu : localhost/index.py ou localhost")
 httpd.serve_forever()
 
