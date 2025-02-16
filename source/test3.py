@@ -16,7 +16,7 @@ def app(environ, start_response):
         <div id="nocss"> CSS inaccessible</div>
         <div id="noJS"> JS inaccessible</div>
         
-        <form method="POST" action="test2.py">
+        <form method="POST" action="traitement.py">
         <label for="inputName">Quel est votre nom ? :  </label><input id="inputName" type="text" size="20" name="name" required ><br><br>
         <label for="inputAge">Quel est votre age ? :  </label><input id="inputAge" type="number" name="age" min="1" max="200" required><br><br>
 

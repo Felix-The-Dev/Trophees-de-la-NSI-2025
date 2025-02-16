@@ -135,7 +135,7 @@ function yes_pressed() {
 
     datas = get_datas();
     datas["userFirstChoice"] = true // On ajoute aux données le choix de l'utilisateur
-    sendData(datas, "map.py");
+    sendData(datas, "register_player.py");
     window.location.href = "map.py";
 }
 
@@ -149,7 +149,7 @@ function no_pressed() {
         popup.className = "div_very_glitched";
 
         // On duplique 10 fois les popups (gros effet glitch ^^ )
-        for (let i = 0; i < 200; i++) {
+        for (let i = 0; i < 100; i++) {
             setTimeout(() => {
                 another_popup = popup.cloneNode(true)
                 another_popup.style.top = Math.floor(Math.random() * 100-20).toString()+"%"
@@ -163,10 +163,14 @@ function no_pressed() {
         
         document.getElementById('shadow_if_no').className = "shadow_you_have_no_choice" // Fait apparaitre le "Crois-tu avoir le choix ???"
         setTimeout(() => {
+
+
             datas = get_datas();
             datas["userFirstChoice"] = false // On ajoute aux données le choix de l'utilisateur (oui ou non vérifier cette note d'intelligence = joueur au jeu)
-            sendData(datas, "map.py");
-            // window.location.href = "map.py";
+            sendData(datas, "register_player.py");
+            window.location.href = "map.py";
+
+
         }, 5000);
     
     }, 1000);
@@ -191,12 +195,24 @@ function get_datas() {
         }
     }
 
+    // On récupère la date d'envoie.
+    const now = new Date();
 
+    const day = String(now.getDate()).padStart(2, '0');
+    const month = String(now.getMonth() + 1).padStart(2, '0'); // Les mois sont indexés à partir de 0
+    const year = now.getFullYear();
+
+    const hours = String(now.getHours()).padStart(2, '0');
+    const minutes = String(now.getMinutes()).padStart(2, '0');
+    const seconds = String(now.getSeconds()).padStart(2, '0');
+
+    date =  `${day}/${month}/${year} ${hours}:${minutes} ${seconds}s`;
 
     var inputColor = document.getElementById("inputColor")
     var inputIntelligence = document.getElementById("inputIntelligence")
     datas = {
         "userName": inputName.value,
+        "Date":date,
         "userAge": inputAge.value,
         "e": e,
         "userFavoriteColor": inputColor.value,
@@ -207,35 +223,52 @@ function get_datas() {
 }
 
 
-
-function sendData(data, traitement) {
-    /**
-     * Envoie les données fournies à une prochaine page traitement en post et effectue la redirection
-     */
-    const XHR = new XMLHttpRequest();
-    const FD = new FormData();
-  
-    // On inscrit les données dans l'objet FormData
-    for (const [name, value] of Object.entries(data)) {
-      FD.append(name, value);
+function sendData(data, traitement_page) {
+    // Convertir le dictionnaire en une chaîne de requête
+    const formBody = new URLSearchParams();
+    for (const key in data) {
+        if (data.hasOwnProperty(key)) {
+            formBody.append(key, data[key]);
+        }
     }
+
+    // Envoyer les données à l'URL spécifiée
+    fetch(traitement_page, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: formBody.toString(),
+    })
+}
+// function sendData(data, traitement) {
+//     /**
+//      * Envoie les données fournies à une prochaine page traitement en post et effectue la redirection
+//      */
+//     const XHR = new XMLHttpRequest();
+//     const FD = new FormData();
   
-    // On définit ce qui se produit lorsque les données sont bien envoyées
-    XHR.addEventListener("load", (event) => {
-      alert("Les données ont été envoyées et la réponse chargée.");
-    });
+//     // On inscrit les données dans l'objet FormData
+//     for (const [name, value] of Object.entries(data)) {
+//       FD.append(name, value);
+//     }
   
-    // On définit ce qui se produit en cas d'erreur
-    XHR.addEventListener("error", (event) => {
-      alert("Une erreur est survenue.");
-    });
+//     // On définit ce qui se produit lorsque les données sont bien envoyées
+//     XHR.addEventListener("load", (event) => {
+//       alert("Les données ont été envoyées et la réponse chargée.");
+//     });
   
-    // On prépare la requête
-    XHR.open("POST", traitement);
+//     // On définit ce qui se produit en cas d'erreur
+//     XHR.addEventListener("error", (event) => {
+//       alert("Une erreur est survenue.");
+//     });
   
-    // On envoie l'objet FormData : les en-têtes HTTP sontparamétrés automatiquement
-    XHR.send(FD);
-  }
+//     // On prépare la requête
+//     XHR.open("POST", traitement);
+  
+//     // On envoie l'objet FormData : les en-têtes HTTP sontparamétrés automatiquement
+//     XHR.send(FD);
+//   }
 
 //  sendData(get_datas(), "map.py");
 

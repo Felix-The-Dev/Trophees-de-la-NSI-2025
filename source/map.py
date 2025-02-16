@@ -1,67 +1,69 @@
-import cgi
-import cgitb
-import csv
-print("Content-type: text/html; charset=UTF-8 with BOM\n\n")
+from urllib.parse import parse_qs
+import json
 
 
-cgitb.enable()
+def app(environ, start_response):
+    with open('userdatas/users.json', 'r', encoding='utf-8') as users_table:
+        users = json.load(users_table)
 
-# Avec le module cgi, on récupère les données du formulaire
-form = cgi.FieldStorage()
-userName = form.getvalue("userName")
-userAge = form.getvalue("userAge")
-e = form.getvalue("e")
-userFavoriteColor = form.getvalue("userFavoriteColor")
-userIntelligence = form.getvalue("userIntelligence")
-userFirstChoice = form.getvalue("userFirstChoice")
-if e == "":
-    joueur_joueuse = "Le joueur"
-if e == "e":
-    joueur_joueuse = "La joueuse"
-
-html = f"""
-
-
-
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8 with BOM with BOM">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Carte - NSIgame</title>
-
-    <link rel="stylesheet" href="styles/styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
-    <script src="code/map.js"></script>
-</head>
-<body>
-    Map.py
-    <br>
-    <br>
-    Activez Phasers
-    <br>
-    <br>
-    <div id="nocss"> fichiers CSS inaccessible</div>
-    <div id="noJS"> fichiers JS inaccessible</div>
-
-    {joueur_joueuse} s'appelle {userName}
-    {joueur_joueuse} a {userAge} ans
-    {joueur_joueuse} a comme couleur préférée le {userFavoriteColor}
-    {joueur_joueuse} pense avoir une note d'intelligence de {userIntelligence}
-    {joueur_joueuse} a choisis comme premier choix {userFirstChoice}
-</body>
-</html>
+        #  On récupère l'adresse IP du client
+        userIP = environ.get('REMOTE_ADDR')
+        # Si l'application est derrière un proxy, l'adresse IP réelle peut être dans l'en-tête X-Forwarded-For
+        if environ.get('HTTP_X_FORWARDED_FOR'):
+            userIP = environ.get('HTTP_X_FORWARDED_FOR').split(',')[0].strip()  # Prendre la première adresse IP de la liste
+        
+        # Si l'utilisateur s'est bien déjà "connecté" via le fichier index.py
+        if userIP in users:
+            user_datas = users[userIP]
+        else:
+            # Sinon, on le redirige vers index.py
+            html = f"""
+            <script>
+                window.location.href = "map.py";
+            </script>
+            """
+            start_response('200 OK', [('Content-Type', 'text/html')])
+            return [html.encode('utf-8')]
+        
+        joueur_joueuse = "La joueuse" if user_datas["e"] == "e" else "Le joueur"
 
 
 
+    html = f"""
+
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+        <meta charset="UTF-8 with BOM with BOM">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Carte - NSIgame</title>
+
+        <link rel="stylesheet" href="styles/test.css">
+        <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
+        <script src="code/map.js"></script>
+    </head>
+    <body>
+        Map.py
+        <img src="assets/cat.png" alt="image d'un chat ici">
+        <div id="nocss"> CSS inaccessible</div>
+        <div id="noJS"> JS inaccessible</div>
+
+         <div>
+            <h2> Données reçues en post : </h2>
+            {joueur_joueuse} s'appelle {user_datas["userName"]} <br>
+            {joueur_joueuse} a {user_datas["userAge"]} ans <br>
+            {joueur_joueuse} a comme couleur préférée le {user_datas["userFavoriteColor"]} <br>
+            {joueur_joueuse} pense avoir une note d'intelligence de {user_datas["userIntelligence"]} <br>
+            {joueur_joueuse} a choisi comme premier choix {user_datas["userFirstChoice"]} <br>
+        </div>
+        <script src="code/test.js"></script>
+    </body>
+    </html>
 
 
 
+    """
 
-
-
-
-"""
-
-print(html)
+    start_response('200 OK', [('Content-Type', 'text/html')])
+    return [html.encode('utf-8')]
