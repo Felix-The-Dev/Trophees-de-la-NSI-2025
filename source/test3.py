@@ -12,9 +12,11 @@ def app(environ, start_response):
         <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
     </head>
     <body>
-        <img src="assets/cat.png" alt="image d'un chat ici">
-        <div id="nocss"> CSS inaccessible</div>
-        <div id="noJS"> JS inaccessible</div>
+        <div id="tests">
+            <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Test3.py
+            <div id="nocss"> CSS inaccessible</div>
+            <div id="noJS"> JS inaccessible</div>
+        </div><br>
         
         <form method="POST" action="traitement.py">
         <label for="inputName">Quel est votre nom ? :  </label><input id="inputName" type="text" size="20" name="name" required ><br><br>

@@ -10,10 +10,15 @@ def app(environ, start_response):
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Document</title>
         <link rel="stylesheet" href="styles/glitch-effects.css">
+        <link rel="stylesheet" href="styles/test.css">
         <script src="code/index.js"></script>
     </head>
     <body>
-
+        <div id="tests">
+            <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Index.py
+            <div id="nocss"> CSS inaccessible</div>
+            <div id="noJS"> JS inaccessible</div>
+        </div><br>
 
         <form method="POST" action="javascript:void(0);" onSubmit="print_datas()">
             <label for="inputName">Quel est votre nom ? :  </label><input id="inputName" type="text" size="20" name="name" required ><br><br>
@@ -94,6 +99,7 @@ def app(environ, start_response):
                 visibility: hidden;
             }
         </style>
+        <script src="code/test.js"></script>
     </body>
     </html>
     """

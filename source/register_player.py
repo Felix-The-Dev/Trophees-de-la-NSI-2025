@@ -1,6 +1,9 @@
 ﻿from urllib.parse import parse_qs
 import json
 
+
+# à terme, faire avec des cookies ?
+
 def app(environ, start_response):
     user_datas = {}
     

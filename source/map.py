@@ -1,7 +1,7 @@
 from urllib.parse import parse_qs
 import json
 
-
+ 
 def app(environ, start_response):
     with open('userdatas/users.json', 'r', encoding='utf-8') as users_table:
         users = json.load(users_table)
@@ -34,7 +34,7 @@ def app(environ, start_response):
     <!DOCTYPE html>
     <html lang="fr">
     <head>
-        <meta charset="UTF-8 with BOM with BOM">
+        <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
         <title>Carte - NSIgame</title>
@@ -44,10 +44,12 @@ def app(environ, start_response):
         <script src="code/map.js"></script>
     </head>
     <body>
-        Map.py
-        <img src="assets/cat.png" alt="image d'un chat ici">
-        <div id="nocss"> CSS inaccessible</div>
-        <div id="noJS"> JS inaccessible</div>
+        <div id="tests">
+            <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Map.py
+            <div id="nocss"> CSS inaccessible</div>
+            <div id="noJS"> JS inaccessible</div>
+        </div><br>
+        
 
          <div>
             <h2> Données reçues en post : </h2>
