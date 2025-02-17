@@ -1,6 +1,6 @@
 ﻿from urllib.parse import parse_qs
 import json
-
+from datetime import datetime
 
 # à terme, faire avec des cookies ?
 
@@ -38,20 +38,24 @@ def app(environ, start_response):
         
         
     # On enregistre ou modifie les donnée de notree utilisateur
-    with open("userdatas/users.json", "w", encoding='utf-8') as modified:
+    with open("userdatas/users.json", "w", encoding='utf-8') as modified, open("userdatas/logs.txt", "w", encoding='utf-8') as logs:
         #  L'adresse IP du client sert d'id
         userIP = environ.get('REMOTE_ADDR')
         # Si l'application est derrière un proxy, l'adresse IP réelle peut être dans l'en-tête X-Forwarded-For
         if environ.get('HTTP_X_FORWARDED_FOR'):
             userIP = environ.get('HTTP_X_FORWARDED_FOR').split(',')[0].strip()  # Prendre la première adresse IP de la liste
         
-        
+
         # Si l'utilisateur s'est déjà enregistré, on ne modifie pas la date de sa première "connection" au jeu
-        # if userIP in users:
-        #     user_datas["Date"] = users[userIP]["Date"]
+        if userIP in users:
+            user_datas["Date"] = users[userIP]["Date"]
         users[userIP] = user_datas
 
         json.dump(users, modified, indent=4, ensure_ascii=False)
+        
+
+        actual_hour_date = datetime.now()
+        logs.write(f"{actual_hour_date} : User {user_datas["userName"]} registered !")
         
 
     start_response('200 OK', [])
