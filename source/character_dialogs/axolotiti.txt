@@ -1,0 +1,7 @@
+[axolotiti]
+Hello ! Je m'appelle axolotiti
+
+[player choices]
+---> Hello ! moi c'est {player_name}
+---> Que fais tu ici ?
+---> Ou sommes nous ?

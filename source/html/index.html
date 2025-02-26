@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
+
+</head>
+<body>
+    <script>
+        // Configuration de base de Phaser
+        const config = {
+            type: Phaser.AUTO,
+            width: 800,
+            height: 600,
+            physics: {
+                default: 'arcade',
+                arcade: {
+                    gravity: { y: 0 }, // Pas de gravité pour cet exemple
+                    debug: false // Activez ceci pour voir les hitboxes
+                }
+            },
+            scene: {
+                preload: preload,
+                create: create,
+                update: update
+            }
+        };
+
+        // Créer une nouvelle instance de Phaser
+        const game = new Phaser.Game(config);
+
+        let player;
+        let enemy;
+
+        function preload() {
+            // Charger les images des sprites
+            this.load.spritesheet('player', '../assets/player-sprite.png', { frameWidth: 30, frameHeight: 52, spacing: 2, margin: 1});
+            this.load.image('enemy', '../assets/axolotiti-sprite.png');
+        }
+
+        function create() {
+            // Créer les sprites avec la physique activée
+            player = this.physics.add.sprite(100, 450, 'player');
+            enemy = this.physics.add.sprite(700, 450, 'enemy');
+
+            // Activer la collision entre les sprites
+            this.physics.add.collider(player, enemy);
+
+            // Ajouter des contrôles pour le joueur (par exemple, flèches du clavier)
+            this.cursors = this.input.keyboard.createCursorKeys();
+        }
+
+        function update() {
+            // Réinitialiser les vitesses du joueur
+            player.setVelocity(0);
+
+            // Contrôles du joueur
+            if (this.cursors.left.isDown) {
+                player.body.velocity.y -= 300
+            } else if (this.cursors.right.isDown) {
+                player.body.velocity.y += 300
+            }
+
+            if (this.cursors.up.isDown) {
+                player.body.velocity.x += 300
+            } else if (this.cursors.down.isDown) {
+                player.body.velocity.x -= 300
+            }
+        }
+    </script>
+</body>
+</html>

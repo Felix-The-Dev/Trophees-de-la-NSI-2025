@@ -4,21 +4,19 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+    <link rel="stylesheet" href="styles/test.css">
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3/dist/phaser.min.js"></script>
 </head>
 <body>
-    <div class="container">
+  <div id="tests"> <!--Test for the python server (not important)-->
+    <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Test.py
+    <div id="nocss"> CSS inaccessible</div>
+    <div id="noJS"> JS inaccessible</div>
+  </div><br><br>
 
-    </div>
-    <script>
-      container = document.querySelector("#container")
-      container.innerHTML.toggle("test", "")
-      setTimeout(() => {
-        container.innerHTML.toggle("test")
-      }, 500);
-    </script>
+  <script type="module" src="code/map.js"></script>
 
-    <script>
-      window.location.href = "map.py";
-    </script>
+
+  <script type="module" src="code/test.js"></script>
 </body>
 </html>

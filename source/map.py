@@ -1,8 +1,11 @@
 from urllib.parse import parse_qs
+import os
 import json
 
  
 def app(environ, start_response):
+
+    # récupération des données de l'utilisateur
     with open('userdatas/users.json', 'r', encoding='utf-8') as users_table:
         users = json.load(users_table)
 
@@ -27,7 +30,31 @@ def app(environ, start_response):
         
         joueur_joueuse = "La joueuse" if user_datas["e"] == "e" else "Le joueur"
 
+    # récupération des dialogues stoqués dans les fichiers de /dialogue
+    dialogues = {} 
 
+    # table pour transformer les mentions de valeurs comme le nom du player "{player_name}" par leur vrai valeur
+    replacements = {"{player_name}": user_datas["userName"], "{player_age}": user_datas["userAge"]}
+    
+    # Liste tous les fichiers dans le dossier
+    for nom_fichier in os.listdir("character_dialogs"):
+        chemin_fichier = os.path.join("character_dialogs/", nom_fichier)
+
+        # Vérifie si c'est un fichier (et non un sous-dossier)
+        if os.path.isfile(chemin_fichier):
+            with open(chemin_fichier, 'r', encoding='utf-8') as fichier:
+                contenu = fichier.read()
+
+                for what, to in replacements.items():
+                    contenu = contenu.replace(what, to)
+
+                dialogues[nom_fichier] = contenu
+
+    dialogues_str = ""
+    for nom_fichier, dialogue in dialogues.items():
+        dialogue = dialogue.replace("\n", "<br>")
+
+        dialogues_str+= f" <div id='{nom_fichier}'> {dialogue} </div>"
 
     html = f"""
 
@@ -41,7 +68,6 @@ def app(environ, start_response):
 
         <link rel="stylesheet" href="styles/test.css">
         <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
-        <script src="code/map.js"></script>
     </head>
     <body>
         <div id="tests">
@@ -50,8 +76,7 @@ def app(environ, start_response):
             <div id="noJS"> JS inaccessible</div>
         </div><br>
         
-
-         <div>
+        <div>
             <h2> Données reçues en post : </h2>
             {joueur_joueuse} s'appelle {user_datas["userName"]} <br>
             {joueur_joueuse} a {user_datas["userAge"]} ans <br>
@@ -59,6 +84,16 @@ def app(environ, start_response):
             {joueur_joueuse} pense avoir une note d'intelligence de {user_datas["userIntelligence"]} <br>
             {joueur_joueuse} a choisi comme premier choix {user_datas["userFirstChoice"]} <br>
         </div>
+
+        <div style="display:none">
+            <h2> Dialogues :  </h2>
+            {dialogues_str}
+        </div>
+
+        
+
+
+        <script type="module" src="code/map.js"></script>
         <script src="code/test.js"></script>
     </body>
     </html>
