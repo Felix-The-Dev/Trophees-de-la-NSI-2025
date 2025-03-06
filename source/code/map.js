@@ -57,32 +57,6 @@ export class Game extends Phaser.Scene{
         // On ajoute le PNJ
         this.axolotiti = new Character(this, 4500, 2150, 'axolotiti')
         
-
-        this.anims.create({
-            key: 'walk-down',
-            frames: this.anims.generateFrameNumbers('player', { start: 0, end: 3 }),
-            frameRate: 10,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-right',
-            frames: this.anims.generateFrameNumbers('player', { start: 4, end: 7 }),
-            frameRate: 10,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-left',
-            frames: this.anims.generateFrameNumbers('player', { start: 8, end: 9 }),
-            frameRate: 10,
-            repeat: -1
-        });
-        this.anims.create({
-            key: 'walk-up',
-            frames: this.anims.generateFrameNumbers('player', { start: 12, end: 15 }),
-            frameRate: 10,
-            repeat: -1
-        });
-
         // On ajoute les contrôles
         this.cursors = this.input.keyboard.createCursorKeys();
         this.keyZ = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.Z);
@@ -96,6 +70,7 @@ export class Game extends Phaser.Scene{
         this.input.keyboard.on('keydown', function (event) { if (event.ctrlKey) {event.preventDefault();}}); // On empêche le navigateur de faire des raccourcis clavier avec la toucheCONTROL
         
         this.keySPACE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
+        this.keyM = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.M);
         this.keyMINUS = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.NUMPAD_SUBTRACT);
         this.keyPLUS = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.NUMPAD_ADD);
         
@@ -112,6 +87,7 @@ export class Game extends Phaser.Scene{
         // this.terre1Layer.renderDebug(this.add.graphics());
         // this.player.setDebug(true, true, 0xff0000);
 
+        // this.axolotiti.body.onOverlap()
 
         
         
@@ -121,6 +97,8 @@ export class Game extends Phaser.Scene{
         this.cameras.main.startFollow(this.player);
 
         // MINIMAP : https://www.youtube.com/watch?v=E5R3op1NUnY
+        this.minimapVisibility = true
+
         this.minimapBorder = this.add.rectangle(
             this.scale.width - 212,
             8,
@@ -160,36 +138,47 @@ export class Game extends Phaser.Scene{
     update()
     {
         
-        // Courir
+        // --- Courir ---
+
         if (this.keyCTRL.isDown) {
-            this.player_speed = this.player.initial_speed*3
+            this.player.speed = this.player.initial_speed*3
+            this.player.walk_anim_speed = this.player.initial_walk_anim_speed * 2
+            if (this.player.running == false) { // Lorsque l'état de course change
+                this.player.anims.stop()
+                this.player.running = true
+            }
         }
         else{
-            this.player_speed = this.player.initial_speed
+            this.player.speed = this.player.initial_speed
+            this.player.walk_anim_speed = this.player.initial_walk_anim_speed
+            if (this.player.running == true) { // Lorsque l'état de course change
+                this.player.anims.stop()
+                this.player.running = false
+            }
         }
 
+
+        // ----- Mouvements du joueur   ----
+
         this.player.setVelocity(0); // On réinitialise la vélocité
-        this.player.interaction.body.x = this.player.x, 
-        this.player.interaction.body.y = this.player.y
         
         let anim;
 
-        // Mouvements du joueur    
         if (this.cursors.up.isDown || this.keyZ.isDown) {
-            this.player.body.velocity.y -= this.player_speed
+            this.player.body.velocity.y -= this.player.speed
             anim = 'walk-up'
         } 
         else if (this.cursors.down.isDown || this.keyS.isDown) {
-            this.player.body.velocity.y += this.player_speed
+            this.player.body.velocity.y += this.player.speed
             anim = 'walk-down'
         }
 
         if (this.cursors.right.isDown || this.keyD.isDown) {
-            this.player.body.velocity.x += this.player_speed
+            this.player.body.velocity.x += this.player.speed
             anim = 'walk-right'
         }
         else if (this.cursors.left.isDown  || this.keyQ.isDown) {
-            this.player.body.velocity.x -= this.player_speed
+            this.player.body.velocity.x -= this.player.speed
             anim = 'walk-left'
         }
 
@@ -198,14 +187,18 @@ export class Game extends Phaser.Scene{
         if (this.player.body.velocity.x == 0 && this.player.body.velocity.y == 0){
            this.player.anims.stop();
         }
-        else{
+        else{ // Sinon on joue son animation de marche
             this.playerMinimapIcon.setPosition(this.player.x, this.player.y) // Si le player bouge, on bouge aussi son marqueur sur la minimap
-            this.player.anims.play(anim, true);
+            this.player.anims.play({ key: anim, frameRate: this.player.walk_anim_speed }, true); // animation de marche
         }
 
+
+        // ----- Gestion des collisions ----
+        this.player.interaction.body.x = this.player.x, 
+        this.player.interaction.body.y = this.player.y
         
 
-        // Ajuster la profondeur du joueur en fonction de sa position
+        // ---- Profondeur du joueur en fonction de sa position ----
         let foregroundTiles = [33,  15, 16, 35, 36,  18, 19, 38, 39,  73,   137, 138, 139,   242, 261, 262, 263, 281, 282, 283, 301, 302, 303]
         if (foregroundTiles.includes(this.terre2Layer.getTileAtWorldXY(this.player.x, this.player.y, true).index-1)){
             this.player.setDepth(-8.5)
@@ -216,11 +209,24 @@ export class Game extends Phaser.Scene{
         }
 
 
-        // Minimap
+        // --- Minimap ---
 
         // On s'assure que la minimap reste centrée sur le joueur
         this.minimapCamera.centerOn(this.player.x, this.player.y);
 
+        if (this.keyM.isDown){
+            this.minimapVisibility = !this.minimapVisibility
+        }
+        if (this.minimapVisibility){
+            this.minimapCamera.setVisible(true)
+            this.minimapBorder.setVisible(true)
+            this.playerMinimapIcon.setVisible(true)
+        }
+        else{
+            this.minimapCamera.setVisible(false)
+            this.minimapBorder.setVisible(false)
+            this.playerMinimapIcon.setVisible(false)
+        }
         
         // Mettre à jour la position de l'icône du joueur sur la minimap
         this.playerMinimapIcon.setPosition(this.player.x, this.player.y);
@@ -249,7 +255,6 @@ export class Game extends Phaser.Scene{
         // Limiter le zoom pour éviter des valeurs extrêmes
         this.minimapCamera.zoom = Phaser.Math.Clamp(this.minimapCamera.zoom, 0.01, 0.5);
 
-
     }
 
     dialog()
@@ -270,7 +275,7 @@ export default new Phaser.Game({
         default: 'arcade',
         arcade: {
             gravity: { y: 0 },
-            // debug: true
+            debug: true
         }
     },
     scene: Game

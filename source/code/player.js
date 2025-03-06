@@ -19,6 +19,12 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         this.create_animations()
 
         this.initial_speed = 300
+        this.initial_walk_anim_speed = 8
+
+        this.running = false
+
+        this.speed = this.initial_speed
+        this.walk_anim_speed = this.initial_walk_anim_speed
 
         
         // On ajuste la taille du corps de collision du player
@@ -41,25 +47,25 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         this.anims.create({
             key: 'walk-down',
             frames: this.anims.generateFrameNumbers('player', { start: 0, end: 3 }),
-            frameRate: 15,
+            frameRate: 10,
             repeat: -1
         });
         this.anims.create({
             key: 'walk-right',
             frames: this.anims.generateFrameNumbers('player', { start: 4, end: 7 }),
-            frameRate: 15,
+            frameRate: 10,
             repeat: -1
         });
         this.anims.create({
             key: 'walk-left',
             frames: this.anims.generateFrameNumbers('player', { start: 8, end: 9 }),
-            frameRate: 15,
+            frameRate: 10,
             repeat: -1
         });
         this.anims.create({
             key: 'walk-up',
             frames: this.anims.generateFrameNumbers('player', { start: 12, end: 15 }),
-            frameRate: 15,
+            frameRate: 10,
             repeat: -1
         }); 
     }
