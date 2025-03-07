@@ -7,6 +7,7 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
     * @param {number} x
     * @param {number} y
     * @param {string} texture
+    * @param {string} dialog_file
     */
     constructor(scene, x, y, texture, dialog_file=NaN)
     {
