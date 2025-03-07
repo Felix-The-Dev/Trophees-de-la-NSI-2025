@@ -2,6 +2,7 @@ import Phaser from '../lib/phaser.js'
 import Player from './player.js'
 import Character from './character.js'
 import Minimap from './minimap.js';
+import DialogBox from './dialog_box.js';
 
 export class Game extends Phaser.Scene{
     constructor()
@@ -20,11 +21,14 @@ export class Game extends Phaser.Scene{
         
         // Charger le sprite du pnj
         this.load.spritesheet('axolotiti', '../assets/axolotiti-sprite.png', { frameWidth: 21, frameHeight: 22, margin: 1});
-        this.load.image('dialog-zone', '../assets/dialog.png');
+        
+        // Charger l'image de la boite de dialogue
+        this.load.image('dialog-box', '../assets/dialog-box.png');
+        this.load.image('dialog-bubble', '../assets/dialog-bubble.png');
 
-        // Vérifiez si les ressources sont chargées
+        // Vérifier si les ressources sont chargées
         this.load.on('complete', () => {
-            console.log('All resources loaded');
+            console.info('All resources loaded');
         });
     }
 
@@ -38,6 +42,10 @@ export class Game extends Phaser.Scene{
         this.keyQ = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.Q);
         this.keyS = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.S);
         this.keyD = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
+        this.keyONE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.NUMPAD_ONE);
+        this.keyTWO = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.NUMPAD_TWO);
+        this.keyTHREE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.NUMPAD_THREE);
+        this.keyESCAPE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.ESC);
 
         // dev options
         this.keySHIFT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SHIFT);
@@ -76,7 +84,7 @@ export class Game extends Phaser.Scene{
         this.cameras.main.startFollow(this.player);
         
         // On ajoute le PNJ
-        this.axolotiti = new Character(this, 4500, 2150, 'axolotiti')
+        this.axolotiti = new Character(this, 4500, 2150, 'axolotiti', 'axolotiti.json')
         
         
 
@@ -88,6 +96,10 @@ export class Game extends Phaser.Scene{
         this.physics.add.collider(this.player.interaction.body, this.terre2Layer);
         this.physics.add.collider(this.player.interaction.body, this.axolotiti);
 
+        this.physics.add.overlap(this.player.interaction, this.axolotiti, (player, axolotiti) => {
+            this.player.interaction_possible = true
+            this.player.character_to_interact = axolotiti
+        }, null, this)
 
         // this.terre1Layer.renderDebug(this.add.graphics());
         // this.player.setDebug(true, true, 0xff0000);
@@ -95,9 +107,10 @@ export class Game extends Phaser.Scene{
 
 
         // this.axolotiti.body.onOverlap()
-        
-        // this.dialogZone = this.add.image()
+        this.dialog_box = new DialogBox(this, this.scale.width/2, this.scale.height-10, "dialog-box")
 
+        this.player.dialog_bubble = this.add.image(this.player.x, this.player.y, "dialog-bubble").setOrigin(0).setScale(0.05);
+        
 
 
 
@@ -113,20 +126,37 @@ export class Game extends Phaser.Scene{
 
         this.minimap.ignore([this.player])
         
-        this.minimap.playerMinimapIcon = this.add.circle(this.player.x, this.player.y, 60, 0xff0000, 1).setOrigin(0.5);
-
+        // this.minimap.playerMinimapIcon = this.add.circle(this.player.x, this.player.y, 60, 0xff0000, 1).setOrigin(0.5);
+        this.minimap.playerMinimapIcon = this.add.triangle(
+            this.player.x, this.player.y, 
+            -70, -80,
+            +70, -80,
+            0, +100,
+            0xff0000, 1
+        ).setOrigin(0)
         this.cameras.main.ignore([this.minimap.playerMinimapIcon])
     }
 
     
     update()
-    {
+    { 
         // On effectue les updates du player lorsqu'il se déplace (touches du clavier passées par défaut)
-        this.player.move()
+        if (this.player.can_move){
+            this.player.move()
+        }
+        // On gère les interactions avec les personnages
+        if (this.player.can_interact){
+            this.player.manageInteractions(false)
+        }
+        else if (this.dialog_box.all_displayed){ 
+            this.player.manageInteractions(true) //seule sont possibles les interactions d'options dans les dialogues
+        }
 
 
         // ----- Gestion des collisions ----
         
+
+
 
         // ---- Profondeur du joueur par rapport aux tuiles en fonction de sa position ----
         let foregroundTiles = [33,  15, 16, 35, 36,  18, 19, 38, 39,  73,   137, 138, 139,   242, 261, 262, 263, 281, 282, 283, 301, 302, 303]
@@ -136,8 +166,6 @@ export class Game extends Phaser.Scene{
         else{
             this.player.setDepth(0)
         }
-
-
 
         // --- Minimap ---
 
@@ -172,7 +200,7 @@ export default new Phaser.Game({
         default: 'arcade',
         arcade: {
             gravity: { y: 0 },
-            debug: true
+            // debug: true
         }
     },
     scene: Game

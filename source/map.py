@@ -5,7 +5,7 @@ import json
  
 def app(environ, start_response):
 
-    # récupération des données de l'utilisateur
+    # ----- Récupération des données de l'utilisateur ----
     with open('userdatas/users.json', 'r', encoding='utf-8') as users_table:
         users = json.load(users_table)
 
@@ -30,7 +30,10 @@ def app(environ, start_response):
         
         joueur_joueuse = "La joueuse" if user_datas["e"] == "e" else "Le joueur"
 
-    # récupération des dialogues stoqués dans les fichiers de /dialogue
+
+
+
+    # ----- Récupération des dialogues stoqués dans les fichiers de /dialogue -----
     dialogues = {} 
 
     # table pour transformer les mentions de valeurs comme le nom du player "{player_name}" par leur vrai valeur
@@ -52,9 +55,10 @@ def app(environ, start_response):
 
     dialogues_str = ""
     for nom_fichier, dialogue in dialogues.items():
-        dialogue = dialogue.replace("\n", "<br>")
 
         dialogues_str+= f" <div id='{nom_fichier}'> {dialogue} </div>"
+    print(dialogues_str)
+
 
     html = f"""
 
@@ -76,8 +80,8 @@ def app(environ, start_response):
             <div id="noJS"> JS inaccessible</div>
         </div><br>
         
-        <div>
-            <h2> Données reçues en post : </h2>
+        <div id="player_datas">
+            <h2> Données détectées du joueur : </h2>
             {joueur_joueuse} s'appelle {user_datas["userName"]} <br>
             {joueur_joueuse} a {user_datas["userAge"]} ans <br>
             {joueur_joueuse} a comme couleur préférée le {user_datas["userFavoriteColor"]} <br>
@@ -85,7 +89,7 @@ def app(environ, start_response):
             {joueur_joueuse} a choisi comme premier choix {user_datas["userFirstChoice"]} <br>
         </div>
 
-        <div style="display:none">
+        <div id="dialogs" style="display:none">
             <h2> Dialogues :  </h2>
             {dialogues_str}
         </div>

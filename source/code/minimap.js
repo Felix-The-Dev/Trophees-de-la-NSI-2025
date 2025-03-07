@@ -49,6 +49,31 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
         this.ignore([this.border])
 
     }
+
+    rotatePlayerIcon(orientation){
+        switch (orientation) {
+            case "North":
+                this.playerMinimapIcon.setAngle(180);
+                break;
+
+            case "South":
+                this.playerMinimapIcon.setAngle(0);
+                break;  
+
+            case "Est":
+                this.playerMinimapIcon.setAngle(-90);
+                break;  
+
+            case "West":
+                this.playerMinimapIcon.setAngle(90);
+                break;  
+
+            default:
+                this.playerMinimapIcon.setAngle(orientation-90);
+                break;
+        }
+    }
+
     manageVisibility(keyM = this.scene.keyM){
         /**
          * Méthode à utiliser dans update qui premet le switch de la visibilité de la caméra à l'appuie sur la touche M

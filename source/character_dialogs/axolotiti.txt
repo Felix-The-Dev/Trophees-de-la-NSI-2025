@@ -1,7 +1,48 @@
+--- First meet ---
+
 [axolotiti]
-Hello ! Je m'appelle axolotiti
+Oh ! Bonjour ! Ca faisait bien longtemps que je n'avais pas vu de visiteurs ici ! 
+Qui es-tu, voyageur ?
+
+
 
 [player choices]
----> Hello ! moi c'est {player_name}
----> Que fais tu ici ?
----> Ou sommes nous ?
+
+--> Je m'appelle {player_name} et toi ? Qui es-tu ? {player_name}
+    
+    [axolotiti]
+    Enchanté, {player_name}, moi je suis Axolotiti, l'esprit de cette forêt. 
+    Je vis depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire
+    Désormais, je teste la mémoire de ceux qui passent.
+    Veux-tu tester ta mémoire avec moi ?
+
+    [player choices]
+    --> Oui, je veux bien
+        {lancement du jeu}
+    --> Non, merci
+        {ends dialog}
+
+
+
+--> Où sommes nous ?
+
+    [axolotiti]
+    Nous sommes dans ma forêt. 
+    Je vis depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire.
+    Désormais, je teste la mémoire de ceux qui passent.
+    Veux-tu tester ta mémoire avec moi ?
+
+    [player choices]
+    --> Oui, je veux bien
+        {lancement du jeu}
+    --> Non, merci
+        {ends dialog}
+
+
+
+--> Je veux partir
+    {ends dialog}
+
+
+
+--- Next meets ---

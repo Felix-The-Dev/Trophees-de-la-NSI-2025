@@ -19,8 +19,9 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         this.scene.physics.add.existing(this);
 
         this.setScale(1.5)
-        this.create_animations()
+        this.createAnimations()
 
+        this.can_move = true
         this.initial_speed = 300
         this.initial_walk_anim_speed = 8
 
@@ -28,6 +29,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
 
         this.speed = this.initial_speed
         this.walk_anim_speed = this.initial_walk_anim_speed
+
+        this.orientation = "South"
 
         
         // On ajuste la taille du corps de collision du player
@@ -38,17 +41,152 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         // console.log(scene.physics.addBody())
 
 
+        this.can_interact = true
         this.interaction = scene.physics.add.sprite(this.x, this.y);
-        this.interaction.body.setSize(this.width*2, this.height*2);
+        this.interaction.setSize(this.width*3, this.height*2.5);
+        this.interaction.body.setSize(this.width*3, this.height*2.5);
 
-
-        // this.bodies_container = scene.add.container(this.x, this.y);
-        // this.ground_body = scene.physics.add.body(this.x, this.y, this.width*3, this.height)
-        // this.ground_body.setGameObject() 
+        this.interaction_possible = false
+        this.dialog_bubble
     }
 
 
-    create_animations(){
+
+    move(cursors = this.scene.cursors, keyZ = this.scene.keyZ, keyQ = this.scene.keyQ, keyS = this.scene.keyS, keyD = this.scene.keyD, keyCTRL = this.scene.keyCTRL){
+        /**
+         * Méthode à utiliser dans update qui réalise les updates de déplacement du player
+         * @param {Phaser.Types.Input.Keyboard.CursorKeys} cursors - Les curseurs
+         * @param {Phaser.Input.Keyboard.Key} keyZ - La touche Z
+         * @param {Phaser.Input.Keyboard.Key} keyQ - La touche Q
+         * @param {Phaser.Input.Keyboard.Key} keyS - La touche S
+         * @param {Phaser.Input.Keyboard.Key} keyD - La touche D
+         * @param {Phaser.Input.Keyboard.Key} keyCTRL - La touche CONTROL
+        */
+        // On s'assure que les évennements des touches flèches et ZQSD ont bien été définies dans le init
+        console.assert(typeof cursors !== 'undefined', "Phaser game error : [player.move()] Les curseurs n'ont pas été définis dans create")
+        console.assert(typeof keyZ !== 'undefined', "Phaser game error : [player.move()] La touche Z n'a pas été définis dans create")
+        console.assert(typeof keyQ !== 'undefined', "Phaser game error : [player.move()] La touche Q n'a pas été définis dans create")
+        console.assert(typeof keyS !== 'undefined', "Phaser game error : [player.move()] La touche S n'a pas été définis dans create")
+        console.assert(typeof keyD !== 'undefined', "Phaser game error : [player.move()] La touche D n'a pas été définis dans create")
+        console.assert(typeof keyCTRL !== 'undefined', "Phaser game error : [player.move()] La touche CTRL n'a pas été définis dans create")
+        
+        if (this.can_move){
+
+
+            // --- Courir ---
+            if (keyCTRL.isDown) {
+                this.speed = this.initial_speed*3
+                this.walk_anim_speed = this.initial_walk_anim_speed * 2
+                if (this.running == false) { // Lorsque l'état de course change
+                    this.anims.stop()
+                    this.running = true
+                }
+            }
+            else{
+                this.speed = this.initial_speed
+                this.walk_anim_speed = this.initial_walk_anim_speed
+                if (this.running == true) { // Lorsque l'état de course change
+                    this.anims.stop()
+                    this.running = false
+                }
+            }
+
+
+            // ----- Mouvements du joueur   ----
+
+            this.setVelocity(0); // On réinitialise la vélocité
+            
+            let anim;
+
+            if (cursors.up.isDown || keyZ.isDown) {
+                this.body.velocity.y -= this.speed
+                anim = 'walk-up' 
+                this.orientation = "North"
+            } 
+            else if (cursors.down.isDown || keyS.isDown) {
+                this.body.velocity.y += this.speed
+                anim = 'walk-down'           
+                this.orientation = "South"
+            }
+
+            if (cursors.right.isDown || keyD.isDown) {
+                this.body.velocity.x += this.speed
+                anim = 'walk-right'
+                this.orientation = "Est"
+            }
+            else if (cursors.left.isDown  || keyQ.isDown) {
+                this.body.velocity.x -= this.speed
+                anim = 'walk-left'
+                this.orientation = "West"
+            }
+
+            // On calcule l'angle dans lequel va le player
+            this.orientation_angle = Phaser.Math.RadToDeg(Math.atan2(this.body.velocity.y, this.body.velocity.x));
+
+            // Si le joueur est immobile, on stoppe les animations
+            if (this.body.velocity.x == 0 && this.body.velocity.y == 0){
+            this.anims.stop();
+            }
+            else{ // Sinon on joue son animation de marche
+                this.scene.minimap.playerMinimapIcon.setPosition(this.x, this.y) // Si le player bouge, on bouge aussi son marqueur sur la minimap
+                this.scene.minimap.rotatePlayerIcon(this.orientation_angle)
+                this.anims.play({ key: anim, frameRate: this.walk_anim_speed }, true); // animation de marche
+            }
+
+
+            //----Reposition du corp d'interaction---
+            this.interaction.x = this.x
+            this.interaction.y = this.y
+
+        }
+    
+    }
+
+    manageInteractions(restricted_interactions, keySPACE=this.scene.keySPACE, keyONE = this.scene.keyONE, keyTWO = this.scene.keyTWO, keyTHREE = this.scene.keyTHREE){
+        /**
+         * Méthode qui gère les interaction entre le joueur et les personnages (dialogues)
+         * @param {Phaser.Input.Keyboard.Key} keySPACE - La touche ESPACE
+         * @param {Phaser.Input.Keyboard.Key} keyONE - La touche 1 du pavé numérique
+         * @param {Phaser.Input.Keyboard.Key} keyTWO - La touche 2 du pavé numérique
+         * @param {Phaser.Input.Keyboard.Key} keyTHREE - La touche 3 du pavé numérique
+        */
+        console.assert(typeof keySPACE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche SPACE n'a pas été définis dans create")
+        console.assert(typeof keyONE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche ONE n'a pas été définis dans create")
+        console.assert(typeof keyTWO !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche TWO n'a pas été définis dans create")
+        console.assert(typeof keyTHREE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche THREE n'a pas été définis dans create")
+        
+        if (!restricted_interactions){
+            if (this.interaction_possible){
+                this.showDialogBubble()
+                this.interaction_possible = false // lors de l'overlap, remis à true (pour la gestion losqu'il n'y a pas d'overlap)
+    
+                if (keySPACE.isDown){ // lorsque le player choisit d'interagir
+                    this.stopControls()
+                    this.character_to_interact.interact("listen", true) 
+                }
+            } 
+            else{
+                this.showDialogBubble(false)
+            }
+        }
+        else{
+            this.showDialogBubble(false)
+            
+            if (keyONE.isDown){ // choix un validé
+                this.character_to_interact.interact("talk", false, "1")
+            }
+            else if (keyTWO.isDown){ // choix deux validé
+                this.character_to_interact.interact("talk", false, "2")
+            }
+            else if (keyTHREE.isDown){ // choix trois validé
+                this.character_to_interact.interact("talk", false, "3")
+            }
+
+        }
+        
+    }
+
+    createAnimations(){
         this.anims.create({
             key: 'walk-down',
             frames: this.anims.generateFrameNumbers('player', { start: 0, end: 3 }),
@@ -75,85 +213,37 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         }); 
     }
 
+    showDialogBubble(value=true){
+        this.dialog_bubble.setVisible(value)
+        switch (this.orientation) {
+            case "North":
+                this.dialog_bubble.x = this.x + this.width*0.75
+                this.dialog_bubble.y = this.y - this.height*0.75
+                this.dialog_bubble.setFlipX(true)
+                break;
 
-    move(cursors = this.scene.cursors, keyZ = this.scene.keyZ, keyQ = this.scene.keyQ, keyS = this.scene.keyS, keyD = this.scene.keyD, keyCTRL = this.scene.keyCTRL){
-        /**
-         * Méthode à utiliser dans update qui réalise les updates de déplacement du player
-         * @param {Phaser.Types.Input.Keyboard.CursorKeys} cursors - Les curseurs
-         * @param {Phaser.Input.Keyboard.Key} keyZ - La touche Z
-         * @param {Phaser.Input.Keyboard.Key} keyQ - La touche Q
-         * @param {Phaser.Input.Keyboard.Key} keyS - La touche S
-         * @param {Phaser.Input.Keyboard.Key} keyD - La touche D
-         * @param {Phaser.Input.Keyboard.Key} keyCTRL - La touche CONTROL
-        */
-        // On s'assure que les évennements des touches flèches et ZQSD ont bien été définies dans le init
-        console.assert(typeof cursors !== 'undefined', "Phaser game error : [player.move()] Les curseurs n'ont pas été définis dans create")
-        console.assert(typeof keyZ !== 'undefined', "Phaser game error : [player.move()] La touche Z n'a pas été définis dans create")
-        console.assert(typeof keyQ !== 'undefined', "Phaser game error : [player.move()] La touche Q n'a pas été définis dans create")
-        console.assert(typeof keyS !== 'undefined', "Phaser game error : [player.move()] La touche S n'a pas été définis dans create")
-        console.assert(typeof keyD !== 'undefined', "Phaser game error : [player.move()] La touche D n'a pas été définis dans create")
-        console.assert(typeof keyCTRL !== 'undefined', "Phaser game error : [player.move()] La touche CTRL n'a pas été définis dans create")
-        
+            case "South":
+                this.dialog_bubble.x = this.x + this.width*0.75
+                this.dialog_bubble.y = this.y - this.height*0.75
+                this.dialog_bubble.setFlipX(true)
+                break;  
 
+            case "Est":
+                this.dialog_bubble.x = this.x + this.width*0.75
+                this.dialog_bubble.y = this.y - this.height*0.75
+                this.dialog_bubble.setFlipX(true)
+                break;  
 
-
-        // --- Courir ---
-        if (keyCTRL.isDown) {
-            this.speed = this.initial_speed*3
-            this.walk_anim_speed = this.initial_walk_anim_speed * 2
-            if (this.running == false) { // Lorsque l'état de course change
-                this.anims.stop()
-                this.running = true
-            }
+            case "West":
+                this.dialog_bubble.x = this.x - this.width*1.75
+                this.dialog_bubble.y = this.y - this.height*0.75
+                this.dialog_bubble.setFlipX(false)
+                break; 
         }
-        else{
-            this.speed = this.initial_speed
-            this.walk_anim_speed = this.initial_walk_anim_speed
-            if (this.running == true) { // Lorsque l'état de course change
-                this.anims.stop()
-                this.running = false
-            }
-        }
+    }
 
-
-        // ----- Mouvements du joueur   ----
-
-        this.setVelocity(0); // On réinitialise la vélocité
-        
-        let anim;
-
-        if (cursors.up.isDown || keyZ.isDown) {
-            this.body.velocity.y -= this.speed
-            anim = 'walk-up'
-        } 
-        else if (cursors.down.isDown || keyS.isDown) {
-            this.body.velocity.y += this.speed
-            anim = 'walk-down'
-        }
-
-        if (cursors.right.isDown || keyD.isDown) {
-            this.body.velocity.x += this.speed
-            anim = 'walk-right'
-        }
-        else if (cursors.left.isDown  || keyQ.isDown) {
-            this.body.velocity.x -= this.speed
-            anim = 'walk-left'
-        }
-
-
-        // Si le joueur est immobile, on stoppe les animations
-        if (this.body.velocity.x == 0 && this.body.velocity.y == 0){
-           this.anims.stop();
-        }
-        else{ // Sinon on joue son animation de marche
-            this.scene.minimap.playerMinimapIcon.setPosition(this.x, this.y) // Si le player bouge, on bouge aussi son marqueur sur la minimap
-            this.anims.play({ key: anim, frameRate: this.walk_anim_speed }, true); // animation de marche
-        }
-
-
-        // //----Reposition du corp d'interaction---
-        this.interaction.x = this.x
-        this.interaction.y = this.y
-    
+    stopControls(){
+        this.can_move = false
+        this.can_interact = false
     }
 }
