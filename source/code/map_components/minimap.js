@@ -1,13 +1,15 @@
-﻿import Phaser from '../lib/phaser.js'
+﻿import Phaser from '../../lib/phaser.js'
+import KeybordManager from './keybord_manager.js'
 
 export default class Minimap extends Phaser.Cameras.Scene2D.Camera
 {
     /**
-    * @param {Phaser.Scene} scene
-    * @param {number} x
-    * @param {number} y
-    * @param {number} width
-    * @param {number} height
+     * Objet-Camera représentant la minimap
+     * @param {Phaser.Scene} scene
+     * @param {number} x
+     * @param {number} y
+     * @param {number} width
+     * @param {number} height
     */
     constructor(scene, x, y, width, height)
     {
@@ -31,6 +33,11 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
         this.visibility_recently_changed = false
     }
 
+    /**
+     * Méthode qui applique une bordure à la minimap
+     * @param {Number} weight - L'épaisseur de la bordure
+     * @param {Number} color -  La couleur de la bordure
+    */
     setBorder(weight, color){
         if (typeof this.border !== 'undefined'){
             this.border.destroy() // Si il y avait déjà une bordure, on la supprime
@@ -50,6 +57,11 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
 
     }
 
+
+    /**
+     * Méthode qui tourne l'icon du player sur la minimap dans une certaine orientation
+     * @param {Number|String} orientation - L'orientation à appliquer. Sous forme de valeur de l'angle ou sous forme de texte des points cardinaux
+    */
     rotatePlayerIcon(orientation){
         switch (orientation) {
             case "North":
@@ -74,13 +86,14 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
         }
     }
 
-    manageVisibility(keyM = this.scene.keyM){
-        /**
-         * Méthode à utiliser dans update qui premet le switch de la visibilité de la caméra à l'appuie sur la touche M
-         * @param {Phaser.Input.Keyboard.Key} keyM - La touche M
-        */
 
-        // On s'assure que les évennements des touches flèches et ZQSD ont bien été définies dans le init
+    /**
+     * Méthode à utiliser dans update qui premet le switch de la visibilité de la caméra à l'appuie sur la touche M
+     * @param {KeybordManager} keybord_manager - Le gestionnaire des contrôles
+    */
+    manageVisibility(keybord_manager = this.scene.keybord_manager){
+        let keyM = keybord_manager.keyM
+        // On s'assure que la touche M a bien été définies dans la scene principale
         console.assert(typeof keyM !== 'undefined', "Phaser game error : [minimap.manageVisibility()] : La touche M n'a pas été définis dans create")
         
         if (keyM.isDown){
@@ -105,15 +118,19 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
         }
 
     }
-    manageZoom(keyPLUS=this.scene.keyPLUS, keyMINUS=this.scene.keyMINUS, keySHIFT=this.scene.keySHIFT){
-        /**
-         * Méthode à utiliser dans update qui premet la gestion du zoom de la caméra à l'appuie des touches - et +
-         * @param {Phaser.Input.Keyboard.Key} keyPLUS - La touche plus
-         * @param {Phaser.Input.Keyboard.Key} keyMINUS - La touche minus
-         * @param {Phaser.Input.Keyboard.Key} keySHIFT - La touche shift
-        */
 
-        // On s'assure que les évennements des touches flèches et ZQSD ont bien été définies dans le init
+
+
+    /**
+     * Méthode à utiliser dans update qui premet la gestion du zoom de la caméra à l'appuie des touches - et +
+     * @param {KeybordManager} keybord_manager - Le gestionnaire des contrôles
+    */
+    manageZoom(keybord_manager = this.scene.keybord_manager){
+
+        let keyPLUS = keybord_manager.keyPLUS
+        let keyMINUS = keybord_manager.keyMINUS
+        let keySHIFT = keybord_manager.keySHIFT
+        // On s'assure que les touches + , - et shift ont bien été définies dans la scene principale
         console.assert(typeof keyPLUS !== 'undefined', "Phaser game error : [minimap.manageeZoom()] : La touche PLUS n'a pas été définis dans create")
         console.assert(typeof keyMINUS !== 'undefined', "Phaser game error : [minimap.manageZoom()] : La touche MINUS n'a pas été définis dans create")
         console.assert(typeof keySHIFT !== 'undefined', "Phaser game error : [minimap.manageZoom()] : La touche SHIFT n'a pas été définis dans create")

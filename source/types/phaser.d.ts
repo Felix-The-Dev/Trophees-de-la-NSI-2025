@@ -2926,7 +2926,7 @@ declare namespace Phaser {
                  * @param y The vertical coordinate to center on.
                  * @param out A Vector2 to store the values in. If not given a new Vector2 is created.
                  */
-                getScroll(x: number, y: number, out?: Phaser.Math.Vector2): Phaser.Math.Vector2;
+                getScroll(x: number, y: number, out?: Phaser..Vector2): Phaser.Math.Vector2;
 
                 /**
                  * Moves the Camera horizontally so that it is centered on the given x coordinate, bounds allowing.

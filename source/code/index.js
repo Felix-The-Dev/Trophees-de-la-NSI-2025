@@ -1,6 +1,9 @@
 activetimeouts = 0
 
 
+/**
+* Fonction qui crée les évennements pour affihcer lettre par lettre un texte
+*/
 function letter_by_letter(classname=".letter_by_letter", speed=100, on_end=false) 
 {
     let delay = speed,
@@ -34,6 +37,10 @@ function letter_by_letter(classname=".letter_by_letter", speed=100, on_end=false
     });
 }
 
+
+/**
+* Fonction qui affiche le popup lettre par lettre
+*/
 function print_datas() {
     
     var popupName = document.getElementById("popupName")
@@ -131,6 +138,9 @@ function glitch_popup_out() {
 
 
 
+/**
+* Executer lorsque le joueur clique sur le oui final
+*/
 function yes_pressed() {
 
     datas = get_datas();
@@ -139,6 +149,9 @@ function yes_pressed() {
     window.location.href = "map.py";
 }
 
+/**
+* Executer lorsque le joueur clique sur le non final
+*/
 function no_pressed() {
     document.getElementById("shadow_if_no").style.display = "block"
 
@@ -178,10 +191,11 @@ function no_pressed() {
 }
 
 
+
+/**
+ * Fonction qui récupère les données entrées par l'utilisateur
+ */
 function get_datas() {
-    /**
-     * Récupère les données entrées par l'utilisateur
-     */
     var inputName = document.getElementById("inputName")
     var inputAge = document.getElementById("inputAge")
     
@@ -223,6 +237,11 @@ function get_datas() {
 }
 
 
+/**
+* Fonction qui envoie les datas fournies sur le serveur.
+* @param {Object} data - Les données sous forme d'un dictionnaire
+* @param {String} traitement_page - La page de traitement sur le serveur
+*/
 function sendData(data, traitement_page) {
     // Convertir le dictionnaire en une chaîne de requête
     const formBody = new URLSearchParams();

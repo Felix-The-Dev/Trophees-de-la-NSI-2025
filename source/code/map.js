@@ -1,8 +1,9 @@
 import Phaser from '../lib/phaser.js'
-import Player from './player.js'
-import Character from './character.js'
-import Minimap from './minimap.js';
-import DialogBox from './dialog_box.js';
+import Player from './map_components/player.js'
+import Character from './map_components/character.js'
+import Minimap from './map_components/minimap.js';
+import DialogBox from './map_components/dialog_box.js';
+import KeybordManager from './map_components/keybord_manager.js';
 
 export class Game extends Phaser.Scene{
     constructor()
@@ -36,28 +37,8 @@ export class Game extends Phaser.Scene{
     {
 
         // ----- Contrôles -----
-
-        this.cursors = this.input.keyboard.createCursorKeys();
-        this.keyZ = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.Z);
-        this.keyQ = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.Q);
-        this.keyS = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.S);
-        this.keyD = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.D);
-        this.keyONE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.NUMPAD_ONE);
-        this.keyTWO = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.NUMPAD_TWO);
-        this.keyTHREE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.NUMPAD_THREE);
-        this.keyESCAPE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.ESC);
-
-        // dev options
-        this.keySHIFT = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SHIFT);
-        this.keyCTRL = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.CTRL);
-        this.input.keyboard.on('keydown', function (event) { if (event.ctrlKey) {event.preventDefault();}}); // On empêche le navigateur de faire des raccourcis clavier avec la toucheCONTROL
-        
-        this.keySPACE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);
-        this.keyM = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.M);
-        this.keyMINUS = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.NUMPAD_SUBTRACT);
-        this.keyPLUS = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.NUMPAD_ADD);
-        
-        
+        this.keybord_manager = new KeybordManager(this)
+        this.keybord_manager.loadControls()
         
         // ----- Carte, Layers et Tilesets -----
 
@@ -109,7 +90,7 @@ export class Game extends Phaser.Scene{
         // this.axolotiti.body.onOverlap()
         this.dialog_box = new DialogBox(this, this.scale.width/2, this.scale.height-10, "dialog-box")
 
-        this.player.dialog_bubble = this.add.image(this.player.x, this.player.y, "dialog-bubble").setOrigin(0).setScale(0.05);
+        this.player.dialog_bubble = this.add.image(this.player.x, this.player.y, "dialog-bubble").setOrigin(0).setScale(0.05).setVisible(false);
         
 
 
@@ -140,6 +121,7 @@ export class Game extends Phaser.Scene{
     
     update()
     { 
+        // ----- Mouvemens et Interactions du joueur ----
         // On effectue les updates du player lorsqu'il se déplace (touches du clavier passées par défaut)
         if (this.player.can_move){
             this.player.move()
@@ -153,10 +135,11 @@ export class Game extends Phaser.Scene{
         }
 
 
+        // ----- Boite de dialogue ----
+        this.dialog_box.updateInterface()
+
         // ----- Gestion des collisions ----
         
-
-
 
         // ---- Profondeur du joueur par rapport aux tuiles en fonction de sa position ----
         let foregroundTiles = [33,  15, 16, 35, 36,  18, 19, 38, 39,  73,   137, 138, 139,   242, 261, 262, 263, 281, 282, 283, 301, 302, 303]
@@ -167,29 +150,39 @@ export class Game extends Phaser.Scene{
             this.player.setDepth(0)
         }
 
-        // --- Minimap ---
 
+        // --- Minimap ---
         // On effectue les updates de la minimap de gestion de sa visibilité et de son zoom (touches du clavier passées par défaut) 
         this.minimap.manageVisibility()
         this.minimap.manageZoom()
-
         // On s'assure que la minimap reste centrée sur le joueur
         this.minimap.centerOn(this.player.x, this.player.y);
-
-        // On met à jour la position de l'icône du joueur sur la minimap
-        // this.minimap.playerMinimapIcon.setPosition(this.player.x, this.player.y);
   
 
     }
 
-    dialog()
+    changePage(page)
     {
-        
+        this.white_layer = this.add.rectangle(0, 0, this.sys.game.config.width, this.sys.game.config.height, 0xffffff);
+        this.white_layer.setOrigin(0);
+        this.white_layer.setAlpha(0); // Le rectangle est initialement transparent
+
+        this.tweens.add({
+            targets: this.white_layer,
+            alpha: 1, // Augmenter l'opacité à 1 (complètement opaque)
+            duration: 5000, // Durée de l'effet en millisecondes
+            ease: 'Linear',
+            onComplete: () => {
+                // Changer de page après effet
+                window.location.href = page;
+            }
+        });
     }
 }
 
 export default new Phaser.Game({
     type: Phaser.AUTO,
+    parent: 'game', // ID du div parent
     width: 800,
     height: 600,
     pixelArt: true,
@@ -200,7 +193,6 @@ export default new Phaser.Game({
         default: 'arcade',
         arcade: {
             gravity: { y: 0 },
-            // debug: true
         }
     },
     scene: Game

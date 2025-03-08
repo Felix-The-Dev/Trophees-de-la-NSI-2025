@@ -1,13 +1,14 @@
-﻿import Phaser from '../lib/phaser.js'
+﻿import Phaser from '../../lib/phaser.js'
 
 export default class Character extends Phaser.Physics.Arcade.Sprite
 {
     /**
-    * @param {Phaser.Scene} scene
-    * @param {number} x
-    * @param {number} y
-    * @param {string} texture
-    * @param {string} dialog_file
+     * Objet-Sprite représentant n'importe quel personnage avec lequel le joueur peut interagir pour parler
+     * @param {Phaser.Scene} scene
+     * @param {number} x
+     * @param {number} y
+     * @param {string} texture
+     * @param {string} dialog_file
     */
     constructor(scene, x, y, texture, dialog_file=NaN)
     {
@@ -31,6 +32,10 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
         this.body.immovable = true
     }
 
+    /**
+     * Méthode permettant de récupérer le json du dialogue présent dans le HTML sous forme d'un disctionnaire
+     * @returns {Object} Le dialogue
+    */
     getDialog(){
 
         if (document.getElementById(this.dialog_file) != null){
@@ -43,11 +48,19 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
         }
     }
 
+
+    /**
+     * Méthode permetant de lancer une interaction avec le personnage
+     * @param {String} method La façon d'interagir : Soit on demande à ce que le personnage parle (listen) soit on choisit une réponse à lui donner (talk)
+     * @param {Boolean} first_sentence Est ce qu'il s'agit de la première phrase du dialogue avec ce personnage (pour initialiser l'objet actual_dialog_tree à la racine du dialogue json)
+     * @param {String} talk_value Si la méthode est talk, on fournit le numéro de la réponse que l'on veut donner sous forme de chaine : "1", "2", ou "3"
+     * @param {Boolean} debug Paramètre de débugging. Si activé, execute le dialogue dans la console.
+    */
     interact(method, first_sentence=true, talk_value=undefined, debug = false){
         if (!debug){
 
             if (first_sentence){ // Si il s'agit de la première phrase du dialogue
-                console.log("Started dialog with", this.name)
+                console.info("Started dialog with", this.name)
                 this.scene.dialog_box.open()
                 // on initialise au début du dialogue à effectuer
                 if (this.meetnumber == 1){
@@ -65,15 +78,22 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
             if (method == "listen"){ // Méthode listen pour afficher ce que dit le personnage
                 if (typeof actual_dialog_tree != "undefined"){
                     let text = actual_dialog_tree[this.name]
-                    dialog_box.displayText("character_speaking", this.name, text)  // On affiche la phrase prononcée par le personnage
+
+                    // Si la phrase prononcée doit être suivie d'une action
+                    if(typeof actual_dialog_tree["action"] != "undefined" && actual_dialog_tree["action"] != ""){
+                        dialog_box.displayText("character_speaking", this, text, this.interpreteAction(actual_dialog_tree["action"]) )  // On affiche la phrase prononcée par le personnage
+                    }
+                    else{
+                        dialog_box.displayText("character_speaking", this, text)  // On affiche la phrase prononcée par le personnage
+                    }
     
-                    if ("player_choices" in actual_dialog_tree){ // Si la phrase prononcée par le personnage attend une réponse du player
+                    // Si la phrase prononcée par le personnage attend une réponse du player
+                    if ("player_choices" in actual_dialog_tree){ 
                         Object.entries(actual_dialog_tree["player_choices"]).forEach(([key, choice]) => {
                             dialog_box.displayText("player_answering", key, choice["text"])
                         });
                     }
-                    else{
-                        // fin du dialogue
+                    else{ // Sinon, on termine le dialogue
                         this.scene.dialog_box.actual_dialog_tree = undefined
                         this.meetnumber +=1
                         dialog_box.close()
@@ -87,9 +107,16 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
             else if (method == "talk"){ // Méthode talk pour envoyer la réponse de l'utilisateur
                 // Si on attend une réponse du player et que talk_value est bien passé
                 if (typeof actual_dialog_tree != "undefined" && typeof talk_value != "undefined"){
-                    if ("response" in actual_dialog_tree["player_choices"]["choice "+talk_value]) { // Si la réponse du player entraine une nouvelle phrase du personnage
+                    // Si la réponse du player entraine une action spécifique
+                    if (typeof actual_dialog_tree["player_choices"]["choice "+talk_value]["action"] != "undefined"  && actual_dialog_tree["player_choices"]["choice "+talk_value]["action"] != ""){ 
+                        
+                        this.interprete_action(actual_dialog_tree["player_choices"]["choice "+talk_value]["action"])()
+                    }
+
+                    // Si la réponse du player entraine une nouvelle phrase du personnage
+                    if ("response" in actual_dialog_tree["player_choices"]["choice "+talk_value]) { 
                         this.scene.dialog_box.actual_dialog_tree = actual_dialog_tree["player_choices"]["choice "+talk_value]["response"]
-                        this.interact("listen", false)                        
+                        this.interact("listen", false)         
                     }
                     else{
                         // fin du dialogue
@@ -135,6 +162,28 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
             }
             alert("Fini !")
 
+        }
+    }
+
+
+    /**
+     * Méthode renvoie la fonction à executer correspondant à l'action demandée par une chaine de caractère
+     * @param {String} action_str L'action demandée
+     * @returns {Function} La fonction correspondante à executer
+    */
+    interpreteAction(action_str){
+        if (action_str.includes("changePage()")){
+            return () => {
+                this.scene.changePage(action_str.substring(15)) // sous la forme "changePage() : nom_de_la_page.py"
+            }
+        }
+        else{
+            return () => {
+                // fin du dialogue
+                this.scene.dialog_box.actual_dialog_tree = undefined
+                this.meetnumber +=1
+                dialog_box.close()
+            }
         }
     }
 }

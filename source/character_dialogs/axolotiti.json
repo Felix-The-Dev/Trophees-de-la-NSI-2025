@@ -8,10 +8,12 @@
                     "axolotiti": "Enchanté, {player_name}, moi je suis Axolotiti, l'esprit de cette forêt. Je vis depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?",
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien \n {lancement du jeu}"
+                            "text": "Oui, je veux bien",
+                            "action": "changePage() : boss1.py"
                         },
                         "choice 2": {
-                            "text": "Non, merci\n {ends dialog}"
+                            "text": "Non, merci",
+                            "action": "close()"
                         }
                     }
                 }
@@ -19,19 +21,22 @@
             "choice 2": {
                 "text": "Où sommes nous ?",
                 "response": {
-                    "axolotiti": "Nous sommes dans ma forêt. \n Je vis depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire. Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?",
+                    "axolotiti": "Nous sommes dans ma forêt.  Je vis ici depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire. Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?",
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien \n {lancement du jeu}"
+                            "text": "Oui, je veux bien",
+                            "action": "changePage() : boss1.py"
                         },
                         "choice 2": {
-                            "text": "Non, merci \n {ends dialog}"
+                            "text": "Non, merci",
+                            "action": "close()"
                         }
                     }
                 }
             },
             "choice 3": {
-                "text": "Je veux partir \n {ends dialog}"
+                "text": "Je veux partir",
+                "action": "close()"
             }
         }
     },
@@ -39,10 +44,12 @@
         "axolotiti": "Recoucou ! Tu veux passer ce test finallement ?",
         "player_choices": {
             "choice 1": {
-                "text": "Oui, je veux bien \n {lancement du jeu}"
+                "text": "Oui, je veux bien",
+                "action": "changePage() : boss1.py"
             },
             "choice 2": {
-                "text": "Non, merci\n {ends dialog}"
+                "text": "Non, merci",
+                "action": "changePage() : boss1.py"
             }
         }
     }

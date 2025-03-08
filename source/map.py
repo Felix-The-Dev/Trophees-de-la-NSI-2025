@@ -57,7 +57,6 @@ def app(environ, start_response):
     for nom_fichier, dialogue in dialogues.items():
 
         dialogues_str+= f" <div id='{nom_fichier}'> {dialogue} </div>"
-    print(dialogues_str)
 
 
     html = f"""
@@ -78,7 +77,9 @@ def app(environ, start_response):
             <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Map.py
             <div id="nocss"> CSS inaccessible</div>
             <div id="noJS"> JS inaccessible</div>
-        </div><br>
+        </div><br><br>
+
+        <div id="game"></div>
         
         <div id="player_datas">
             <h2> Données détectées du joueur : </h2>
@@ -95,7 +96,6 @@ def app(environ, start_response):
         </div>
 
         
-
 
         <script type="module" src="code/map.js"></script>
         <script src="code/test.js"></script>

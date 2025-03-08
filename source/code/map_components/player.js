@@ -1,12 +1,14 @@
-﻿import Phaser from '../lib/phaser.js'
+﻿import Phaser from '../../lib/phaser.js'
+import KeybordManager from './keybord_manager.js';
 
 export default class Player extends Phaser.Physics.Arcade.Sprite
 {
     /**
-    * @param {Phaser.Scene} scene
-    * @param {number} x
-    * @param {number} y
-    * @param {string} texture
+     * Objet-Sprite représentant le joueur
+     * @param {Phaser.Scene} scene
+     * @param {number} x
+     * @param {number} y
+     * @param {string} texture
     */
     constructor(scene, x, y, texture)
     {
@@ -52,16 +54,17 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
 
 
 
-    move(cursors = this.scene.cursors, keyZ = this.scene.keyZ, keyQ = this.scene.keyQ, keyS = this.scene.keyS, keyD = this.scene.keyD, keyCTRL = this.scene.keyCTRL){
-        /**
-         * Méthode à utiliser dans update qui réalise les updates de déplacement du player
-         * @param {Phaser.Types.Input.Keyboard.CursorKeys} cursors - Les curseurs
-         * @param {Phaser.Input.Keyboard.Key} keyZ - La touche Z
-         * @param {Phaser.Input.Keyboard.Key} keyQ - La touche Q
-         * @param {Phaser.Input.Keyboard.Key} keyS - La touche S
-         * @param {Phaser.Input.Keyboard.Key} keyD - La touche D
-         * @param {Phaser.Input.Keyboard.Key} keyCTRL - La touche CONTROL
-        */
+    /**
+     * Méthode à utiliser dans update qui réalise les updates de déplacement du player
+     * @param {KeybordManager} keybord_manager - Le gestionnaire des contrôles
+    */
+    move(keybord_manager = this.scene.keybord_manager){
+        let cursors = keybord_manager.cursors
+        let keyZ = keybord_manager.keyZ
+        let keyQ = keybord_manager.keyQ
+        let keyS = keybord_manager.keyS
+        let keyD = keybord_manager.keyD
+        let keyCTRL = keybord_manager.keyCTRL
         // On s'assure que les évennements des touches flèches et ZQSD ont bien été définies dans le init
         console.assert(typeof cursors !== 'undefined', "Phaser game error : [player.move()] Les curseurs n'ont pas été définis dans create")
         console.assert(typeof keyZ !== 'undefined', "Phaser game error : [player.move()] La touche Z n'a pas été définis dans create")
@@ -142,14 +145,16 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
     
     }
 
-    manageInteractions(restricted_interactions, keySPACE=this.scene.keySPACE, keyONE = this.scene.keyONE, keyTWO = this.scene.keyTWO, keyTHREE = this.scene.keyTHREE){
-        /**
-         * Méthode qui gère les interaction entre le joueur et les personnages (dialogues)
-         * @param {Phaser.Input.Keyboard.Key} keySPACE - La touche ESPACE
-         * @param {Phaser.Input.Keyboard.Key} keyONE - La touche 1 du pavé numérique
-         * @param {Phaser.Input.Keyboard.Key} keyTWO - La touche 2 du pavé numérique
-         * @param {Phaser.Input.Keyboard.Key} keyTHREE - La touche 3 du pavé numérique
-        */
+
+    /** 
+     * Méthode qui gère les interaction entre le joueur et les personnages (dialogues)
+     * @param {KeybordManager} keybord_manager - Le gestionnaire des contrôles
+    */
+    manageInteractions(restricted_interactions, keybord_manager = this.scene.keybord_manager){
+        let keySPACE = keybord_manager.keySPACE
+        let keyONE = keybord_manager.keyONE
+        let keyTWO = keybord_manager.keyTWO
+        let keyTHREE = keybord_manager.keyTHREE
         console.assert(typeof keySPACE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche SPACE n'a pas été définis dans create")
         console.assert(typeof keyONE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche ONE n'a pas été définis dans create")
         console.assert(typeof keyTWO !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche TWO n'a pas été définis dans create")
@@ -161,7 +166,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
                 this.interaction_possible = false // lors de l'overlap, remis à true (pour la gestion losqu'il n'y a pas d'overlap)
     
                 if (keySPACE.isDown){ // lorsque le player choisit d'interagir
-                    this.stopControls()
                     this.character_to_interact.interact("listen", true) 
                 }
             } 
@@ -170,7 +174,7 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
             }
         }
         else{
-            this.showDialogBubble(false)
+            this.showDialogBubble()
             
             if (keyONE.isDown){ // choix un validé
                 this.character_to_interact.interact("talk", false, "1")
@@ -186,6 +190,10 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         
     }
 
+
+    /** 
+     * Méthode qui crée les différentes animations du personnage
+    */
     createAnimations(){
         this.anims.create({
             key: 'walk-down',
@@ -213,6 +221,10 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         }); 
     }
 
+    /** 
+     * Méthode qui fait apparaitre la bulle du joueur en fonction de sa position
+     * @param {Boolean} value - Afficher ou non
+    */
     showDialogBubble(value=true){
         this.dialog_bubble.setVisible(value)
         switch (this.orientation) {
@@ -242,8 +254,21 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         }
     }
 
+    
+    /** 
+     * Méthode qui enlève la possibilité au joueur de se déplacer et d'interagir
+    */
     stopControls(){
+        this.body.setVelocity(0)
+        this.anims.stop()
         this.can_move = false
         this.can_interact = false
+    }
+    /** 
+     * Méthode qui donne la possibilité au joueur de se déplacer et d'interagir
+    */
+    restaureControls(){
+        this.can_move = true
+        this.can_interact = true
     }
 }
