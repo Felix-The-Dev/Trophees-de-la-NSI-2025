@@ -1,5 +1,5 @@
 {
-    "activeFile": "tileset.tsx",
+    "activeFile": "tilemap.tmx",
     "expandedProjectPaths": [
         "."
     ],
@@ -19,8 +19,8 @@
             "scale": 0.25,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 1060,
-                "y": 708
+                "x": 2996,
+                "y": 2368
             }
         },
         "tileset.tsx": {
@@ -31,7 +31,6 @@
     "last.exportedFilePath": "E:/3.Documents/2.Augustin_college/Autre/3.Informatique/Programmation/3. Programmation_Web/Projets Backend/Trophee NSI projet/source/assets",
     "map.lastUsedExportFilter": "Tous les Fichiers (*)",
     "openFiles": [
-        "tileset.tsx",
         "tilemap.tmx"
     ],
     "project": "map-project.tiled-project",

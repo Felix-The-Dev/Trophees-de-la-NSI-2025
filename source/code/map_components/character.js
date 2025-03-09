@@ -174,18 +174,24 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
      * @returns {Function} La fonction correspondante à executer
     */
     interpreteAction(action_str){
-        if (action_str.split(";").includes("changePage()")){
-            return () => {
-                this.scene.changePage(action_str.substring(15)) // sous la forme "changePage() : nom_de_la_page.py"
+        for (let index = 0; index < action_str.split(";").length; index++) {
+            const command = action_str.split(";")[index];
+
+
+            if (command.includes("changePage()")){
+                return () => {
+                    console.log("CHANGED PAGE")
+                    this.scene.changePage(action_str.substring(15)) // sous la forme "changePage() : nom_de_la_page.py"
+                }
             }
-        }
-        else {
-            //if (action_str.split(";").includes("close()"))
-            return () => {
-                // fin du dialogue
-                this.scene.dialog_box.actual_dialog_tree = undefined
-                this.meetnumber +=1
-                this.scene.dialog_box.close()
+            else {
+                //if (action_str.split(";").includes("close()"))
+                return () => {
+                    // fin du dialogue
+                    this.scene.dialog_box.actual_dialog_tree = undefined
+                    this.meetnumber +=1
+                    this.scene.dialog_box.close()
+                }
             }
         }
     }
