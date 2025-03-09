@@ -40,15 +40,17 @@ export default class DialogBox extends Phaser.GameObjects.Image
         this.line_length = 75
 
         // On ajoute le texte de chaque option que le player peut sélectionner 
-        this.option1 = this.scene.add.text(this.x*1.85, this.y-this.height*0.27, "Test", 
+        this.options_y_position = [this.y-this.height*0.15, this.y-this.height*0.21, this.y-this.height*0.27]
+
+        this.option1 = this.scene.add.text(this.x*1.85, this.options_y_position[2], "Test", 
             { font: "20px calibri", fill: "#000066", align:"right" })
             .setScrollFactor(0).setOrigin(1, 0).setDepth(11).setVisible(false).setInteractive({ useHandCursor: true })
 
-        this.option2 = this.scene.add.text(this.x*1.85, this.y-this.height*0.21, "Test Test Test", 
+        this.option2 = this.scene.add.text(this.x*1.85, this.options_y_position[1], "Test Test Test", 
             { font: "20px calibri", fill: "#000066", align:"right" })
             .setScrollFactor(0).setOrigin(1, 0).setDepth(11).setVisible(false).setInteractive({ useHandCursor: true })
 
-        this.option3 = this.scene.add.text(this.x*1.85, this.y-this.height*0.15, "Test Test Test Test Test Test", 
+        this.option3 = this.scene.add.text(this.x*1.85, this.options_y_position[0], "Test Test Test Test Test Test", 
             { font: "20px calibri", fill: "#000066", align:"right" })
             .setScrollFactor(0).setOrigin(1, 0).setDepth(11).setVisible(false).setInteractive({ useHandCursor: true })
 
@@ -80,12 +82,12 @@ export default class DialogBox extends Phaser.GameObjects.Image
             });            
         }
 
-        // On ajoute le petit triangle
+        // On ajoute le petit triangle vers le haut
         this.up_text_triangle = this.scene.add.triangle(
-            this.x, this.y-this.height/2.1, 
-            -25, 25,  
+            this.x, this.y-this.height*0.44, 
+            -10, 10,  
             0, 0,  
-            25, 25,
+            10, 10,
             0x663300, 1
         ).setScrollFactor(0).setOrigin(0, 0.5).setDepth(11).setVisible(false)
         .setInteractive({useHandCursor: true, hitArea: new Phaser.Geom.Circle(0, 0, 30), hitAreaCallback:Phaser.Geom.Circle.Contains, hitAreaDebug:new Phaser.Geom.Circle(0, 0, 20)})
@@ -98,20 +100,59 @@ export default class DialogBox extends Phaser.GameObjects.Image
             this.up_text_triangle.setScale(1)
         });
         this.up_text_triangle.on("pointerup", () => {
-            console.log("Montée d'une page dans le dialogue")
+            this.move_text_up()
+            this.move_text_up()
             this.move_text_up()
         });
+
+        // On ajoute le petit triangle vers le bas
+        this.down_text_triangle = this.scene.add.triangle(
+            this.x, this.y-this.height*0.05, 
+            -10, -10,   // 25, 0,              
+            0, 0,     // 0, -60, 
+            10, -10,  // 25, 0, 
+            
+            0x663300, 1
+        ).setScrollFactor(0).setOrigin(0, 0.5).setDepth(11).setVisible(true)
+        .setInteractive({useHandCursor: true, hitArea: new Phaser.Geom.Circle(0, 0, 20), hitAreaCallback:Phaser.Geom.Circle.Contains, hitAreaDebug:new Phaser.Geom.Circle(0, 0, 20)})
+
+        this.down_text_triangle.on('pointerover', () => {
+            this.down_text_triangle.setScale(1.25)
+        });
+        this.down_text_triangle.on('pointerout', () => {
+            this.down_text_triangle.setScale(1)
+        });
+        this.down_text_triangle.on("pointerup", () => {
+            this.move_text_down()
+            this.move_text_down()
+            this.move_text_down()
+        });
+
+        this.current_speaker_image = this.scene.add.image(this.x, this.y, "")
+            .setScrollFactor(0).setOrigin(0.5, 0.55).setDepth(10).setVisible(false)
+            .setScale(10)
+
+        this.current_speaker_text_background = this.scene.add.image(this.x*0.985, this.y-this.height*0.56, "name-scroll")
+            .setScrollFactor(0).setOrigin(0.5, 0.5).setDepth(11).setVisible(false)
+            .setScale(0.5, 0.7)
+        
+        this.current_speaker_text = this.scene.add.text(this.x*0.985, this.y-this.height*0.625, "SPEAKER NAME", 
+            { font: "40px pixeledFont", fill: "#5c2603", align:"left", fontStyle: 'bold'})
+            .setScrollFactor(0).setOrigin(0.5, 0).setDepth(11).setVisible(false)
+
+        
 
 
 
         this.line_length = 75
 
         // Le layer qui assombrit le reste de la scene lorsque la boite de dialogue est ouverte
-        this.darkLayer = this.scene.add.rectangle(0, 0, 800, 600, 0x000000, 0.5).setOrigin(0).setScrollFactor(0).setVisible(false);
+        this.darkLayer = this.scene.add.rectangle(0, 0, this.scene.scale.gameSize.width, this.scene.scale.gameSize.height, 0x000000, 0.5).setOrigin(0).setScrollFactor(0).setVisible(false);
         this.darkLayer.setDepth(10) // Les éléments d'interfaces ont une profondeur supérieure à 10
         
 
-        
+        this.elements = [this, this.text, this.option1, this.option2, this.option3, this.up_text_triangle, this.down_text_triangle, this.current_speaker_image, this.current_speaker_text, this.current_speaker_text_background] // Contient tous les éléments qui composent la boite de dialogue
+
         this.current_speaker = ""
         this.actual_dialog_tree = {} // Le dictionnaire contenant la page de dialogue actuelle mais aussi les réponses associées
         
@@ -124,6 +165,7 @@ export default class DialogBox extends Phaser.GameObjects.Image
         this.displayed_text = [""]
         this.displayed_lines = [0, 4]
         this.is_displaying_last_page = true
+        this.is_displaying_first_page = true
 
         this.options_displayed_num = 0
         this.letter_currently_displayed_index = 0;
@@ -144,10 +186,10 @@ export default class DialogBox extends Phaser.GameObjects.Image
     */
     updateInterface(keybord_manager= this.scene.keybord_manager){
         let keyESCAPE = keybord_manager.keyESCAPE
-        console.assert(typeof keyESCAPE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche ESCAPE n'a pas été définie dans la scene principale")
+        console.assert(typeof keyESCAPE !== 'undefined', "Phaser game error : [dialog_box.updateInterface()] La touche ESCAPE n'a pas été définie dans la scene principale")
         
         if (this.opened){
-
+            
             this.text.text = ""
             for (let i = 0; i < this.displayed_text.slice(this.displayed_lines[0], this.displayed_lines[1]).length; i++) {
                 
@@ -155,30 +197,54 @@ export default class DialogBox extends Phaser.GameObjects.Image
                 this.text.text += "\n"+line
             }
 
-            // On met à jour le booléin indiquant si la dernière phrase du texte est affichée
-            if(this.displayed_lines[1] >= this.displayed_text.length){
-                this.is_displaying_last_page = true // On met à jour le booléin indiquant si la dernière phrase du texte est affichée
+            // On met à jour le booléin indiquant si l'affichage est descendu tout en bas du dialogue
+            if(this.displayed_lines[1] >= this.displayed_text.length+this.options_displayed_num){
+                this.is_displaying_last_page = true 
             }
             else{
-                console.log(this.displayed_lines[1])
                 this.is_displaying_last_page = false 
             }
 
-            for (let i = 0; i < this.options.length; i++) { 
-                const option = this.options[i]["option"];
-                if (this.all_displayed && this.is_displaying_last_page){ // Lorsque le texte est entièrement affiché et que la page visualisée est la dernière, on peut afficher les options
-                    option.setVisible(true)
+            // On met à jour le booléin indiquant si l'affichage est descendu tout en haut du dialogue
+            if (this.displayed_lines[0] <= 0){
+                this.is_displaying_first_page = true 
+            }
+            else{
+                this.is_displaying_first_page = false 
+            }
+            
+            if (this.all_displayed){  // Lorsque le texte est entièrement affiché, on peut afficher les options et les triangles pour monter/descendre dans le dialogue
+                if (this.is_displaying_last_page){
+                    for (let i = 0; i < this.options.length; i++) { 
+                        const option = this.options[i]["option"]; 
+                        option.setVisible(true)
+                    }
+                    this.ajustOptionsPosition()
+                    this.down_text_triangle.setVisible(false)
                 }
                 else{
-                    option.setVisible(false)
+                    for (let i = 0; i < this.options.length; i++) { 
+                        const option = this.options[i]["option"];
+                        option.setVisible(false)
+                    }
+
+                    this.down_text_triangle.setVisible(true)
                 }
+
+                if (!this.is_displaying_first_page){
+                    this.up_text_triangle.setVisible(true)
+                }
+                else{
+                    this.up_text_triangle.setVisible(false)
+                }
+
             }
 
             
             
 
 
-            if (keyESCAPE.isDown){
+            if (keyESCAPE.isDown){ // Fermeture d'urgence
                 this.close()
             }
         }
@@ -193,11 +259,12 @@ export default class DialogBox extends Phaser.GameObjects.Image
     open(){
         this.opened = true
         this.setVisible(true)
+        this.current_speaker_image.setVisible(true)
+        this.current_speaker_text.setVisible(true)
+        this.current_speaker_text_background.setVisible(true)
         this.text.setVisible(true)
         this.darkLayer.setVisible(true)
-        this.up_text_triangle.setVisible(true)
 
-        this.scene.player.stopControls()
         // Animation pour augmenter la largeur
         this.scene.tweens.add({
             targets: this,
@@ -215,6 +282,31 @@ export default class DialogBox extends Phaser.GameObjects.Image
             yoyo: false, // Faire l'animation inverse après la première
             // repeat: 1 // Répéter indéfiniment
         });
+
+        this.scene.time.delayedCall(200, ()=>{ // un peu après pour que ça soit plus beau
+            this.scene.tweens.add({
+                targets: this.current_speaker_image,
+                y: this.y-this.height*0.76, // hauteur finale
+                scale: 10, // Largeur finale
+                duration: 500, // Durée de l'animation en millisecondes
+                ease: 'Power2', // Type d'interpolation
+                yoyo: false, // Faire l'animation inverse après la première
+            });
+            this.scene.tweens.add({
+                targets: this.current_speaker_text_background,
+                scaleX:  this.current_speaker_text.text.length/8, // Largeur finale
+                duration: 500, // Durée de l'animation en millisecondes
+                ease: 'Power2', // Type d'interpolation
+                yoyo: false, // Faire l'animation inverse après la première
+            });
+            this.scene.tweens.add({
+                targets: this.current_speaker_text,
+                scaleX: 1, // Largeur finale
+                duration: 500, // Durée de l'animation en millisecondes
+                ease: 'Power2', // Type d'interpolation
+                yoyo: false, // Faire l'animation inverse après la première
+            });
+        }, [], this.scene)
     }
 
 
@@ -222,40 +314,91 @@ export default class DialogBox extends Phaser.GameObjects.Image
      * Animation pour faire disparaitre la boite de dialogue
     */
     close(){
+        this.scene.player.restaureControls("move") // L'interaction sera réactivé lorsque la fenêtre sera totalement fermée
+
         this.opened = false
         this.darkLayer.setVisible(false)
         this.up_text_triangle.setVisible(false)
-        this.options_displayed_num = 0
+        this.down_text_triangle.setVisible(false)
+
         this.finishCurrentLettersQueue()
         this.displayed_lines = [0,5]
         this.full_text=""
+        this.resetOptions()
+
+
+        this.scene.tweens.add({
+            targets: this.current_speaker_image,
+            y: this.current_speaker_image.y+this.current_speaker_image.height*6, // Largeur finale
+            scale: 3, // Largeur finale
+            duration: 500, // Durée de l'animation en millisecondes
+            ease: 'Power2', // Type d'interpolation
+            yoyo: false, // Faire l'animation inverse après la première
+            // repeat: 1 // Répéter indéfiniment
+            onComplete: () => {
+                this.current_speaker_image.setVisible(false) // Quand l'animation est terminée, on fait disparaitre la boite de dialogue
+            } 
+        });
+        this.scene.tweens.add({
+            targets: [this.current_speaker_text_background, this.current_speaker_text],
+            scaleX: 0, // Largeur finale
+            duration: 500, // Durée de l'animation en millisecondes
+            ease: 'Power2', // Type d'interpolation
+            yoyo: false, // Faire l'animation inverse après la première
+            // repeat: 1 // Répéter indéfiniment
+            onComplete: () => {
+                this.current_speaker_text_background.setVisible(false); 
+                this.current_speaker_text.setVisible(false)
+            } // Quand l'animation est terminée, on fait disparaitre la boite de dialogue et on réactive les contrôles du player au bout d'une demis seconde
+        });
+        this.scene.time.delayedCall(200, ()=>{ // un peu après pour que ça soit plus beau
+            this.scene.tweens.add({
+                targets: [this, this.text],
+                scaleX: 0.1, // Largeur finale
+                duration: 500, // Durée de l'animation en millisecondes
+                ease: 'Power2', // Type d'interpolation
+                yoyo: false, // Faire l'animation inverse après la première
+                // repeat: 1 // Répéter indéfiniment
+                onComplete: () => {
+                    this.setVisible(false); 
+                    this.text.setVisible(false);
+                    this.text.text = "";
+                    this.scene.time.delayedCall(500, ()=>{this.scene.player.restaureControls("interact")}, [], this.scene);
+                } // Quand l'animation est terminée, on fait disparaitre la boite de dialogue et on réactive les contrôles du player au bout d'une demis seconde
+            });
+        }, [], this.scene)
+        
+
+        
+
+        
+        
+        
+    }
+
+    resetOptions(){
+        this.options_displayed_num = 0
         for (let i = 0; i < this.options.length; i++) { 
             const option = this.options[i];
             option["option"].text = ""
             option["action"] = undefined
             option["option"].setVisible(false)
         }
+    }
 
-        this.scene.player.restaureControls()
-        this.scene.tweens.add({
-            targets: this,
-            scaleX: 0.1, // Largeur finale
-            duration: 500, // Durée de l'animation en millisecondes
-            ease: 'Power2', // Type d'interpolation
-            yoyo: false, // Faire l'animation inverse après la première
-            // repeat: 1 // Répéter indéfiniment
-            onComplete: () => {this.setVisible(false);} // Quand l'animation est terminée, on fait disparaitre la boite de dialogue
-        });
-        this.scene.tweens.add({
-            targets: this.text,
-            scaleX: 0.1, // Largeur finale
-            duration: 500, // Durée de l'animation en millisecondes
-            ease: 'Power2', // Type d'interpolation
-            yoyo: false, // Faire l'animation inverse après la première
-            // repeat: 1 // Répéter indéfiniment
-            onComplete: () => {this.text.setVisible(false)} // Quand l'animation est terminée, on fait disparaitre la boite de dialogue
-        });
-        
+    ajustOptionsPosition(){
+        if (this.options_displayed_num == 1){
+            this.option1.y = this.options_y_position[0]
+        }
+        else if (this.options_displayed_num == 2){
+            this.option1.y = this.options_y_position[1]
+            this.option2.y = this.options_y_position[0]
+        }
+        else if (this.options_displayed_num == 3){
+            this.option1.y = this.options_y_position[2]
+            this.option2.y = this.options_y_position[1]
+            this.option3.y = this.options_y_position[0]
+        }
     }
 
 
@@ -273,18 +416,26 @@ export default class DialogBox extends Phaser.GameObjects.Image
 
 
         if (type == "character_speaking"){
+            this.resetOptions() // On met à zéro les option puisqu'une nouvelle page de dialogue est commencée
             this.current_speaker = speaker_or_option
+            this.current_speaker_image.setTexture(speaker_or_option.name).setScale(10)
+            // this.current_speaker_image.x = this.x
+            // this.current_speaker_image.y = this.y-this.height*0.75 
+            this.current_speaker_text.text = speaker_or_option.name.charAt(0).toUpperCase() + speaker_or_option.name.slice(1) // nom du personnage avec une majuscule au début
+            this.current_speaker_text_background.scaleX = this.current_speaker_text.text.length/8
+
+
             if (typeof action != "undefined"){
                 this.queueText(text, action)
             }
             else{
                 this.queueText(text)
             }
-            console.log(`Speaker ${speaker_or_option} is saying : \n"\n${text}\n"\n`)
             
         }
         else if (type == "player_answering"){
-            if (this.options_displayed_num < 3){
+            if (this.options_displayed_num <= 3){
+                
                 this.options[this.options_displayed_num]["option"].text = text // On attribue à la dernière option vide le texte qui nous est fourni
                 
 
@@ -295,7 +446,6 @@ export default class DialogBox extends Phaser.GameObjects.Image
                     this.options[this.options_displayed_num]["action"] = undefined
                 }
 
-                console.log(`${speaker_or_option} displayed as : "${text}"`)
                 this.options_displayed_num += 1
             }
             else{
@@ -310,7 +460,7 @@ export default class DialogBox extends Phaser.GameObjects.Image
     }
     
     move_text_up(){
-        if (this.displayed_lines[0] > 0){
+        if (this.displayed_lines[0] > 0){ // Si on affiche pas la première ligne
             this.displayed_lines[0] -= 1
             this.displayed_lines[1] -= 1
         }
@@ -318,12 +468,12 @@ export default class DialogBox extends Phaser.GameObjects.Image
         
     }
     move_text_down(){
-        if(this.displayed_lines[1] != this.displayed_text.length-1){
+        if(!this.displayed_lines[1] <= this.displayed_text.length){ // Si on affiche pas la dernière line
             this.displayed_lines[0] += 1
             this.displayed_lines[1] += 1
         }
         else{
-            if (this.displayed_lines[1]-this.displayed_lines[0] > 2){
+            if (this.displayed_lines[1]-this.displayed_lines[0] > 2){ // Si on affiche au moins deux lignes, on peut encore descendre
                 this.displayed_lines[0] -= 1
             }
         }
@@ -339,7 +489,6 @@ export default class DialogBox extends Phaser.GameObjects.Image
             this.all_displayed = false
             this.displayed_text = [""]
             this.displayed_lines = [0, 5]
-            this.options_displayed_num = 0
             this.full_text = text
 
             this._event_after_displaying_text = oncefinished 
@@ -376,7 +525,6 @@ export default class DialogBox extends Phaser.GameObjects.Image
             if (![".", "!", "?"].includes(full_text[this.letter_currently_displayed_index-1]) || this._pause_when_point > this.pause_when_point_duration) { // On marque une pause aux points
                 
                 if (full_text[this.letter_currently_displayed_index] == "\n" && this.letter_currently_displayed_index != 0){
-                    console.log("Moved down")
                     this.displayed_text.push("")
                     if (this.displayed_text.length >= 5){  // Si les 5 lignes ont été affichées
                         this.move_text_down()
@@ -403,7 +551,6 @@ export default class DialogBox extends Phaser.GameObjects.Image
      * Méthode qui termine la queue de lettres à afficher
     */
     finishCurrentLettersQueue(){
-        console.log("Displaying finished")
 
         // Arrêter l'événement lorsque tout le texte est affiché
         if (typeof this.displaying_text_event != "undefined"){ // Si ça n'a pas déjà été fait, on arrête le lettre à lettre
@@ -414,6 +561,7 @@ export default class DialogBox extends Phaser.GameObjects.Image
         this.letter_currently_displayed_index = 0
         this.displayed_text = this.full_text.split("\n")
         this.displayed_lines = [this.displayed_text.length-5, this.displayed_text.length]
+
         for (let i = 0; i < this.options_displayed_num; i++) {
             this.move_text_down()
         }
@@ -423,5 +571,7 @@ export default class DialogBox extends Phaser.GameObjects.Image
         if(typeof this._event_after_displaying_text != "undefined"){ 
             this._event_after_displaying_text()
         }
+
+    
     }
 }   

@@ -57,6 +57,7 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
      * @param {Boolean} debug Paramètre de débugging. Si activé, execute le dialogue dans la console.
     */
     interact(method, first_sentence=true, talk_value=undefined, debug = false){
+        this.scene.player.stopControls()
         if (!debug){
 
             if (first_sentence){ // Si il s'agit de la première phrase du dialogue
@@ -108,9 +109,10 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
                 // Si on attend une réponse du player et que talk_value est bien passé
                 if (typeof actual_dialog_tree != "undefined" && typeof talk_value != "undefined"){
                     // Si la réponse du player entraine une action spécifique
-                    if (typeof actual_dialog_tree["player_choices"]["choice "+talk_value]["action"] != "undefined"  && actual_dialog_tree["player_choices"]["choice "+talk_value]["action"] != ""){ 
-                        
-                        this.interprete_action(actual_dialog_tree["player_choices"]["choice "+talk_value]["action"])()
+                    if (typeof actual_dialog_tree["player_choices"]["choice "+talk_value]["action"] != "undefined"){ 
+                        if (actual_dialog_tree["player_choices"]["choice "+talk_value]["action"] != ""){
+                            this.interpreteAction(actual_dialog_tree["player_choices"]["choice "+talk_value]["action"])()
+                        }
                     }
 
                     // Si la réponse du player entraine une nouvelle phrase du personnage
@@ -122,7 +124,7 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
                         // fin du dialogue
                         this.scene.dialog_box.actual_dialog_tree = undefined
                         this.meetnumber +=1
-                        dialog_box.close()
+                        this.scene.dialog_box.close()
                     }
 
                 }
@@ -172,17 +174,18 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
      * @returns {Function} La fonction correspondante à executer
     */
     interpreteAction(action_str){
-        if (action_str.includes("changePage()")){
+        if (action_str.split(";").includes("changePage()")){
             return () => {
                 this.scene.changePage(action_str.substring(15)) // sous la forme "changePage() : nom_de_la_page.py"
             }
         }
-        else{
+        else {
+            //if (action_str.split(";").includes("close()"))
             return () => {
                 // fin du dialogue
                 this.scene.dialog_box.actual_dialog_tree = undefined
                 this.meetnumber +=1
-                dialog_box.close()
+                this.scene.dialog_box.close()
             }
         }
     }

@@ -98,7 +98,7 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
         
         if (keyM.isDown){
             if (!this.visibility_recently_changed){
-                this.visibility = !this.visibility
+                this.switchVisibility()
                 this.visibility_recently_changed = true
             }
         }
@@ -106,17 +106,20 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
             this.visibility_recently_changed = false
         }
 
-        if (this.visibility){
+    }
+    switchVisibility(value = !this.visible){
+        if (value){
+            this.visibility = true
             this.setVisible(true)
             this.border.setVisible(true)
             this.playerMinimapIcon.setVisible(true)
         }
         else{
+            this.visibility = false
             this.setVisible(false)
             this.border.setVisible(false)
             this.playerMinimapIcon.setVisible(false)
         }
-
     }
 
 

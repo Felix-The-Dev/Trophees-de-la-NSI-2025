@@ -1,0 +1,39 @@
+﻿import Phaser from '../../lib/phaser.js'
+
+export default class KeyImproved
+{
+    /**
+     * Objet représentant une touche du clavier. 
+     * @param {Phaser.Scene} scene La scene concernée
+    */
+    constructor(scene, key)
+    {
+        this.scene = scene
+
+        // this.cursors = this.scene.input.keyboard.createCursorKeys()
+        this.key = this.scene.input.keyboard.addKey(key)
+        
+        this.isDown = this.key.isDown
+        this.isUp = this.key.isUp
+        this.isPressed = false
+  
+    }
+
+    updateKey(){
+        this.isDown = this.key.isDown
+        this.isUp = this.key.isUp
+        
+        if (this.key.isDown && this.isPressed == false){
+            console.log(this.key.isDown," = ",this.isPressed)
+            this.isPressed = true
+        }
+        else{
+            if (!this.isPressed){
+                console.log(this.key.isDown," = ",this.isPressed)
+            }
+            this.isPressed = false
+        }
+
+    }
+
+}

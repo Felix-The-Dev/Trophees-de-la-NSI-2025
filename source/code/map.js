@@ -13,19 +13,23 @@ export class Game extends Phaser.Scene{
     preload()
     {
         // Charger les tuiles de la carte
-        this.load.image('tiles', '../assets/tileset-image.png');
+        this.load.image('tiles', '../assets/tiles/tileset-image.png');
         // Charger la carte (assurez-vous d'avoir un fichier JSON de carte)
-        this.load.tilemapTiledJSON('map', '../assets/carte.json');
+        this.load.tilemapTiledJSON('map', '../assets/tiles/carte.json');
         // Charger le sprite du joueur
-        this.load.spritesheet('player', '../assets/player-sprite.png', { frameWidth: 30, frameHeight: 52, spacing: 2, margin: 1});
+        this.load.spritesheet('player', '../assets/sprites/player-sprite.png', { frameWidth: 30, frameHeight: 52, spacing: 2, margin: 1});
         
         
         // Charger le sprite du pnj
-        this.load.spritesheet('axolotiti', '../assets/axolotiti-sprite.png', { frameWidth: 21, frameHeight: 22, margin: 1});
+        this.load.spritesheet('axolotiti', '../assets/sprites/axolotiti-sprite.png', { frameWidth: 21, frameHeight: 22, margin: 1});
         
         // Charger l'image de la boite de dialogue
-        this.load.image('dialog-box', '../assets/dialog-box.png');
+        this.load.image('dialog-box', '../assets/UI/dialog-box.png');
+        this.load.image('name-scroll', '../assets/UI/name-scroll.png');
         this.load.image('dialog-bubble', '../assets/dialog-bubble.png');
+
+        this.load.image('pixeledFont', 'assets/fonts/PixelGameFont.ttf');
+
 
         // Vérifier si les ressources sont chargées
         this.load.on('complete', () => {
@@ -121,6 +125,7 @@ export class Game extends Phaser.Scene{
     
     update()
     { 
+        
         // ----- Mouvemens et Interactions du joueur ----
         // On effectue les updates du player lorsqu'il se déplace (touches du clavier passées par défaut)
         if (this.player.can_move){
@@ -136,7 +141,7 @@ export class Game extends Phaser.Scene{
 
 
         // ----- Boite de dialogue ----
-        this.dialog_box.updateInterface()
+        this.dialog_box.updateInterface() 
 
         // ----- Gestion des collisions ----
         
@@ -163,14 +168,22 @@ export class Game extends Phaser.Scene{
 
     changePage(page)
     {
-        this.white_layer = this.add.rectangle(0, 0, this.sys.game.config.width, this.sys.game.config.height, 0xffffff);
-        this.white_layer.setOrigin(0);
-        this.white_layer.setAlpha(0); // Le rectangle est initialement transparent
+
+        this.white_layer = this.add.rectangle(0, 0, this.scale.gameSize.width, this.scale.gameSize.height, 0xffffff)
+            .setOrigin(0)
+            .setScrollFactor(0)
+            .setVisible(true)
+            .setDepth(100)
+            .setAlpha(0); // Le rectangle est initialement transparent
+            
+        console.log("changing page to", page)
+
+        this.minimap.switchVisibility(false) // On cache la minimap qui est une caméra et donc qui n'est pas considérée comme un objet et apparait toujours devant
 
         this.tweens.add({
             targets: this.white_layer,
             alpha: 1, // Augmenter l'opacité à 1 (complètement opaque)
-            duration: 5000, // Durée de l'effet en millisecondes
+            duration: 1000, // Durée de l'effet en millisecondes
             ease: 'Linear',
             onComplete: () => {
                 // Changer de page après effet

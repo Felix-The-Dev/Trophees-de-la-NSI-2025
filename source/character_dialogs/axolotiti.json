@@ -49,7 +49,7 @@
             },
             "choice 2": {
                 "text": "Non, merci",
-                "action": "changePage() : boss1.py"
+                "action": "close()"
             }
         }
     }

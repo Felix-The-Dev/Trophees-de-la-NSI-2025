@@ -40,7 +40,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         // On positionne le corps de collision au niveau des pieds
         this.body.setOffset(-this.width, this.height*0.6);
 
-        // console.log(scene.physics.addBody())
 
 
         this.can_interact = true
@@ -59,14 +58,20 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
      * @param {KeybordManager} keybord_manager - Le gestionnaire des contrôles
     */
     move(keybord_manager = this.scene.keybord_manager){
-        let cursors = keybord_manager.cursors
+        let keyUP = keybord_manager.keyUP
+        let keyDOWN = keybord_manager.keyDOWN
+        let keyLEFT = keybord_manager.keyLEFT
+        let keyRIGHT = keybord_manager.keyRIGHT
         let keyZ = keybord_manager.keyZ
         let keyQ = keybord_manager.keyQ
         let keyS = keybord_manager.keyS
         let keyD = keybord_manager.keyD
         let keyCTRL = keybord_manager.keyCTRL
         // On s'assure que les évennements des touches flèches et ZQSD ont bien été définies dans le init
-        console.assert(typeof cursors !== 'undefined', "Phaser game error : [player.move()] Les curseurs n'ont pas été définis dans create")
+        console.assert(typeof keyUP !== 'undefined', "Phaser game error : [player.move()] La touche UP n'a pas été définis dans create")
+        console.assert(typeof keyDOWN !== 'undefined', "Phaser game error : [player.move()] La touche DOWN n'a pas été définis dans create")
+        console.assert(typeof keyLEFT !== 'undefined', "Phaser game error : [player.move()] La touche LEFT n'a pas été définis dans create")
+        console.assert(typeof keyRIGHT !== 'undefined', "Phaser game error : [player.move()] La touche RIGHT n'a pas été définis dans create")
         console.assert(typeof keyZ !== 'undefined', "Phaser game error : [player.move()] La touche Z n'a pas été définis dans create")
         console.assert(typeof keyQ !== 'undefined', "Phaser game error : [player.move()] La touche Q n'a pas été définis dans create")
         console.assert(typeof keyS !== 'undefined', "Phaser game error : [player.move()] La touche S n'a pas été définis dans create")
@@ -101,23 +106,23 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
             
             let anim;
 
-            if (cursors.up.isDown || keyZ.isDown) {
+            if (keyUP.isDown || keyZ.isDown) {
                 this.body.velocity.y -= this.speed
                 anim = 'walk-up' 
                 this.orientation = "North"
             } 
-            else if (cursors.down.isDown || keyS.isDown) {
+            else if (keyDOWN.isDown || keyS.isDown) {
                 this.body.velocity.y += this.speed
                 anim = 'walk-down'           
                 this.orientation = "South"
             }
 
-            if (cursors.right.isDown || keyD.isDown) {
+            if (keyRIGHT.isDown || keyD.isDown) {
                 this.body.velocity.x += this.speed
                 anim = 'walk-right'
                 this.orientation = "Est"
             }
-            else if (cursors.left.isDown  || keyQ.isDown) {
+            else if (keyLEFT.isDown  || keyQ.isDown) {
                 this.body.velocity.x -= this.speed
                 anim = 'walk-left'
                 this.orientation = "West"
@@ -143,6 +148,14 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
 
         }
     
+    }
+
+    /** 
+     * Méthode qui stoppe le déplacement et l'animation de marche du player
+    */
+    stopMoving(){
+        this.body.setVelocity(0)
+        this.anims.stop()
     }
 
 
@@ -259,16 +272,26 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
      * Méthode qui enlève la possibilité au joueur de se déplacer et d'interagir
     */
     stopControls(){
-        this.body.setVelocity(0)
-        this.anims.stop()
+        this.stopMoving()
         this.can_move = false
         this.can_interact = false
     }
     /** 
      * Méthode qui donne la possibilité au joueur de se déplacer et d'interagir
     */
-    restaureControls(){
-        this.can_move = true
-        this.can_interact = true
+    restaureControls(value = undefined){
+        if (typeof value == "undefined"){
+            this.can_move = true
+            this.can_interact = true
+        }
+        else{
+            if (value == "move"){
+                this.can_move = true
+            }
+            if (value == "interact"){
+                this.can_interact = true
+            }
+            
+        }
     }
 }
