@@ -1,0 +1,26 @@
+## Structuration du projet (rôle des différents fichiers, explication de la structuration du code par exemple) afin de permettre une reprise du projet par d’autres élèves.
+
+
+############ rôle des différents fichiers ############
+
+-> 	main.py est le serveur Python
+-> 	index.py est la page d'accueil du projet : elle contient un formulaire
+	qui appelle et envoie des données à la [page1].py
+-> 	[page1].py 
+	* traite les données (affichage dynamique),
+	* écrit dans le fichier resultats.CSV
+	* contient un nouveau formulaire chargé d'appeler et envoyer des données
+	à la [page2].py
+-> 	[page2].py 
+	* traite les données (affichage dynamique),
+	* lit le fichier resultats.CSV
+	* écrit des données mises à jour dans resultats.CSV
+	* contient un nouveau formulaire chargé d'appeler et envoyer des données
+	à la [page2].py
+	
+-> 	Etc ... 
+
+############ structuration du code ############
+
+- Chaque page utilise des fstrings pour générer du code HTML
+- Les données sont traitées en Python, qui est utilisé ici comme un langage côté serveur
