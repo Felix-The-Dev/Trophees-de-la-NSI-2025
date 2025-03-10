@@ -167,7 +167,6 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
         }
     }
 
-
     /**
      * Méthode renvoie la fonction à executer correspondant à l'action demandée par une chaine de caractère
      * @param {String} action_str L'action demandée
@@ -195,4 +194,6 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
             }
         }
     }
+    
 }
+Raah, j'ai la rage, mon père monte là, je dois quitter, vraiment vraiment dsl :pray: Tu me raconteras demain au pire
