@@ -54,9 +54,9 @@ export class Game extends Phaser.Scene{
 
         // On crée les couches de la carte
         this.merLayer = map.createLayer('Mer', tileset).setScale(2).setDepth(-10);
-        this.terre1Layer = map.createLayer('Terre 1', tileset).setScale(2).setDepth(-9);
-        this.terre2Layer = map.createLayer('Terre 2', tileset).setScale(2).setDepth(-8);
-        this.batimentsLayer = map.createLayer('Bâtiments', tileset).setScale(2).setDepth(-7);
+        this.terreLayer = map.createLayer('Terre', tileset).setScale(2).setDepth(-9);
+        this.vegetationLayer = map.createLayer('Végétation basse', tileset).setScale(2).setDepth(-8);
+        this.buildingsLayer = map.createLayer('Bâtiments et Arbres', tileset).setScale(2).setDepth(-7);
         
 
 
@@ -69,24 +69,25 @@ export class Game extends Phaser.Scene{
         this.cameras.main.startFollow(this.player);
         
         // On ajoute le PNJ
-        this.axolotiti = new Character(this, 4500, 2150, 'axolotiti', 'axolotiti.json')
+        this.axolotiti = new Character(this, 4500, 2150, 'axolotiti', 'axolotiti', 'axolotiti.json')
         
         
 
         // ------ Collisions ------
         // Ajouter la collision avec la couche du monde
-        this.terre1Layer.setCollision([-1], true);
-        this.terre2Layer.setCollisionByProperty({collides:true}, true);
-        this.physics.add.collider(this.player, this.terre1Layer);;
-        this.physics.add.collider(this.player.interaction.body, this.terre2Layer);
-        this.physics.add.collider(this.player.interaction.body, this.axolotiti);
+        this.terreLayer.setCollision([-1], true);
+        this.vegetationLayer.setCollisionByProperty({collides:true}, true);
+        
+        this.physics.add.collider(this.player, this.terreLayer);;
+        this.physics.add.collider(this.player.physical.body, this.vegetationLayer);
+        this.physics.add.collider(this.player.physical.body, this.axolotiti);
 
         this.physics.add.overlap(this.player.interaction, this.axolotiti, (player, axolotiti) => {
             this.player.interaction_possible = true
             this.player.character_to_interact = axolotiti
         }, null, this)
 
-        // this.terre1Layer.renderDebug(this.add.graphics());
+        // this.terreLayer.renderDebug(this.add.graphics());
         // this.player.setDebug(true, true, 0xff0000);
 
 
@@ -148,7 +149,7 @@ export class Game extends Phaser.Scene{
 
         // ---- Profondeur du joueur par rapport aux tuiles en fonction de sa position ----
         let foregroundTiles = [33,  15, 16, 35, 36,  18, 19, 38, 39,  73,   137, 138, 139,   242, 261, 262, 263, 281, 282, 283, 301, 302, 303]
-        if (foregroundTiles.includes(this.terre2Layer.getTileAtWorldXY(this.player.x, this.player.y, true).index-1)){
+        if (foregroundTiles.includes(this.vegetationLayer.getTileAtWorldXY(this.player.x, this.player.y, true).index-1)){
             this.player.setDepth(-8.5)
         }
         else{

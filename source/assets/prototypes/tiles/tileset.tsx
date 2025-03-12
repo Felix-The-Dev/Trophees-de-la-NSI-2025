@@ -328,11 +328,17 @@
   <properties>
    <property name="collides" type="bool" value="false"/>
   </properties>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="21.591" y="0" width="12.321" height="29.453"/>
+  </objectgroup>
  </tile>
  <tile id="56">
   <properties>
    <property name="collides" type="bool" value="false"/>
   </properties>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="-0.117343" y="0.117343" width="11.1475" height="28.8663"/>
+  </objectgroup>
  </tile>
  <tile id="57">
   <properties>
@@ -343,11 +349,17 @@
   <properties>
    <property name="collides" type="bool" value="false"/>
   </properties>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="22.75" y="0.5" width="10.75" height="29"/>
+  </objectgroup>
  </tile>
  <tile id="59">
   <properties>
    <property name="collides" type="bool" value="false"/>
   </properties>
+  <objectgroup draworder="index" id="2">
+   <object id="1" x="0" y="0.25" width="12" height="29"/>
+  </objectgroup>
  </tile>
  <tile id="60">
   <properties>

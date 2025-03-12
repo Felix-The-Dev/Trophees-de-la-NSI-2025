@@ -36,9 +36,11 @@ def app(environ, start_response):
         <script src="code/test.js"></script>
     </head>
     <body>
-        <img src="assets/cat.png" alt="image d'un chat ici">
-        <div id="nocss"> CSS inaccessible</div>
-        <div id="noJS"> JS inaccessible</div>
+        <div id="tests">
+            <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Test2.py
+            <div id="nocss"> CSS inaccessible</div>
+            <div id="noJS"> JS inaccessible</div>
+        </div><br>
         <div>
             <h2> Données reçues en post : </h2>
             {joueur_joueuse} s'appelle {userName} <br>

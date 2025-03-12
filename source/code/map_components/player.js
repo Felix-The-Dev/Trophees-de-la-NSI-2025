@@ -35,17 +35,27 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         this.orientation = "South"
 
         
-        // On ajuste la taille du corps de collision du player
+        // On ajuste la taille du corps de collision principal du player
         this.body.setSize(this.width*3, this.height * 1);
-        // On positionne le corps de collision au niveau des pieds
+        // On positionne ce corps de collision au niveau des pieds 
         this.body.setOffset(-this.width, this.height*0.6);
 
 
 
         this.can_interact = true
+
+        // Corps de collision normal
+        this.physical = scene.physics.add.sprite(this.x, this.y);
+        this.physical.setSize(this.width, this.height);
+        this.physical.body.setSize(this.width, this.height);
+
+        
+        // Corps de collision pour les interactions
         this.interaction = scene.physics.add.sprite(this.x, this.y);
         this.interaction.setSize(this.width*3, this.height*2.5);
         this.interaction.body.setSize(this.width*3, this.height*2.5);
+        
+        
 
         this.interaction_possible = false
         this.dialog_bubble
@@ -105,24 +115,24 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
             this.setVelocity(0); // On réinitialise la vélocité
             
             let anim;
-
-            if (keyUP.isDown || keyZ.isDown) {
+            console.log(this.physical.body.checkCollision)
+            if ((keyUP.isDown || keyZ.isDown) && this.physical.body.checkCollision.up) {
                 this.body.velocity.y -= this.speed
                 anim = 'walk-up' 
                 this.orientation = "North"
             } 
-            else if (keyDOWN.isDown || keyS.isDown) {
+            else if ((keyDOWN.isDown || keyS.isDown) && this.physical.body.checkCollision.down) {
                 this.body.velocity.y += this.speed
                 anim = 'walk-down'           
                 this.orientation = "South"
             }
 
-            if (keyRIGHT.isDown || keyD.isDown) {
+            if ((keyRIGHT.isDown || keyD.isDown) && this.physical.body.checkCollision.right) {
                 this.body.velocity.x += this.speed
                 anim = 'walk-right'
                 this.orientation = "Est"
             }
-            else if (keyLEFT.isDown  || keyQ.isDown) {
+            else if ((keyLEFT.isDown  || keyQ.isDown) && this.physical.body.checkCollision.down) {
                 this.body.velocity.x -= this.speed
                 anim = 'walk-left'
                 this.orientation = "West"
@@ -133,7 +143,21 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
 
             // Si le joueur est immobile, on stoppe les animations
             if (this.body.velocity.x == 0 && this.body.velocity.y == 0){
-            this.anims.stop();
+                // if(this.orientation == "North"){
+                //     this.anims.play({ key: "idle-up", frameRate: 1 }, true); // animation de marche
+                // }
+                if(this.orientation == "South"){
+                    this.anims.play({ key: "idle-down", frameRate: 1 }, true); // animation de marche
+                }
+                // if(this.orientation == "Est"){
+                //     this.anims.play({ key: "idle-right", frameRate: 1 }, true); // animation de marche
+                // }
+                // if(this.orientation == "West"){
+                //     this.anims.play({ key: "idle-left", frameRate: 1 }, true); // animation de marche
+                // }
+                else{
+                    this.anims.stop()
+                }
             }
             else{ // Sinon on joue son animation de marche
                 this.scene.minimap.playerMinimapIcon.setPosition(this.x, this.y) // Si le player bouge, on bouge aussi son marqueur sur la minimap
@@ -209,26 +233,51 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
     */
     createAnimations(){
         this.anims.create({
-            key: 'walk-down',
+            key: 'idle-down',
             frames: this.anims.generateFrameNumbers('player', { start: 0, end: 3 }),
-            frameRate: 10,
+            frameRate: 40,
             repeat: -1
         });
         this.anims.create({
-            key: 'walk-right',
+            key: 'idle-right',
+            frames: this.anims.generateFrameNumbers('player', { start: 9, end: 9 }),
+            frameRate: 40,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'idle-left',
+            frames: this.anims.generateFrameNumbers('player', { start: 12, end: 12 }),
+            frameRate: 40,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'idle-up',
+            frames: this.anims.generateFrameNumbers('player', { start: 16, end: 16 }),
+            frameRate: 40,
+            repeat: -1
+        }); 
+
+        this.anims.create({
+            key: 'walk-down',
             frames: this.anims.generateFrameNumbers('player', { start: 4, end: 7 }),
             frameRate: 10,
             repeat: -1
         });
         this.anims.create({
+            key: 'walk-right',
+            frames: this.anims.generateFrameNumbers('player', { start: 8, end: 11 }),
+            frameRate: 10,
+            repeat: -1
+        });
+        this.anims.create({
             key: 'walk-left',
-            frames: this.anims.generateFrameNumbers('player', { start: 8, end: 9 }),
+            frames: this.anims.generateFrameNumbers('player', { start: 12, end: 15 }),
             frameRate: 10,
             repeat: -1
         });
         this.anims.create({
             key: 'walk-up',
-            frames: this.anims.generateFrameNumbers('player', { start: 12, end: 15 }),
+            frames: this.anims.generateFrameNumbers('player', { start: 16, end: 19 }),
             frameRate: 10,
             repeat: -1
         }); 

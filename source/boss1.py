@@ -40,14 +40,14 @@ def app(environ, start_response):
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-        <title>Boss 1 : Axolotiti</title>
+        <title>Boss 1 : Samia Axolotiti</title>
 
         <link rel="stylesheet" href="styles/test.css">
         <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
     </head>
     <body>
         <div id="tests">
-            <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Boss1.py
+            <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Boss1.py : Samia, boss de la mémoire
             <div id="nocss"> CSS inaccessible</div>
             <div id="noJS"> JS inaccessible</div>
         </div><br>
@@ -59,8 +59,10 @@ def app(environ, start_response):
             {joueur_joueuse} a comme couleur préférée le {user_datas["userFavoriteColor"]} <br>
             {joueur_joueuse} pense avoir une note d'intelligence de {user_datas["userIntelligence"]} <br>
             {joueur_joueuse} a choisi comme premier choix {user_datas["userFirstChoice"]} <br>
-        </div>
+        </div><br>
 
+        Ce mini jeu n'a pas encore été développé. Vous devrez attendre les prochaines mises à jour pour y jouer !
+        Il vous est conseillé de retourner sur <a href="map.py">map.py</a>
 
         
 

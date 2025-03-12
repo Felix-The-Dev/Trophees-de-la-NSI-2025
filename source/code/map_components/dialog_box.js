@@ -401,62 +401,63 @@ export default class DialogBox extends Phaser.GameObjects.Image
         }
     }
 
+    /**
+     * Méthode qui ajoute une option que le joueur peut sélectionner pour répondre
+     * @param {Character | String} option - le numéro de l'option à afficher
+     * @param {String} text - le texte de l'option
+     * @param {Function} action - Une action à effectuer au clic de l'option
+    */
+    addOption(text){
+        if (this.options_displayed_num <= 3){
+                
+            this.options[this.options_displayed_num]["option"].text = text // On attribue à la dernière option vide le texte qui nous est fourni
+            
+
+            if (typeof action != "undefined"){ // Si cette option comporte une action, on l'ajoute.
+                this.options[this.options_displayed_num]["action"] = action 
+            }
+            else{
+                this.options[this.options_displayed_num]["action"] = undefined
+            }
+
+            this.options_displayed_num += 1
+        }
+        else{
+            console.error("/!\\ Le maximum d'options de réponse du player possible est 3. Veuillez revoir votre fichier de dialogue.")
+        }
+    }
+
 
     /**
      * Méthode qui permet d'afficher un dialogue
-     * @param {String} type - Le type de texte à afficher : Discours d'un personnage ou Réponses possibles du joueur ?
-     * @param {Character | String} speaker_or_option - Si le type de texte est celui du discours d'un personnage : le nom de ce personnage. Sinon, si le type est une Réponses possibles du joueur : le numéro de l'option à afficher ?
-     * @param {String} text - Si le texte à afficher
+     * @param {Character} speaker - le personnage qui parle
+     * @param {String} text - le texte à afficher
+     * @param {Function} action - Une action à effectuer après que le personnage ai parlé
+     * @param {String} speaker - la texture affichée (par défaut celle de base du peronnage qui parle)
     */
-    displayText(type, speaker_or_option, text, action=undefined){
-        
+    displayText(speaker, text, action=undefined, speaker_sprite=undefined){
+        this.current_speaker = speaker
+        if (typeof speaker_sprite == "undefined"){ // 
+            speaker_sprite = speaker.texture_key
+        }
+
         if (!this.visible){ // Si elle on ne l'a pas déjà fait, on fait apparaître la boite de dialoque
             this.open()
         }
+        
+        this.resetOptions() // On met à zéro les option puisqu'une nouvelle page de dialogue est commencée
+        this.current_speaker_image.setTexture(speaker_sprite).setScale(10)
+        
+        this.current_speaker_text.text = speaker.name.charAt(0).toUpperCase() + speaker.name.slice(1) // nom du personnage avec une majuscule au début
+        
+        this.current_speaker_text_background.scaleX = speaker.name.length/8
 
-
-        if (type == "character_speaking"){
-            this.resetOptions() // On met à zéro les option puisqu'une nouvelle page de dialogue est commencée
-            this.current_speaker = speaker_or_option
-            this.current_speaker_image.setTexture(speaker_or_option.name).setScale(10)
-            // this.current_speaker_image.x = this.x
-            // this.current_speaker_image.y = this.y-this.height*0.75 
-            this.current_speaker_text.text = speaker_or_option.name.charAt(0).toUpperCase() + speaker_or_option.name.slice(1) // nom du personnage avec une majuscule au début
-            this.current_speaker_text_background.scaleX = this.current_speaker_text.text.length/8
-
-
-            if (typeof action != "undefined"){
-                this.queueText(text, action)
-            }
-            else{
-                this.queueText(text)
-            }
-            
-        }
-        else if (type == "player_answering"){
-            if (this.options_displayed_num <= 3){
-                
-                this.options[this.options_displayed_num]["option"].text = text // On attribue à la dernière option vide le texte qui nous est fourni
-                
-
-                if (typeof action != "undefined"){ // Si cette option comporte une action, on l'ajoute.
-                    this.options[this.options_displayed_num]["action"] = action 
-                }
-                else{
-                    this.options[this.options_displayed_num]["action"] = undefined
-                }
-
-                this.options_displayed_num += 1
-            }
-            else{
-                console.error("/!\\ Le maximum d'options de réponse du player possible est 3. Veuillez revoir votre fichier de dialogue.")
-            }
-
+        if (typeof action != "undefined"){
+            this.queueText(text, action)
         }
         else{
-            console.error("Incorrect provided type of dialog")
+            this.queueText(text)
         }
-        
     }
     
     move_text_up(){

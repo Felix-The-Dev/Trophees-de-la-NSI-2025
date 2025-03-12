@@ -1,0 +1,3 @@
+tileset : tile-extruder --tileWidth 32 --tileHeight 32 --input ./player-spriteNOT-EXTRUDED.png --output ./player-sprite.png
+
+player sprite : tile-extruder --tileWidth 28 --tileHeight 50 --margin 2 --spacing 2 --input ./tileset-imageNOT-EXTRUDED.png --output ./tileset-image.png

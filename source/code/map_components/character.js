@@ -7,20 +7,21 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
      * @param {Phaser.Scene} scene
      * @param {number} x
      * @param {number} y
-     * @param {string} texture
+     * @param {string} name
+     * @param {string} sprite_texture
      * @param {string} dialog_file
     */
-    constructor(scene, x, y, texture, dialog_file=NaN)
+    constructor(scene, x, y, name, sprite_texture, dialog_file=NaN)
     {
-        super(scene, x, y, texture)
+        super(scene, x, y, sprite_texture)
         this.scene = scene
-        this.name = texture // On défini le nom du personnage en fonction du nom de sa texture
+        this.name = name
+        this.texture_key = sprite_texture
         this.dialog_file = dialog_file
 
         // Ajout du sprite à la scène
         this.scene.add.existing(this);
         this.scene.physics.add.existing(this);
-
 
         this.setScale(3.5)
         this.setDepth(-1);
@@ -56,7 +57,7 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
      * @param {String} talk_value Si la méthode est talk, on fournit le numéro de la réponse que l'on veut donner sous forme de chaine : "1", "2", ou "3"
      * @param {Boolean} debug Paramètre de débugging. Si activé, execute le dialogue dans la console.
     */
-    interact(method, first_sentence=true, talk_value=undefined, debug = false){
+    interact(method="listen", first_sentence=true, talk_value=undefined, debug = false){
         this.scene.player.stopControls()
         if (!debug){
 
@@ -82,16 +83,16 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
 
                     // Si la phrase prononcée doit être suivie d'une action
                     if(typeof actual_dialog_tree["action"] != "undefined" && actual_dialog_tree["action"] != ""){
-                        dialog_box.displayText("character_speaking", this, text, this.interpreteAction(actual_dialog_tree["action"]) )  // On affiche la phrase prononcée par le personnage
+                        dialog_box.displayText(this, text, this.interpreteAction(actual_dialog_tree["action"]) )  // On affiche la phrase prononcée par le personnage
                     }
                     else{
-                        dialog_box.displayText("character_speaking", this, text)  // On affiche la phrase prononcée par le personnage
+                        dialog_box.displayText(this, text)  // On affiche la phrase prononcée par le personnage
                     }
     
                     // Si la phrase prononcée par le personnage attend une réponse du player
                     if ("player_choices" in actual_dialog_tree){ 
                         Object.entries(actual_dialog_tree["player_choices"]).forEach(([key, choice]) => {
-                            dialog_box.displayText("player_answering", key, choice["text"])
+                            dialog_box.addOption(choice["text"])
                         });
                     }
                     else{ // Sinon, on termine le dialogue
@@ -196,4 +197,3 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
     }
     
 }
-Raah, j'ai la rage, mon père monte là, je dois quitter, vraiment vraiment dsl :pray: Tu me raconteras demain au pire
