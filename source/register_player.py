@@ -33,12 +33,12 @@ def app(environ, start_response):
         user_datas["userFirstChoice"] = "unknown"
 
     # On récupère les données de tous les utilisateurs
-    with open("userdatas/users.json", "r", encoding='utf-8') as original:
+    with open("userDatas/users.json", "r", encoding='utf-8') as original:
         users = json.load(original)
         
         
     # On enregistre ou modifie les donnée de notree utilisateur
-    with open("userdatas/users.json", "w", encoding='utf-8') as modified, open("userdatas/logs.txt", "w", encoding='utf-8') as logs:
+    with open("userDatas/users.json", "w", encoding='utf-8') as modified, open("userDatas/logs.txt", "w", encoding='utf-8') as logs:
         #  L'adresse IP du client sert d'id
         userIP = environ.get('REMOTE_ADDR')
         # Si l'application est derrière un proxy, l'adresse IP réelle peut être dans l'en-tête X-Forwarded-For

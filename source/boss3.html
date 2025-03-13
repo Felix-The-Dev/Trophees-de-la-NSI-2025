@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+        <title>Boss 3 : Livia Des Fontaines</title>
+
+        <link rel="stylesheet" href="styles/test.css">
+        <link rel="stylesheet" href="styles/boss3.css">
+        <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
+    </head>
+    <body>
+        <script src="code/boss3.js"></script>
+        <div id="tests">
+            <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Boss3.py : Livia Des Fontaines, boss de la culture générale
+            <div id="nocss"> CSS inaccessible</div>
+            <div id="noJS"> JS inaccessible</div>
+        </div><br><br>
+        
+
+        Ce mini jeu est en cours de développement. Vous devrez attendre les prochaines mises à jour pour y jouer !
+        Il vous est conseillé de retourner sur <a href="map.py">map.py</a>
+
+        <div id="progress_bar">
+            <div id="unit1" class="unit unit-activated" style="border-start-start-radius: 50px; border-end-start-radius: 50px;"></div>
+            <div id="unit2" class="unit unit-activated"></div>
+            <div id="unit3" class="unit unit-activated"></div>
+            <div id="unit4" class="unit"></div>
+            <div id="unit5" class="unit"></div>
+            <div id="unit6" class="unit"></div>
+            <div id="unit7" class="unit"></div>
+            <div id="unit8" class="unit"></div>
+            <div id="unit9" class="unit"></div>
+            <div id="unit10" class="unit"  style="border-start-end-radius: 50px; border-end-end-radius: 50px;"></div>
+        </div>
+        <h1 id="question">Quelle est la capitale de la France ?</h1>
+        <div>
+            <div value="choice1" onclick="sendData()"></div>
+            <div value="choice2" onclick="question1()"></div>
+            <div value="choice3" onclick="question1()"></div>
+            
+        </div>
+        <script src="code/test.js"></script>
+    </body>
+</html>

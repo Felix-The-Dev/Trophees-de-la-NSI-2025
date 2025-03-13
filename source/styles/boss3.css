@@ -1,0 +1,27 @@
+﻿h1{
+    text-align: center;
+}
+#progress_bar{
+    width: 80%;
+    height: 50px;
+    background-color: #c5c5c5;
+
+    border: #c5c5c5 10px solid;
+    margin-top: 10px;
+    margin-inline: auto;
+    display: flex;
+    
+    border-radius: 50px;
+    overflow: hidden;
+}
+
+.unit{
+    width: 10%;
+    height: 90%;
+    
+    background-color: #9b9b9b;
+    border: #c5c5c5 5px solid;
+}
+.unit-activated{
+    background-color: #0d6f00;
+}

@@ -6,7 +6,7 @@ import json
 
 def app(environ, start_response):
     # Récupération des données
-    with open('userdatas/users.json', 'r', encoding='utf-8') as users_table:
+    with open('userDatas/users.json', 'r', encoding='utf-8') as users_table:
         users = json.load(users_table)
 
         #  On récupère l'adresse IP du client

@@ -1,12 +1,13 @@
 # Structure de base d'une page
 
 from urllib.parse import parse_qs
+import os
 import json
 
 
 def app(environ, start_response):
     # Récupération des données
-    with open('userdatas/users.json', 'r', encoding='utf-8') as users_table:
+    with open('userDatas/users.json', 'r', encoding='utf-8') as users_table:
         users = json.load(users_table)
 
         #  On récupère l'adresse IP du client
@@ -29,6 +30,14 @@ def app(environ, start_response):
             return [html.encode('utf-8')]
         
         joueur_joueuse = "La joueuse" if user_datas["e"] == "e" else "Le joueur"
+
+
+    # ----- Récupération des questions stoqués dans les fichiers ./minigames datas/quiz minigame/questions.json -----
+    questions = {}
+    
+    if os.path.isfile("minigames datas/quiz minigame/questions.json"):
+        with open("minigames datas/quiz minigame/questions.json", 'r', encoding='utf-8') as fichier:
+            questions = json.loads(fichier.read())
 
 
 
@@ -64,7 +73,7 @@ def app(environ, start_response):
         Ce mini jeu est en cours de développé. Vous devrez attendre les prochaines mises à jour pour y jouer !
         Il vous est conseillé de retourner sur <a href="map.py">map.py</a>
 
-
+        
 
         
 
