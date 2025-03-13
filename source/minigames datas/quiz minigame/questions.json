@@ -1,1 +1,1172 @@
-﻿
+﻿{
+    "level1": {
+        "Joconde": {
+            "question": "Qui a peint la Joconde ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Vincent van Gogh",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Pablo Picasso",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "L\u00e9onard de Vinci",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Michel-Ange",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "3"
+        },
+        "VincentVanGogh": {
+            "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Vincent van Gogh ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Cubisme",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Impressionnisme",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Expressionnisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Post-impressionnisme",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "4"
+        },
+        "Louvre": {
+            "question": "O\u00f9 se trouve le mus\u00e9e du Louvre ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Rome",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Paris",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "New York",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Madrid",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "2"
+        },
+        "David": {
+            "question": "Quel artiste est connu pour ses sculptures en marbre, comme le David ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Auguste Rodin",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Michel-Ange",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Donatello",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Henri Matisse",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "2"
+        },
+        "NotreDame": {
+            "question": "Quel est le style architectural de la cath\u00e9drale Notre-Dame de Paris ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Gothique",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Baroque",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Renaissance",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Roman",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        }
+    },
+    "level2": {
+        "Tournesols": {
+            "question": "Quel artiste a peint 'Les Tournesols' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Claude Monet",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Vincent van Gogh",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Paul C\u00e9zanne",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Edgar Degas",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "2"
+        },
+        "Cubisme": {
+            "question": "Quel mouvement artistique est caract\u00e9ris\u00e9 par l'utilisation de formes g\u00e9om\u00e9triques et de couleurs vives ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Surr\u00e9alisme",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Cubisme",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Fauvisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Dada\u00efsme",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "2"
+        },
+        "Penseur": {
+            "question": "Quel artiste est connu pour ses sculptures en bronze, comme 'Le Penseur' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Auguste Rodin",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Alberto Giacometti",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Henry Moore",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Constantin Brancusi",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "SalvadorDali": {
+            "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Salvador Dal\u00ed ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Surr\u00e9alisme",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Expressionnisme",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Impressionnisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Cubisme",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "NuitEtoilee": {
+            "question": "Quel artiste a peint 'La Nuit \u00e9toil\u00e9e' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Vincent van Gogh",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Paul Gauguin",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Henri Rousseau",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Edvard Munch",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        }
+    },
+    "level3": {
+        "Guernica": {
+            "question": "Quel artiste a cr\u00e9\u00e9 'Guernica' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Pablo Picasso",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Joan Mir\u00f3",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Diego Rivera",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Frida Kahlo",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "Fauvisme": {
+            "question": "Quel mouvement artistique est caract\u00e9ris\u00e9 par l'utilisation de couleurs vives et de formes simplifi\u00e9es ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Fauvisme",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Cubisme",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Surr\u00e9alisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Expressionnisme",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "ImpressionSoleilLevant": {
+            "question": "Quel artiste est connu pour ses peintures de paysages impressionnistes, comme 'Impression, soleil levant' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Claude Monet",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Pierre-Auguste Renoir",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Edgar Degas",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Camille Pissarro",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "JacksonPollock": {
+            "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Jackson Pollock ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Expressionnisme abstrait",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Pop Art",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Minimalisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art conceptuel",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "PersistanceMemoire": {
+            "question": "Quel artiste a peint 'La Persistance de la m\u00e9moire' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Salvador Dal\u00ed",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Ren\u00e9 Magritte",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Max Ernst",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Marcel Duchamp",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        }
+    },
+    "level4": {
+        "DemoisellesAvignon": {
+            "question": "Quel artiste a cr\u00e9\u00e9 'Les Demoiselles d'Avignon' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Pablo Picasso",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Georges Braque",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Henri Matisse",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Paul C\u00e9zanne",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "Dadaisme": {
+            "question": "Quel mouvement artistique est caract\u00e9ris\u00e9 par l'utilisation d'objets du quotidien dans des contextes artistiques ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Dada\u00efsme",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Surr\u00e9alisme",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Pop Art",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art conceptuel",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "OiseauEspace": {
+            "question": "Quel artiste est connu pour ses sculptures en m\u00e9tal, comme 'L'Oiseau dans l'espace' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Constantin Brancusi",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Alexander Calder",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Henry Moore",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Alberto Giacometti",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "AndyWarhol": {
+            "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Andy Warhol ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Pop Art",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Expressionnisme abstrait",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Minimalisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art conceptuel",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "LeCri": {
+            "question": "Quel artiste a peint 'Le Cri' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Edvard Munch",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Vincent van Gogh",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Gustav Klimt",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Egon Schiele",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        }
+    },
+    "level5": {
+        "Fontaine": {
+            "question": "Quel artiste a cr\u00e9\u00e9 'La Fontaine' (un urinoir retourn\u00e9) ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Marcel Duchamp",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Man Ray",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Ren\u00e9 Magritte",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Salvador Dal\u00ed",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "OpArt": {
+            "question": "Quel mouvement artistique est caract\u00e9ris\u00e9 par l'utilisation de la lumi\u00e8re et de l'ombre pour cr\u00e9er des illusions d'optique ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Op Art",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Art cin\u00e9tique",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Art abstrait",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art minimaliste",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "JardinDelices": {
+            "question": "Quel artiste est connu pour ses peintures de paysages oniriques, comme 'Le Jardin des d\u00e9lices' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "J\u00e9r\u00f4me Bosch",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Pieter Bruegel l'Ancien",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Jan van Eyck",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Albrecht D\u00fcrer",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "MarkRothko": {
+            "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Mark Rothko ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Expressionnisme abstrait",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Pop Art",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Minimalisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art conceptuel",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "NaissanceVenus": {
+            "question": "Quel artiste a peint 'La Naissance de V\u00e9nus' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Sandro Botticelli",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "L\u00e9onard de Vinci",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Michel-Ange",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Rapha\u00ebl",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        }
+    },
+    "level6": {
+        "EmpireLumieres": {
+            "question": "Quel artiste a cr\u00e9\u00e9 'L'Empire des lumi\u00e8res' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Ren\u00e9 Magritte",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Salvador Dal\u00ed",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Max Ernst",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Joan Mir\u00f3",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "ArtMinimaliste": {
+            "question": "Quel mouvement artistique est caract\u00e9ris\u00e9 par l'utilisation de formes g\u00e9om\u00e9triques simples et de couleurs unies ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Art minimaliste",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Art conceptuel",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Op Art",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art cin\u00e9tique",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "Flamingo": {
+            "question": "Quel artiste est connu pour ses sculptures en fil de fer, comme 'Flamingo' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Alexander Calder",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Henry Moore",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Constantin Brancusi",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Alberto Giacometti",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "FridaKahlo": {
+            "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Frida Kahlo ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Surr\u00e9alisme",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Expressionnisme",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "R\u00e9alisme magique",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art na\u00eff",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "CreationAdam": {
+            "question": "Quel artiste a peint 'La Cr\u00e9ation d'Adam' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Michel-Ange",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "L\u00e9onard de Vinci",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Rapha\u00ebl",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Sandro Botticelli",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        }
+    },
+    "level7": {
+        "DejeunerHerbe": {
+            "question": "Quel artiste a cr\u00e9\u00e9 'Le D\u00e9jeuner sur l'herbe' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "\u00c9douard Manet",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Claude Monet",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Pierre-Auguste Renoir",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Edgar Degas",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "ArtIndustriel": {
+            "question": "Quel mouvement artistique est caract\u00e9ris\u00e9 par l'utilisation de mat\u00e9riaux industriels et de techniques de fabrication modernes ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Art minimaliste",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Art conceptuel",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Art cin\u00e9tique",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art industriel",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "4"
+        },
+        "BroadwayBoogieWoogie": {
+            "question": "Quel artiste est connu pour ses peintures de paysages urbains, comme 'Broadway Boogie Woogie' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Piet Mondrian",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Wassily Kandinsky",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Kazimir Malevich",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Paul Klee",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "WassilyKandinsky": {
+            "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Wassily Kandinsky ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Expressionnisme abstrait",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Fauvisme",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Cubisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Surr\u00e9alisme",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "JeuneFillePerle": {
+            "question": "Quel artiste a peint 'La Jeune Fille \u00e0 la perle' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Johannes Vermeer",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Rembrandt",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Jan van Eyck",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Albrecht D\u00fcrer",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        }
+    },
+    "level8": {
+        "LiberteGuidantPeuple": {
+            "question": "Quel artiste a cr\u00e9\u00e9 'La Libert\u00e9 guidant le peuple' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Eug\u00e8ne Delacroix",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Th\u00e9odore G\u00e9ricault",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Gustave Courbet",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "\u00c9douard Manet",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "Impressionnisme": {
+            "question": "Quel mouvement artistique est caract\u00e9ris\u00e9 par l'utilisation de la lumi\u00e8re naturelle et de la couleur pour cr\u00e9er des effets visuels ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Impressionnisme",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Fauvisme",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Expressionnisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Cubisme",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "Pieta": {
+            "question": "Quel artiste est connu pour ses sculptures en marbre, comme 'La Piet\u00e0' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Michel-Ange",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Donatello",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Gian Lorenzo Bernini",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Auguste Rodin",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "PaulKlee": {
+            "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Paul Klee ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Expressionnisme",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Surr\u00e9alisme",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Cubisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Fauvisme",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "LesMenines": {
+            "question": "Quel artiste a peint 'Les M\u00e9nines' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Diego V\u00e9lasquez",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Francisco Goya",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "El Greco",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Peter Paul Rubens",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        }
+    },
+    "level9": {
+        "LeBaiser": {
+            "question": "Quel artiste a cr\u00e9\u00e9 'Le Baiser' (sculpture en marbre) ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Auguste Rodin",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Constantin Brancusi",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Henry Moore",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Alberto Giacometti",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "ArtNouveau": {
+            "question": "Quel mouvement artistique est caract\u00e9ris\u00e9 par l'utilisation de formes organiques et de motifs naturels ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Art nouveau",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Art d\u00e9co",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Art moderne",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art contemporain",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "LaVague": {
+            "question": "Quel artiste est connu pour ses peintures de paysages marins, comme 'La Vague' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Katsushika Hokusai",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Utagawa Hiroshige",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Kitagawa Utamaro",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Tawaraya Sotatsu",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "GustavKlimt": {
+            "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Gustav Klimt ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Symbolisme",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Expressionnisme",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Art nouveau",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Fauvisme",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "RadeauMeduse": {
+            "question": "Quel artiste a peint 'Le Radeau de la M\u00e9duse' ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Th\u00e9odore G\u00e9ricault",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Eug\u00e8ne Delacroix",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Gustave Courbet",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "\u00c9douard Manet",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        }
+    },
+    "level10": {
+        "LaDanse": {
+            "question": "Quel artiste a cr\u00e9\u00e9 'La Danse' (fresque murale) ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Henri Matisse",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Pablo Picasso",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Georges Braque",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Fernand L\u00e9ger",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "ArtNumerique": {
+            "question": "Quel mouvement artistique est caract\u00e9ris\u00e9 par l'utilisation de la technologie et des nouveaux m\u00e9dias dans la cr\u00e9ation artistique ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Art num\u00e9rique",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Art conceptuel",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Art minimaliste",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art cin\u00e9tique",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "TheGates": {
+            "question": "Quel artiste est connu pour ses installations monumentales, comme 'The Gates' \u00e0 Central Park ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Christo et Jeanne-Claude",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Richard Serra",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Anish Kapoor",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Jeff Koons",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "YvesKlein": {
+            "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Yves Klein ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Nouveau r\u00e9alisme",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Pop Art",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Minimalisme",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Art conceptuel",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        },
+        "JugementDernier": {
+            "question": "Quel artiste a peint 'Le Jugement dernier' (fresque de la Chapelle Sixtine) ?",
+            "image": "undefined",
+            "propositions": {
+                "1": {
+                    "text": "Michel-Ange",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "L\u00e9onard de Vinci",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Rapha\u00ebl",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Sandro Botticelli",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1"
+        }
+    }
+}
