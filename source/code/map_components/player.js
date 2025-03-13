@@ -189,20 +189,24 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
     */
     manageInteractions(restricted_interactions, keybord_manager = this.scene.keybord_manager){
         let keySPACE = keybord_manager.keySPACE
+        let keyE = keybord_manager.keyE
+        let keyENTER = keybord_manager.keyENTER
         let keyONE = keybord_manager.keyONE
         let keyTWO = keybord_manager.keyTWO
         let keyTHREE = keybord_manager.keyTHREE
-        console.assert(typeof keySPACE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche SPACE n'a pas été définis dans create")
-        console.assert(typeof keyONE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche ONE n'a pas été définis dans create")
-        console.assert(typeof keyTWO !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche TWO n'a pas été définis dans create")
-        console.assert(typeof keyTHREE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche THREE n'a pas été définis dans create")
+        console.assert(typeof keySPACE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche SPACE n'a pas été définie par le gestionnaire de clavie")
+        console.assert(typeof keyE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche E n'a pas été définie par le gestionnaire de clavie")
+        console.assert(typeof keyENTER !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche ENTER n'a pas été définie par le gestionnaire de clavie")
+        console.assert(typeof keyONE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche ONE n'a pas été définie par le gestionnaire de clavie")
+        console.assert(typeof keyTWO !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche TWO n'a pas été définie par le gestionnaire de clavie")
+        console.assert(typeof keyTHREE !== 'undefined', "Phaser game error : [player.manageInteractions()] La touche THREE n'a pas été définie par le gestionnaire de clavie")
         
         if (!restricted_interactions){
             if (this.interaction_possible){
                 this.showDialogBubble()
                 this.interaction_possible = false // lors de l'overlap, remis à true (pour la gestion losqu'il n'y a pas d'overlap)
     
-                if (keySPACE.isDown){ // lorsque le player choisit d'interagir
+                if (keySPACE.isDown || keyE.isDown || keyENTER.isDown){ // lorsque le player choisit d'interagir
                     this.character_to_interact.interact("listen", true) 
                 }
             } 

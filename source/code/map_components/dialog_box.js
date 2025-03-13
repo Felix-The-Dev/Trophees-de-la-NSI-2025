@@ -54,30 +54,21 @@ export default class DialogBox extends Phaser.GameObjects.Image
             { font: "20px calibri", fill: "#000066", align:"right" })
             .setScrollFactor(0).setOrigin(1, 0).setDepth(11).setVisible(false).setInteractive({ useHandCursor: true })
 
-        this.options = [{"option":this.option1, "action":undefined}, 
-            {"option":this.option2, "action":undefined}, 
-            {"option":this.option3, "action":undefined}]
+        this.options = [{"option":this.option1, "selected": false}, 
+            {"option":this.option2, "selected": false}, 
+            {"option":this.option3, "selected": false}]
 
         for (let i = 0; i < this.options.length; i++) { // Lorsque les options sont survolées, on les met en gras et on leur ajoute un point
-            const option = this.options[i]["option"];
-            option.on('pointerover', () => {
-                option.setStyle({ fontStyle: 'bold' });
-                if (!option.text.startsWith("• ")) {
-                    option.text = "• "+option.text
-                }
+            const option = this.options[i];
+            option["option"].on('pointerover', () => {
+                option["selected"] = true
             })
-            option.on('pointerout', () => {
-                option.setStyle({ fontStyle: '' });
-                if (option.text.startsWith("• ")) {
-                    option.text = option.text.substring("• ".length);
-                }
+            option["option"].on('pointerout', () => {
+                option["selected"] = false
             });
 
-            option.on('pointerup', () => {
-                option.setStyle({ fontStyle: '' });
-                if (typeof this.options[i]["action"] != "undefined"){
-                    this.options[i]["action"]()
-                }
+            option["option"].on('pointerup', () => {
+                option["option"].setStyle({ fontStyle: '' });
                 this.current_speaker.interact("talk", false, String(i+1))
             });            
         }
@@ -216,8 +207,21 @@ export default class DialogBox extends Phaser.GameObjects.Image
             if (this.all_displayed){  // Lorsque le texte est entièrement affiché, on peut afficher les options et les triangles pour monter/descendre dans le dialogue
                 if (this.is_displaying_last_page){
                     for (let i = 0; i < this.options.length; i++) { 
-                        const option = this.options[i]["option"]; 
-                        option.setVisible(true)
+                        const option = this.options[i]; 
+                        option["option"].setVisible(true)
+
+                        if (option["selected"]){  // Si l'option est sélectionnée, on l'affiche en gras
+                            option["option"].setStyle({ fontStyle: 'bold' });
+                            if (!option["option"].text.startsWith("• ")) {
+                                option["option"].text = "• "+option["option"].text
+                            }
+                        }
+                        else{   
+                            option["option"].setStyle({ fontStyle: '' });
+                            if (option["option"].text.startsWith("• ")) {
+                                option["option"].text = option["option"].text.substring("• ".length);
+                            }
+                        }
                     }
                     this.ajustOptionsPosition()
                     this.down_text_triangle.setVisible(false)
@@ -376,16 +380,26 @@ export default class DialogBox extends Phaser.GameObjects.Image
         
     }
 
-    resetOptions(){
-        this.options_displayed_num = 0
-        for (let i = 0; i < this.options.length; i++) { 
-            const option = this.options[i];
-            option["option"].text = ""
-            option["action"] = undefined
-            option["option"].setVisible(false)
+
+    /**
+     * Méthode qui ajoute une option que le joueur peut sélectionner pour répondre
+     * @param {String} text - le texte de l'option
+    */
+    addOption(text){
+        if (this.options_displayed_num <= 3){
+                
+            this.options[this.options_displayed_num]["option"].text = text // On attribue à la dernière option vide le texte qui nous est fourni
+            
+            this.options_displayed_num += 1
+        }
+        else{
+            console.error("/!\\ Le maximum d'options de réponse du player possible est 3. Veuillez revoir votre fichier de dialogue.")
         }
     }
 
+    /**
+     * Méthode qui ajuste la postion des options en fonction de leur nombre
+    */
     ajustOptionsPosition(){
         if (this.options_displayed_num == 1){
             this.option1.y = this.options_y_position[0]
@@ -402,34 +416,21 @@ export default class DialogBox extends Phaser.GameObjects.Image
     }
 
     /**
-     * Méthode qui ajoute une option que le joueur peut sélectionner pour répondre
-     * @param {Character | String} option - le numéro de l'option à afficher
-     * @param {String} text - le texte de l'option
-     * @param {Function} action - Une action à effectuer au clic de l'option
+     * Méthode qui réunitialise les options
     */
-    addOption(text){
-        if (this.options_displayed_num <= 3){
-                
-            this.options[this.options_displayed_num]["option"].text = text // On attribue à la dernière option vide le texte qui nous est fourni
-            
-
-            if (typeof action != "undefined"){ // Si cette option comporte une action, on l'ajoute.
-                this.options[this.options_displayed_num]["action"] = action 
-            }
-            else{
-                this.options[this.options_displayed_num]["action"] = undefined
-            }
-
-            this.options_displayed_num += 1
-        }
-        else{
-            console.error("/!\\ Le maximum d'options de réponse du player possible est 3. Veuillez revoir votre fichier de dialogue.")
+    resetOptions(){
+        this.options_displayed_num = 0
+        for (let i = 0; i < this.options.length; i++) { 
+            const option = this.options[i]["option"];
+            option.text = ""
+            option.setVisible(false)
         }
     }
 
 
+
     /**
-     * Méthode qui permet d'afficher un dialogue
+     * Méthode qui permet d'afficher ce que dit un personnage
      * @param {Character} speaker - le personnage qui parle
      * @param {String} text - le texte à afficher
      * @param {Function} action - Une action à effectuer après que le personnage ai parlé
@@ -437,7 +438,7 @@ export default class DialogBox extends Phaser.GameObjects.Image
     */
     displayText(speaker, text, action=undefined, speaker_sprite=undefined){
         this.current_speaker = speaker
-        if (typeof speaker_sprite == "undefined"){ // 
+        if (typeof speaker_sprite == "undefined"){ 
             speaker_sprite = speaker.texture_key
         }
 
@@ -460,14 +461,19 @@ export default class DialogBox extends Phaser.GameObjects.Image
         }
     }
     
+    /**
+     * Méthode pour faire monter le texte affiché d'une ligne
+    */
     move_text_up(){
         if (this.displayed_lines[0] > 0){ // Si on affiche pas la première ligne
             this.displayed_lines[0] -= 1
             this.displayed_lines[1] -= 1
         }
-        
-        
     }
+
+    /**
+     * Méthode pour faire descende le texte affiché d'une ligne
+    */
     move_text_down(){
         if(!this.displayed_lines[1] <= this.displayed_text.length){ // Si on affiche pas la dernière line
             this.displayed_lines[0] += 1

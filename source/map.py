@@ -79,7 +79,7 @@ def app(environ, start_response):
             <div id="noJS"> JS inaccessible</div>
         </div><br><br>
 
-        <div id="game"></div>
+        <div id="game" style="text-align:center"></div>
         
         <div id="player_datas">
             <h2> Données détectées du joueur : </h2>
