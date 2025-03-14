@@ -156,7 +156,6 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
 
             if (command.includes("changePage()")){
                 return () => {
-                    console.log("CHANGED PAGE")
                     this.scene.changePage(action_str.substring(15)) // sous la forme "changePage() : nom_de_la_page.py"
                 }
             }

@@ -115,7 +115,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
             this.setVelocity(0); // On réinitialise la vélocité
             
             let anim;
-            console.log(this.physical.body.checkCollision)
             if ((keyUP.isDown || keyZ.isDown) && this.physical.body.checkCollision.up) {
                 this.body.velocity.y -= this.speed
                 anim = 'walk-up' 

@@ -69,7 +69,7 @@ export class Game extends Phaser.Scene{
         this.cameras.main.startFollow(this.player);
         
         // On ajoute le PNJ
-        this.axolotiti = new Character(this, 4500, 2150, 'Samia Axolotiti', 'axolotiti', 'axolotiti.json')
+        this.axolotiti = new Character(this, 4500, 2150, 'axolotiti', 'axolotiti', 'axolotiti.json')
         
         
 
