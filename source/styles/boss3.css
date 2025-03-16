@@ -1,5 +1,9 @@
 ﻿body{
     text-align: center;
+    margin: 0px;
+    user-select: none; /* Propriété standard */
+    -moz-user-select: none; /* Propriété pour Firefox */
+    -webkit-user-select: none; /* Propriété pour Chrome et Safari */
 }
 
 #progress_bar{
@@ -17,26 +21,28 @@
 }
 
 .unit{
-    width: 10%;
+    width: 100%;
     height: 80%;
     
     background-color: #9b9b9b;
     border: #c5c5c5 5px solid;
 }
-.unit-activated{
-    background-color: #0d6f00;
+.unit.successed-question{
+    background-color: green;
+}
+.unit.failed-question{
+    background-color: darkred;
 }
 
 
 
 h1{
-    font-size: 50px;
+    font-size: 30px;
 }
 
 
 #main_image{
-    height: 10%;
-    width: 50px;
+    height: 400px;
 }
 
 #choices{
@@ -51,14 +57,73 @@ h1{
     text-align: center;
     font-size: 30px;
     
-    cursor: pointer;
     background-color: gray;
 
     transition: 0.5s;
 }
 
-.choice:hover{
+.choice.activated{
+    cursor: pointer;
+}
+
+.choice.activated:hover{
     width: 30%;
     background-color: rgb(167, 167, 167);
     transition: 0.5s;
+}
+
+.choice.good_answer{
+    background-color: green;
+    color: white;
+}
+.choice.bad_answer{
+    background-color: red;
+    color: white;
+}
+
+
+
+#explications{
+    display: none;
+    position: absolute;
+    font-size: 30px;
+    bottom: 0px;
+    padding-inline: 5%;
+    width: 90%;
+    height: 0%;
+    transition: all 1s;
+}
+#explications.visible{
+    display: block;
+    height: 25%;
+    transition: all 1s;
+}
+
+#explications.good_answer{
+    background-color: lightgreen;
+}
+#explications.bad_answer{
+    background-color:lightcoral;
+}
+
+#explications h2{
+    margin-block-start: 0.25em;
+    margin-block-end: 0em;
+}
+#explications p{
+    margin-block-start: 0.25em;
+    text-align: left;
+}
+
+#next_question_button{
+    position: absolute;
+    right: 5px;
+    text-align: right;
+    font-size: 30px;
+    cursor: pointer;
+    transition: 0.1s;
+}
+#next_question_button:hover{
+    font-size: 35px;
+    transition: 0.1s;
 }

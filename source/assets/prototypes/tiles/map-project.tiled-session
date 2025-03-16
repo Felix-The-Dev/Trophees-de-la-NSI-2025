@@ -1,9 +1,15 @@
 {
-    "activeFile": "tileset.tsx",
+    "activeFile": "tilemap 2.tmx",
     "expandedProjectPaths": [
         "."
     ],
     "fileStates": {
+        "": {
+            "scaleInEditor": 2
+        },
+        ":/automap-tiles.tsx": {
+            "scaleInDock": 1
+        },
         "Test banana toast.tsx": {
             "scaleInDock": 1
         },
@@ -15,15 +21,32 @@
                 "y": 9472.965690677203
             }
         },
+        "tilemap 2.tmx": {
+            "expandedGroupLayers": [
+                12
+            ],
+            "scale": 0.125,
+            "selectedLayer": 8,
+            "viewCenter": {
+                "x": 3400,
+                "y": 3232
+            }
+        },
+        "tilemap 2.tmx#tileset": {
+            "dynamicWrapping": false,
+            "scaleInDock": 0.75,
+            "scaleInEditor": 1
+        },
         "tilemap.tmx": {
             "scale": 0.33,
             "selectedLayer": 2,
             "viewCenter": {
                 "x": 1790.9090909090908,
-                "y": 1792.4242424242425
+                "y": 1793.939393939394
             }
         },
         "tileset.tsx": {
+            "dynamicWrapping": true,
             "scaleInDock": 1,
             "scaleInEditor": 1
         }
@@ -31,14 +54,14 @@
     "last.exportedFilePath": "E:/3.Documents/2.Augustin_college/Autre/3.Informatique/Programmation/3. Programmation_Web/Projets Backend/Trophee NSI projet/source/assets/tiles",
     "map.lastUsedExportFilter": "Tous les Fichiers (*)",
     "openFiles": [
-        "tileset.tsx",
-        "tilemap.tmx"
+        "tilemap 2.tmx"
     ],
     "project": "map-project.tiled-project",
     "property.type": "bool",
     "recentFiles": [
-        "tilemap.tmx",
+        "tilemap 2.tmx",
         "tileset.tsx",
+        "tilemap.tmx",
         "test.tmx"
     ]
 }

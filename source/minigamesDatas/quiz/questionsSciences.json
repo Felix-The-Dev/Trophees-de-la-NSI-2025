@@ -1,0 +1,91 @@
+﻿{
+    "level1": {
+        "Joconde": {
+            "question": "Quel est le nom de ce tableau ?",
+            "image": "assets/minigames/quiz/joconde.jpg",
+            "propositions": {
+                "1": {
+                    "text": "MonaFatima, Léonard de Croissini",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Le Cavalier Rieur, Frans Hals",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "La Joconde, Léonard de Vinci",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "La Vénus de Milo",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "3",
+            "explications": "La Joconde ou Mona Lisa a été peinte en 1503 par Léonard de Vinci pour le roi François 1er. C'est aujourd'hui l'un des tableaux les plus célèbres au monde."
+        }
+    },
+
+
+
+
+    "level2": {
+
+    },
+
+
+
+
+    "level3": {
+
+    },
+
+
+
+
+    "level4": {
+
+    },
+
+
+
+
+    "level5": {
+
+    },
+
+
+
+
+    "level6": {
+
+    },
+
+
+
+
+    "level7": {
+
+    },
+
+
+
+
+    "level8": {
+
+    },
+
+
+
+
+    "level9": {
+
+    },
+
+
+
+
+    "level10": {
+
+    }
+}

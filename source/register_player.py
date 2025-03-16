@@ -32,6 +32,27 @@ def app(environ, start_response):
         user_datas["userIntelligence"] = "unknown"
         user_datas["userFirstChoice"] = "unknown"
 
+    user_datas["gameProgression"] = 1
+    user_datas["bossesDatas"] = {
+            "boss1":{
+                "maxLevel":0
+            },
+            "boss2":{
+                "maxLevel":0
+            },
+            "boss3":{
+                "maxLevel":0
+            },
+            "boss4":{
+                "maxLevel":0
+            },
+            "boss5":{
+                "maxLevel":0
+            }
+        }
+
+
+
     # On récupère les données de tous les utilisateurs
     with open("userDatas/users.json", "r", encoding='utf-8') as original:
         users = json.load(original)

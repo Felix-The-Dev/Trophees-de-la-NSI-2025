@@ -1,9 +1,9 @@
 import Phaser from '../lib/phaser.js'
-import Player from './map_components/player.js'
-import Character from './map_components/character.js'
-import Minimap from './map_components/minimap.js';
-import DialogBox from './map_components/dialog_box.js';
-import KeybordManager from './map_components/keybord_manager.js';
+import Player from './mapComponents/player.js'
+import Character from './mapComponents/character.js'
+import Minimap from './mapComponents/minimap.js';
+import DialogBox from './mapComponents/dialog_box.js';
+import KeybordManager from './mapComponents/keybord_manager.js';
 
 export class Game extends Phaser.Scene{
     constructor()
@@ -14,7 +14,7 @@ export class Game extends Phaser.Scene{
     {
         // Charger les tuiles de la carte
         this.load.image('tiles', '../assets/tiles/tileset-image.png');
-        // Charger la carte (assurez-vous d'avoir un fichier JSON de carte)
+        // Charger la carte
         this.load.tilemapTiledJSON('map', '../assets/tiles/carte.json');
         // Charger le sprite du joueur
         this.load.spritesheet('player', '../assets/sprites/player-sprite.png', { frameWidth: 30, frameHeight: 52, spacing: 2, margin: 1});

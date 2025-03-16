@@ -11,7 +11,6 @@
         <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
     </head>
     <body>
-        <script src="code/boss3.js"></script>
         <div id="tests">
             <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Boss3.py : Livia Des Fontaines, boss de la culture générale
             <div id="nocss"> CSS inaccessible</div>
@@ -23,6 +22,7 @@
         Ce mini jeu est en cours de développement. Vous devrez attendre les prochaines mises à jour pour y jouer !
         Il vous est conseillé de retourner sur <a href="map.py">map.py</a> -->
 
+        <div id="level_num"></div>
         <div id="progress_bar">
             <div id="unit1" class="unit unit-activated" style="border-start-start-radius: 50px; border-end-start-radius: 50px;"></div>
             <div id="unit2" class="unit unit-activated"></div>
@@ -36,14 +36,34 @@
             <div id="unit10" class="unit"  style="border-start-end-radius: 50px; border-end-end-radius: 50px;"></div>
         </div>
         <h1 id="question">Qui a peint ceci ?</h1>
-        <img id="main_image" src="assets\minigames\quiz\banksy.jpg" alt="">
+        <img id="main_image" src="assets\minigames\quiz\banksy.jpg" alt="image de la question">
         <div id="choices">
-            <div value="choice1" class="choice" onclick="sendData()"> 1- Une réponse plutôt courte</div>
-            <div value="choice1" class="choice" onclick="sendData()"> 2- Une réponse qui doit prendre beaucoup de place car particulièrement longue</div>
-            <div value="choice1" class="choice" onclick="sendData()"> 3- Très courte</div>
-            <div value="choice1" class="choice" onclick="sendData()"> 4- Une réponse de moyenne taille qui prend assez peu de place</div>
-            
+            <div id="choice1" class="choice activated" onclick="questionManager.verifChoice(1)"> 
+                <div id="choice1_text">1- Une réponse plutôt courte</div> 
+                <img id="choice1_image" alt="image du choix 1">
+            </div>
+            <div id="choice2" class="choice activated" onclick="questionManager.verifChoice(2)"> 
+                <div id="choice2_text">2- Une réponse qui doit prendre beaucoup de place car particulièrement longue</div>
+                <img id="choice2_image" alt="image du choix 2">
+            </div>
+            <div id="choice3" class="choice activated" onclick="questionManager.verifChoice(3)"> 
+                <div id="choice3_text">3- Très courte</div>
+                <img id="choice3_image" alt="image du choix 3">
+            </div>
+            <div id="choice4" class="choice activated" onclick="questionManager.verifChoice(4)"> 
+                <div id="choice4_text">4- Une réponse de moyenne taille qui prend assez peu de place</div>
+                <img id="choice4_image" alt="image du choix 4">
+            </div>
         </div>
+        <div id="explications">
+            <button id="next_question_button" onclick="questionManager.loadNewQuestion(4)">Prochaine question ➞</button>
+            <h2>Bonne réponse !</h2>
+            <p></p>
+        </div>
+        <script src="code/boss3.js"></script>
+        <script>
+            const questionManager = new QuestionsManager
+        </script>
         <script src="code/test.js"></script>
     </body>
 </html>
