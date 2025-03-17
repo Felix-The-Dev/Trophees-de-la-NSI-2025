@@ -11,7 +11,6 @@ def app(environ, start_response):
         <title>Document</title>
         <link rel="stylesheet" href="styles/glitch-effects.css">
         <link rel="stylesheet" href="styles/test.css">
-        <script src="code/index.js"></script>
     </head>
     <body>
         <div id="tests">
@@ -99,6 +98,8 @@ def app(environ, start_response):
                 visibility: hidden;
             }
         </style>
+        <script src="code/global.js"></script>
+        <script src="code/index.js"></script>
         <script src="code/test.js"></script>
     </body>
     </html>

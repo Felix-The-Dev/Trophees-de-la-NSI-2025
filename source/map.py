@@ -5,30 +5,37 @@ import json
  
 def app(environ, start_response):
 
-    # ----- Récupération des données de l'utilisateur ----
+    #  On récupère l'adresse IP du client
+    userIP = environ.get('REMOTE_ADDR')
+    # Si l'application est derrière un proxy, l'adresse IP réelle peut être dans l'en-tête X-Forwarded-For
+    if environ.get('HTTP_X_FORWARDED_FOR'):
+        userIP = environ.get('HTTP_X_FORWARDED_FOR').split(',')[0].strip()  # Prendre la première adresse IP de la liste
+
+    # ------- Récupération des données du joueur -------
+    users = {}
     with open('userDatas/users.json', 'r', encoding='utf-8') as users_table:
         users = json.load(users_table)
-
-        #  On récupère l'adresse IP du client
-        userIP = environ.get('REMOTE_ADDR')
-        # Si l'application est derrière un proxy, l'adresse IP réelle peut être dans l'en-tête X-Forwarded-For
-        if environ.get('HTTP_X_FORWARDED_FOR'):
-            userIP = environ.get('HTTP_X_FORWARDED_FOR').split(',')[0].strip()  # Prendre la première adresse IP de la liste
         
         # Si l'utilisateur s'est bien déjà "connecté" via le fichier index.py
         if userIP in users:
             user_datas = users[userIP]
+            joueur_joueuse = "La joueuse" if user_datas["e"] == "e" else "Le joueur"
         else:
             # Sinon, on le redirige vers index.py
             html = f"""
             <script>
-                window.location.href = "map.py";
+                window.location.href = "index.py";
             </script>
             """
             start_response('200 OK', [('Content-Type', 'text/html')])
             return [html.encode('utf-8')]
-        
-        joueur_joueuse = "La joueuse" if user_datas["e"] == "e" else "Le joueur"
+
+
+    # On enregistre dans les données du joueur que la dernière page visitée est celle ci
+    user_datas["lastPageOpened"] = "map.py"
+    users[userIP] = user_datas
+    with open("userDatas/users.json", 'w', encoding='utf-8') as users_table:
+        json.dump(users, users_table, indent=4, ensure_ascii=False)
 
 
 

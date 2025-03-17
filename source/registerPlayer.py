@@ -33,21 +33,28 @@ def app(environ, start_response):
         user_datas["userFirstChoice"] = "unknown"
 
     user_datas["gameProgression"] = 1
+    user_datas["lastPageOpened"] = "index.py"
     user_datas["bossesDatas"] = {
             "boss1":{
-                "maxLevel":0
+                "maxLevel":0,
+                "actualLevel":0
             },
             "boss2":{
-                "maxLevel":0
+                "maxLevel":0,
+                "actualLevel":0
             },
             "boss3":{
-                "maxLevel":0
+                "maxLevel":0,
+                "actualTheme":"undefined",
+                "actualLevel":0
             },
             "boss4":{
-                "maxLevel":0
+                "maxLevel":0,
+                "actualLevel":0
             },
             "boss5":{
-                "maxLevel":0
+                "maxLevel":0,
+                "actualLevel":0
             }
         }
 
@@ -76,8 +83,10 @@ def app(environ, start_response):
         
 
         actual_hour_date = datetime.now()
-        logs.write(f"{actual_hour_date} : User {user_datas["userName"]} registered !")
+        logs.write(f"{actual_hour_date} : User \"{user_datas['userName']}\" registered !")
         
+
+    print("nouveau joueur enregistré !")
 
     start_response('200 OK', [])
     return []

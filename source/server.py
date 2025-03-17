@@ -42,6 +42,6 @@ def application(environ, start_response):
     
 port = 80
 httpd = make_server('localhost', port, application)
-print(f"Serveur lancé sur le port {port} Pour accéder au jeu : localhost/index.py")
+print(f"\n Serveur lancé sur le port {port} Pour accéder au jeu : localhost/index.py")
 httpd.serve_forever()
 
