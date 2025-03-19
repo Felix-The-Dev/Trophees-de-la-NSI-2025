@@ -6,6 +6,11 @@
     -webkit-user-select: none; /* Propriété pour Chrome et Safari */
 }
 
+header{
+    display: flex;
+    font-size: 50px;
+}
+
 #progress_bar{
     width: 80%;
     height: 40px;
@@ -27,6 +32,14 @@
     background-color: #9b9b9b;
     border: #c5c5c5 5px solid;
 }
+.first_unit{
+    border-start-start-radius: 50px; 
+    border-end-start-radius: 50px;
+}
+.last_unit{
+    border-start-end-radius: 50px; 
+    border-end-end-radius: 50px;
+}
 .unit.successed-question{
     background-color: green;
 }
@@ -42,6 +55,7 @@ h1{
 
 
 #main_image{
+    margin-inline: auto;
     height: 400px;
 }
 

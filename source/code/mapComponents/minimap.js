@@ -29,6 +29,9 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
 
         this.playerMinimapIcon; // A définir après l'invocation de cette classe
 
+        this.coordinatesIndication = this.scene.add.text(this.x+this.width/5, this.y+this.height+5, `x: ? ; y: ?`, { font: "20px calibri", fill: "white", align:"center" }).setOrigin(0).setScrollFactor(0)
+        
+
         this.visibility = true
         this.visibility_recently_changed = false
     }

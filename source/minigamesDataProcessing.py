@@ -22,7 +22,6 @@ def app(environ, start_response):
             # Si l'utilisateur s'est bien déjà "connecté" via le fichier index.py
             if userIP in users:
                 user_datas = users[userIP]
-                joueur_joueuse = "La joueuse" if user_datas["e"] == "e" else "Le joueur"
             else:
                 # Sinon, on le redirige vers index.py
                 html = f"""
@@ -53,14 +52,33 @@ def app(environ, start_response):
         elif action == "boss3.py":
             print('Données reçue de boss3.py ! ')
 
-            # si on reçois un thème de minijeu
-            if isinstance(post_data.get('minigameTheme', [None]), str) and post_data.get('minigameTheme', [None]) in ["all", "art", "science", "history"]:
+            # si on reçois un thème de minijeu :
+            if isinstance(post_data.get('minigameTheme', [None])[0], str) and post_data.get('minigameTheme', [None])[0] in ["all", "art", "science", "history"]:
                 
+                print(post_data.get('minigameTheme', [None])[0])
+                print(isinstance(post_data.get('minigameTheme', [None])[0], str))
+
                 # On met la page actuelle du joueur à 1 pour que quand il choisira so
-                user_datas["bossesDatas"]["boss3"]["actualTheme"] = post_data.get('minigameTheme', [None])
-                users[userIP] = user_datas
-                with open("userDatas/users.json", 'w', encoding='utf-8') as users_table:
-                    json.dump(users, users_table, indent=4, ensure_ascii=False)
+                user_datas["bossesDatas"]["boss3"]["actualTheme"] = post_data.get('minigameTheme', [None])[0]
+
+            # si on reçois un score :
+            if isinstance(post_data.get('levelReached', [None])[0], str):
+                levelReached = int(post_data.get('levelReached', [None])[0])
+                
+                # On met le score du joueur dans son fichier
+                user_datas["bossesDatas"]["boss3"]["actualLevel"] = levelReached
+
+                if user_datas["bossesDatas"]["boss3"]["maxLevel"] < levelReached:
+                    user_datas["bossesDatas"]["boss3"]["maxLevel"] = levelReached
+
+            # si le joueur a perdu :
+            if isinstance(post_data.get('playerLost', [None])[0], str) and post_data.get('playerLost', [None])[0]:
+                
+                # On met le score du joueur dans son fichier
+                user_datas["bossesDatas"]["boss3"]["actualLevel"] = 0
+                print("Le joueur a perdu !, réinitialisé à :", user_datas["bossesDatas"]["boss3"]["actualLevel"])
+
+
             
 
         elif action == "boss4.py":
@@ -71,6 +89,9 @@ def app(environ, start_response):
 
 
 
+        users[userIP] = user_datas
+        with open("userDatas/users.json", 'w', encoding='utf-8') as users_table:
+            json.dump(users, users_table, indent=4, ensure_ascii=False)
 
 
 

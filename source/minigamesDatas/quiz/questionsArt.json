@@ -1,6 +1,6 @@
 ﻿{
     "level1": {
-        "Joconde": {
+        "joconde": {
             "question": "Quel est le nom de ce tableau ?",
             "image": "assets/minigames/quiz/joconde.jpg",
             "propositions": {
@@ -24,7 +24,7 @@
             "goodAnswer": "3",
             "explications": "La Joconde ou Mona Lisa a été peinte en 1503 par Léonard de Vinci pour le roi François 1er. C'est aujourd'hui l'un des tableaux les plus célèbres au monde."
         },
-        "Louvre": {
+        "louvre": {
             "question": "Où se trouve le musée du Louvre ?",
             "image": "assets/minigames/quiz/louvre.jpg",
             "propositions": {
@@ -158,7 +158,7 @@
     "level3": {
         "Banksy": {
             "question": "Qui a réalisé ce graffiti ? (La petite fille au ballon)",
-            "image": "undefined",
+            "image": "assets/minigames/quiz/banksy.jpg",
             "propositions": {
                 "1": {
                     "text": "Rosa",
@@ -308,7 +308,7 @@
         },
         "LaVague": {
             "question": "À l'eau, moussaillon ?",
-            "image": "undefined",
+            "image": "assets/minigames/quiz/kanagawa.jpg",
             "propositions": {
                 "1": {
                     "text": "La tempête",
@@ -327,7 +327,7 @@
                     "image": "undefined"
                 }
             },
-            "goodAnswer": "1",
+            "goodAnswer": "4",
             "explications": "undefined"
         },
         "Impressionnisme": {
@@ -356,7 +356,7 @@
         },
         "VincentVanGogh": {
             "question": "Quel est le mouvement artistique associ\u00e9 \u00e0 Vincent van Gogh ?",
-            "image": "assets/minigames/quiz/banksy.jpg",
+            "image": "",
             "propositions": {
                 "1": {
                     "text": "Cubisme",
@@ -404,7 +404,7 @@
         },
         "David": {
             "question": "Quel artiste est connu pour ses sculptures en marbre, comme le David ?",
-            "image": "assets/minigames/quiz/banksy.jpg",
+            "image": "undefined",
             "propositions": {
                 "1": {
                     "text": "Auguste Rodin",

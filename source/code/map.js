@@ -55,15 +55,20 @@ export class Game extends Phaser.Scene{
         // On crée les couches de la carte
         this.merLayer = map.createLayer('Mer', tileset).setScale(2).setDepth(-10);
         this.terreLayer = map.createLayer('Terre', tileset).setScale(2).setDepth(-9);
+        this.etage1MontagneLayer = map.createLayer('Montagne étage 1', tileset).setScale(2).setDepth(-9);
+        this.etage2MontagneLayer = map.createLayer('Montagne étage 2', tileset).setScale(2).setDepth(-9);
+        this.etage3MontagneLayer = map.createLayer('Montagne étage 3', tileset).setScale(2).setDepth(-9);
+        this.etage4MontagneLayer = map.createLayer('Montagne étage 4', tileset).setScale(2).setDepth(-9);
         this.vegetationLayer = map.createLayer('Végétation basse', tileset).setScale(2).setDepth(-8);
-        this.buildingsLayer = map.createLayer('Bâtiments et Arbres', tileset).setScale(2).setDepth(-7);
-        
+        this.buildings1Layer = map.createLayer('Bâtiments et Arbres niveau 1', tileset).setScale(2).setDepth(-7);
+        this.buildings2Layer = map.createLayer('Bâtiments et Arbres niveau 2', tileset).setScale(2).setDepth(-7);
+
 
 
         // ----- Joueur et Personnages
 
         // On ajoute le joueur depuis sa classe dans player.js
-        this.player = new Player(this, 1000, 2100, 'player')
+        this.player = new Player(this, 3000, 5600, 'player')
 
         // On positionne la caméra principale pour qu'elle suive le joueur
         this.cameras.main.startFollow(this.player);
@@ -121,6 +126,7 @@ export class Game extends Phaser.Scene{
             0xff0000, 1
         ).setOrigin(0)
         this.cameras.main.ignore([this.minimap.playerMinimapIcon])
+        
     }
 
     
@@ -149,7 +155,7 @@ export class Game extends Phaser.Scene{
 
         // ---- Profondeur du joueur par rapport aux tuiles en fonction de sa position ----
         let foregroundTiles = [33,  15, 16, 35, 36,  18, 19, 38, 39,  73,   137, 138, 139,   242, 261, 262, 263, 281, 282, 283, 301, 302, 303]
-        if (foregroundTiles.includes(this.vegetationLayer.getTileAtWorldXY(this.player.x, this.player.y, true).index-1)){
+        if (foregroundTiles.includes(this.buildings1Layer.getTileAtWorldXY(this.player.x, this.player.y, true).index-1) || foregroundTiles.includes(this.buildings2Layer.getTileAtWorldXY(this.player.x, this.player.y, true).index-1)){
             this.player.setDepth(-8.5)
         }
         else{
@@ -163,6 +169,7 @@ export class Game extends Phaser.Scene{
         this.minimap.manageZoom()
         // On s'assure que la minimap reste centrée sur le joueur
         this.minimap.centerOn(this.player.x, this.player.y);
+        this.minimap.coordinatesIndication.text = `x: ${Math.round(this.player.x)} ; y: ${Math.round(this.player.y)}`
   
 
     }

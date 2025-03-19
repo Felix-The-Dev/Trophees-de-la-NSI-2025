@@ -1,0 +1,281 @@
+﻿{
+    "level1": {
+        "colomb": {
+            "question": "Qui a découvert l'Amérique ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Marco Polo",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Christophe Colomb",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "François de Magellan",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "George Bush",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "2",
+            "explications": "Christophe Colomb a atteint l'Amérique le 12 octobre 1492, marquant le début de l'exploration européenne du continent."
+        },
+        "napoleon": {
+            "question": "Qui était l'empereur des Français en 1804 ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Louis XVI",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Napoléon Bonaparte",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Charlemagne",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Henri IV",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "2",
+            "explications": "Napoléon Bonaparte s'est proclamé empereur des Français en 1804."
+        },
+        "revolutionFrancaiseDate": {
+            "question": "En quelle année a eu lieu la Révolution française ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "1789",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "1676",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "1815",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "1868",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "1",
+            "explications": "La Révolution française a commencé en 1789, marquant la fin de l'Ancien Régime."
+        },
+        "premiereGuerreMondiale": {
+            "question": "Quelle guerre a eu lieu entre 1914 et 1918 ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "La Guerre de Cent Ans",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "La Première Guerre mondiale",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "La Seconde Guerre mondiale",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "La Guerre de Sécession",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "2",
+            "explications": "La Première Guerre mondiale a eu lieu de 1914 à 1918."
+        },
+        "deuxiemeGuerreMondiale": {
+            "question": "Quelle guerre a eu lieu entre 1939 et 1945 ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "La Guerre de Cent Ans",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "La Première Guerre mondiale",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "La Seconde Guerre mondiale",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "La Guerre de Sécession",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "3",
+            "explications": "La Seconde Guerre mondiale a eu lieu de 1939 à 1945."
+        },
+        "louis14": {
+            "question": "Quel roi de France était surnommé le Roi Soleil ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Louis XIV",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Louis XVI",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "François Ier",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Henri IV",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "1",
+            "explications": "Louis XIV, roi de France de 1643 à 1715, était surnommé le Roi Soleil."
+        },
+        "marieAntoinette": {
+            "question": "Qui était la reine de France pendant la Révolution française ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Marie de Médicis",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Catherine de Médicis",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Marie-Antoinette",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Anne d'Autriche",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "3",
+            "explications": "Marie-Antoinette était la reine de France pendant la Révolution française."
+        },
+        "charlemagne": {
+            "question": "Qui a été couronné empereur d'Occident en l'an 800 ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Charlemagne",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Jules César",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Auguste",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Constantin",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "1",
+            "explications": "Charlemagne a été couronné empereur d'Occident en l'an 800."
+        },
+        "guerreFroide": {
+            "question": "Quelle période de tension a opposé les États-Unis et l'URSS après la Seconde Guerre mondiale ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "La Guerre de Corée",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "La Guerre froide",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "La Guerre du Vietnam",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "La Guerre du Golfe",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "2",
+            "explications": "La Guerre froide a opposé les États-Unis et l'URSS après la Seconde Guerre mondiale."
+        },
+        "chuteMurBerlin": {
+            "question": "En quelle année le mur de Berlin est-il tombé ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "1989",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "1991",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "1985",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "1995",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "1",
+            "explications": "Le mur de Berlin est tombé en 1989, marquant la fin de la division de l'Allemagne."
+        }
+               
+    },
+
+    "level2": {
+
+    },
+
+    "level3": {
+
+    },
+
+    "level4": {
+
+    },
+
+    "level5": {
+
+    },
+
+    "level6": {
+
+    },
+
+    "level7": {
+
+    },
+
+    "level8": {
+
+    },
+
+    "level9": {
+
+    },
+
+    "level10": {
+
+    }
+}

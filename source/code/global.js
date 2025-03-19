@@ -3,7 +3,7 @@
 * @param {Object} data - Les données sous forme d'un dictionnaire
 * @param {String} traitement_page - La page de traitement sur le serveur
 */
-function sendData(data, traitement_page) {
+function sendData(data, traitement_page, reload=false) {
     // Convertir le dictionnaire en une chaîne de requête
     const formBody = new URLSearchParams();
     for (const key in data) {
@@ -20,4 +20,16 @@ function sendData(data, traitement_page) {
         },
         body: formBody.toString(),
     })
+    .then(response => {
+        if (!response.ok) {
+            throw new Error("La réponse n'est pas OK");
+        }
+
+        if (reload){
+            window.location.reload()
+        }
+    })
+    .catch(error => {
+        console.error("Erreur :", error);
+    });
 }

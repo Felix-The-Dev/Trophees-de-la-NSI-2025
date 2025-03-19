@@ -1,49 +1,265 @@
 ﻿{
     "level1": {
-        "Joconde": {
-            "question": "Quel est le nom de ce tableau ?",
-            "image": "assets/minigames/quiz/joconde.jpg",
+        "unités": {
+            "question": "Quelle est l'unité de mesure de distance qui n'existe pas ?",
+            "image": "",
             "propositions": {
                 "1": {
-                    "text": "MonaFatima, Léonard de Croissini",
+                    "text": "km (kilomètre)",
                     "image": "undefined"
                 },
                 "2": {
-                    "text": "Le Cavalier Rieur, Frans Hals",
+                    "text": "nm (nanomètre)",
                     "image": "undefined"
                 },
                 "3": {
-                    "text": "La Joconde, Léonard de Vinci",
+                    "text": "jm (janomètre)",
                     "image": "undefined"
                 },
                 "4": {
-                    "text": "La Vénus de Milo",
+                    "text": "dam (décamètre)",
                     "image": "undefined"
                 }
             },
             "goodAnswer": "3",
-            "explications": "La Joconde ou Mona Lisa a été peinte en 1503 par Léonard de Vinci pour le roi François 1er. C'est aujourd'hui l'un des tableaux les plus célèbres au monde."
+            "explications": "Le kilomètre représente 1000 mètres, le nanomètre représente 0,000000001 mètre, le décamètre représente 10 mètres. Le janomètre n'existe pas."
+        },
+        "mercure": {
+            "question": "Quelle est la planète la plus proche du Soleil ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Mars",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Vénus",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Terre",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Mercure",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "4",
+            "explications": "Mercure est la planète la plus proche du Soleil."
         }
+               
     },
 
 
 
 
     "level2": {
-
+        "chlorophylle": {
+            "question": "Quel est le rôle de la chlorophylle ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Elle permet la reproduction",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Elle permet la respiration",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Elle permet la digestion",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Elle permet la photosynthèse",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "4",
+            "explications": "La chlorophylle est un pigment vert qui permet aux plantes de capter l'énergie lumineuse pour la transformer en énergie chimique lors de la photosynthèse."
+        },
+        "planetesNumber": {
+            "question": "Combien y a-t-il de planettes dans le système solaire ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "8",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "6",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "9",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "10",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1",
+            "explications": "La chlorophylle est un pigment vert qui permet aux plantes de capter l'énergie lumineuse pour la transformer en énergie chimique lors de la photosynthèse."
+        }
     },
 
 
 
 
     "level3": {
-
+        "symboleOr": {
+            "question": "Quel est le symbole de l'or dans la table des éléments chimiques?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Au",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Ag",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Or",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "O",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1",
+            "explications": "Le symbole de l'or est Au."
+        },
+        "azote": {
+            "question": "Quel gaz est le plus abondant dans l'atmosphère terrestre ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Oxygène",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Dioxyde de carbone",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Hydrogène",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Azote",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "4",
+            "explications": "Le symbole de l'or est Au."
+        },
+        "neutron": {
+            "question": "Quel est le nom de la particule subatomique qui est neutre en charge ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Électron",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Proton",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Neutron",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Photon",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "3",
+            "explications": "L'électron est de charge négative, le proton est de charge positive, le neutron n'a pas de charge. Le photon est une particule associée à la lumière."
+        }
     },
 
 
 
 
     "level4": {
+        "formuleVitesse": {
+            "question": "Quelle est la formule de la vitesse ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "V = d / t",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "V = t / d",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "V = d * t",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "V = d + t",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1",
+            "explications": "La vitesse est égale à la distance parcourue divisée par le temps mis pour la parcourir."
+        },
+        "coucheExterneTerre": {
+            "question": "Quelle est la couche la plus externe de la Terre ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "La croûte terrestre",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Le manteau",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Le noyau externe",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Le noyau interne",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1",
+            "explications": "La croûte terrestre est la couche la plus externe de la Terre."
+        },
+        "theorieRelativité": {
+            "question": "Quel scientifique est célèbre pour sa théorie de la relativité ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Galilée",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Isaac Newton",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Nicolas Copernic",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Albert Einstein",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "4",
+            "explications": "Albert Einstein est célèbre pour sa théorie de la relativité."
+        }
+        
 
     },
 
@@ -51,28 +267,169 @@
 
 
     "level5": {
-
+        "plusGrandOrgane": {
+            "question": "Quel est le plus grand organe du corps humain ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Le cœur",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Le pancreas",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "La peau",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Les poumons",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "3",
+            "explications": "La peau est le plus grand organe du corps humain."
+        }
     },
 
 
 
 
     "level6": {
-
+        "formulePuissance": {
+            "question": "Quelle est la formule de la puissance électrique ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "P = U * I",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "P = U / I",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "P = U + I",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "P = U - I",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1",
+            "explications": "La puissance électrique est égale à la tension multipliée par l'intensité."
+        }
+        
     },
 
 
 
 
     "level7": {
-
+        "couleurSang": {
+            "question": "Quelle est la couleur du sang des insectes ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Rouge",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Bleu",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Vert",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Jaune",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "2",
+            "explications": "Le sang des insectes est bleu."
+        },
+        "penicilline": {
+            "question": "Qui a découvert la pénicilline ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Alexander Fleming",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Louis Pasteur",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Marie Curie",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Albert Einstein",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1",
+            "explications" : "La découverte de la pénicilline est attribuée à Alexander Fleming, mais des travaux antérieurs sur l'antagonisme entre bactéries et moisissures ont été réalisés par des scientifiques comme Louis Pasteur et Ernest Duchesne"
+        },
+        "troisLoisMouvement": {
+            "question": "Qui a formulé les trois lois du mouvement ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Isaac Newton",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Johannes Kepler",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Marie Curie",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Michael Faraday",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1",
+            "explications" : "Les trois lois du mouvement ont été formulées par Isaac Newton."
+        }
     },
 
 
 
 
     "level8": {
-
+        "structureADN": {
+            "question": "Qui a découvert la structure de l'ADN ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Francis Crick et James Watson",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Gregor Mendel et Alexander Fleming",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Rosalind Franklin et Charle Darwin",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Linus Pauling et Marc Cuiper",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "1",
+            "explications" : "Les trois lois du mouvement ont été formulées par Isaac Newton."
+        }
     },
 
 
