@@ -16,12 +16,15 @@ export class Game extends Phaser.Scene{
         this.load.image('tiles', '../assets/tiles/tileset-image.png');
         // Charger la carte
         this.load.tilemapTiledJSON('map', '../assets/tiles/carte.json');
+
         // Charger le sprite du joueur
         this.load.spritesheet('player', '../assets/sprites/player-sprite.png', { frameWidth: 30, frameHeight: 52, spacing: 2, margin: 1});
         
-        
-        // Charger le sprite du pnj
-        this.load.spritesheet('axolotiti', '../assets/sprites/axolotiti-sprite.png', { frameWidth: 21, frameHeight: 22, margin: 1});
+        // Charger le sprite des pnjs
+        this.load.spritesheet('axolotiti', '../assets/sprites/axolotiti-sprite.png', { frameWidth: 40, frameHeight: 44, spacing: 2, margin: 1});
+        this.load.spritesheet('livia', '../assets/sprites/livia-sprite.png', { frameWidth: 46, frameHeight: 68, spacing: 2, margin: 1});
+        this.load.spritesheet('gustin', '../assets/sprites/gustin-sprite.png', { frameWidth: 38, frameHeight: 40, spacing: 2, margin: 1});
+        this.load.spritesheet('felix', '../assets/sprites/felix-sprite.png', { frameWidth: 28, frameHeight: 38, spacing: 2, margin: 1});
         
         // Charger l'image de la boite de dialogue
         this.load.image('dialog-box', '../assets/UI/dialog-box.png');
@@ -63,36 +66,74 @@ export class Game extends Phaser.Scene{
         this.buildings1Layer = map.createLayer('Bâtiments et Arbres niveau 1', tileset).setScale(2).setDepth(-7);
         this.buildings2Layer = map.createLayer('Bâtiments et Arbres niveau 2', tileset).setScale(2).setDepth(-7);
 
-
-
         // ----- Joueur et Personnages
-
+        
         // On ajoute le joueur depuis sa classe dans player.js
         this.player = new Player(this, 3000, 5600, 'player')
 
         // On positionne la caméra principale pour qu'elle suive le joueur
         this.cameras.main.startFollow(this.player);
         
-        // On ajoute le PNJ
-        this.axolotiti = new Character(this, 4500, 2150, 'axolotiti', 'axolotiti', 'axolotiti.json')
+
+        // On ajoute les PNJs
+        this.axolotiti = new Character(this, 5028, 3144, 'axolotiti', 'axolotiti', 'axolotiti.json')
         
+        this.livia = new Character(this, 7583, 2663, 'Livia Des Fontaines', 'livia', 'livia.json')
+
+        this.gustin = new Character(this, 8281, 8558, 'Gustin', 'gustin', 'gustin.json')
+
+        this.felix = new Character(this, 12319, 6244, 'Félix', 'felix', 'felix.json')
         
+        let characters = [this.axolotiti, this.livia, this.gustin, this.felix]
 
         // ------ Collisions ------
         // Ajouter la collision avec la couche du monde
-        this.terreLayer.setCollision([-1], true);
+        this.terreLayer.setCollisionByProperty({collides:true}, true);
         this.vegetationLayer.setCollisionByProperty({collides:true}, true);
-        
-        this.physics.add.collider(this.player, this.terreLayer);;
-        this.physics.add.collider(this.player.physical.body, this.vegetationLayer);
-        this.physics.add.collider(this.player.physical.body, this.axolotiti);
+        this.etage1MontagneLayer.setCollisionByProperty({collides:true}, true);
+        this.etage2MontagneLayer.setCollisionByProperty({collides:true}, true);
+        this.etage3MontagneLayer.setCollisionByProperty({collides:true}, true);
+        this.etage4MontagneLayer.setCollisionByProperty({collides:true}, true);
+        this.buildings1Layer.setCollisionByProperty({collides:true}, true);
+        this.buildings2Layer.setCollisionByProperty({collides:true}, true);
 
-        this.physics.add.overlap(this.player.interaction, this.axolotiti, (player, axolotiti) => {
-            this.player.interaction_possible = true
-            this.player.character_to_interact = axolotiti
-        }, null, this)
+        this.matter.world.convertTilemapLayer(this.terreLayer);
+        this.matter.world.convertTilemapLayer(this.vegetationLayer);
+        this.matter.world.convertTilemapLayer(this.etage1MontagneLayer);
+        this.matter.world.convertTilemapLayer(this.etage2MontagneLayer);
+        this.matter.world.convertTilemapLayer(this.etage3MontagneLayer);
+        this.matter.world.convertTilemapLayer(this.etage4MontagneLayer);
+        this.matter.world.convertTilemapLayer(this.buildings1Layer);
+        this.matter.world.convertTilemapLayer(this.buildings2Layer);
 
-        // this.terreLayer.renderDebug(this.add.graphics());
+
+        // this.physics.add.collider(this.player, this.terreLayer);;
+        // this.physics.add.collider(this.player.physical.body, this.vegetationLayer);
+        // this.physics.add.collider(this.player.physical.body, this.axolotiti);
+
+        // Détectez les chevauchements
+        this.matter.world.on('collisionstart', (event, bodyA, bodyB) => {
+            if ((bodyA.gameObject === this.player.interaction && characters.includes(bodyB.gameObject)) ||
+                (bodyB.gameObject === this.player.interaction && characters.includes(bodyA.gameObject))) {
+                this.player.interaction_possible = true;
+                this.player.character_to_interact = bodyB.gameObject
+            }
+        });
+    
+        this.matter.world.on('collisionend', (event, bodyA, bodyB) => {
+            if ((bodyA.gameObject === this.player.interaction && characters.includes(bodyB.gameObject)) ||
+                (bodyB.gameObject === this.player.interaction && characters.includes(bodyA.gameObject))) {
+                this.player.interaction_possible = false;
+                this.player.character_to_interact = undefined
+            }
+        });
+
+        // this.physics.add.overlap(this.player.interaction, this.axolotiti, (player, axolotiti) => {
+        //     this.player.interaction_possible = true
+        //     this.player.character_to_interact = axolotiti
+        // }, null, this)
+
+        // this.vegetationLayer.renderDebug(this.add.graphics());
         // this.player.setDebug(true, true, 0xff0000);
 
 
@@ -102,7 +143,6 @@ export class Game extends Phaser.Scene{
 
         this.player.dialog_bubble = this.add.image(this.player.x, this.player.y, "dialog-bubble").setOrigin(0).setScale(0.05).setVisible(false);
         
-
 
 
 
@@ -135,6 +175,7 @@ export class Game extends Phaser.Scene{
         
         // ----- Mouvemens et Interactions du joueur ----
         // On effectue les updates du player lorsqu'il se déplace (touches du clavier passées par défaut)
+        this.player.rotation = 0
         if (this.player.can_move){
             this.player.move()
         }
@@ -151,10 +192,14 @@ export class Game extends Phaser.Scene{
         this.dialog_box.updateInterface() 
 
         // ----- Gestion des collisions ----
+        // this.physics.collide(this.player, this.vegetationLayer);
+        // this.physics.collide(this.player, this.terreLayer);
+        // this.physics.collide(this.player, this.buildings1Layer);
+        // this.physics.collide(this.player, this.buildings2Layer);
         
-
+        
         // ---- Profondeur du joueur par rapport aux tuiles en fonction de sa position ----
-        let foregroundTiles = [33,  15, 16, 35, 36,  18, 19, 38, 39,  73,   137, 138, 139,   242, 261, 262, 263, 281, 282, 283, 301, 302, 303]
+        let foregroundTiles = [33,  15, 16, 35, 36,  18, 19, 38, 39,  73,   137, 138, 139,   233,234,235 ,242, 261, 262, 263, 281, 282, 283, 301, 302, 303]
         if (foregroundTiles.includes(this.buildings1Layer.getTileAtWorldXY(this.player.x, this.player.y, true).index-1) || foregroundTiles.includes(this.buildings2Layer.getTileAtWorldXY(this.player.x, this.player.y, true).index-1)){
             this.player.setDepth(-8.5)
         }
@@ -211,9 +256,10 @@ export default new Phaser.Game({
     autoRound: true,
     roundPixels: true,
     physics: {
-        default: 'arcade',
-        arcade: {
-            gravity: { y: 0 },
+        default: 'matter',
+        matter: {
+            gravity: { y: 0, x:0 },
+            // debug: true
         }
     },
     scene: Game

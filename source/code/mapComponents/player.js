@@ -1,7 +1,7 @@
 ﻿import Phaser from '../../lib/phaser.js'
 import KeybordManager from './keybord_manager.js';
 
-export default class Player extends Phaser.Physics.Arcade.Sprite
+export default class Player extends Phaser.Physics.Matter.Sprite
 {
     /**
      * Objet-Sprite représentant le joueur
@@ -12,19 +12,16 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
     */
     constructor(scene, x, y, texture)
     {
-        super(scene, x, y, texture)
-
+        super(scene.matter.world, x, y, texture, 0, { restitution: 0, friction: 1})
         this.scene = scene
 
         // Ajout du sprite à la scène
         this.scene.add.existing(this);
-        this.scene.physics.add.existing(this);
 
         this.setScale(1.5)
         this.createAnimations()
-
         this.can_move = true
-        this.initial_speed = 300
+        this.initial_speed = 7
         this.initial_walk_anim_speed = 8
 
         this.running = false
@@ -34,33 +31,60 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
 
         this.orientation = "South"
 
+
+        this.setBody({
+            type: 'rectangle',
+            width: this.width, // Nouvelle largeur
+            height: this.height/3, // Nouvelle hauteur
+        });
+        this.setOrigin(0.5, 0.9)
+
+
         
-        // On ajuste la taille du corps de collision principal du player
-        this.body.setSize(this.width*3, this.height * 1);
-        // On positionne ce corps de collision au niveau des pieds 
-        this.body.setOffset(-this.width, this.height*0.6);
+        // Corps de collision normal
 
-
-
+        this.setCollisionCategory(1);;
+        // this.setCollidesWith(0);
         this.can_interact = true
 
-        // Corps de collision normal
-        this.physical = scene.physics.add.sprite(this.x, this.y);
-        this.physical.setSize(this.width, this.height);
-        this.physical.body.setSize(this.width, this.height);
+        // Créez le corps d'interaction
+        this.interaction = this.scene.matter.add.sprite(this.x, this.y, null);
+        this.interaction.setVisible(false); // Définissez la forme du corps d'interaction
+        this.interaction.setCircle(75); // Définissez la forme du corps d'interaction
+        this.setOrigin(0.5, 0.5)
+        this.interaction.setSensor(true); // Définissez-le comme un capteur pour qu'il ne soit pas affecté par la physique
 
-        
-        // Corps de collision pour les interactions
-        this.interaction = scene.physics.add.sprite(this.x, this.y);
-        this.interaction.setSize(this.width*3, this.height*2.5);
-        this.interaction.body.setSize(this.width*3, this.height*2.5);
+        // this.interaction = scene.matter.add.sprite(this.x, this.y);
+        // this.interaction.setSize(this.width*3, this.height*2.5);
+        // this.interaction.setCollisionCategory(2);
+        // // this.interaction.setCollidesWith(0)
+        // this.interaction.body.setSize(this.width*3, this.height*2.5);
         
         
 
         this.interaction_possible = false
         this.dialog_bubble
+
+        // this.dialog_file = "player-autotalk.json"
+        // this.dialog = this.getDialog()
+        // this.autoTalkNum = 1
     }
 
+    // /**
+    //  * Méthode permettant de récupérer le json du dialogue présent dans le HTML sous forme d'un disctionnaire
+    //  * @returns {Object} Le dialogue
+    // */
+    // getDialog(){
+
+    //     if (document.getElementById(this.dialog_file) != null){
+    //         const raw_dialog = document.getElementById(this.dialog_file).innerText
+    //         const dialog = JSON.parse(raw_dialog)
+    //         return dialog
+    //     }
+    //     else{
+    //         console.error("Fichier de dialogue du player inexistant")
+    //     }
+    // }
 
 
     /**
@@ -88,8 +112,10 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         console.assert(typeof keyD !== 'undefined', "Phaser game error : [player.move()] La touche D n'a pas été définis dans create")
         console.assert(typeof keyCTRL !== 'undefined', "Phaser game error : [player.move()] La touche CTRL n'a pas été définis dans create")
         
-        if (this.can_move){
 
+        // this.interaction.rotation = 0
+        this.setVelocity(0); // On réinitialise la vélocité
+        if (this.can_move){
 
             // --- Courir ---
             if (keyCTRL.isDown) {
@@ -109,30 +135,30 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
                 }
             }
 
+            
 
             // ----- Mouvements du joueur   ----
 
-            this.setVelocity(0); // On réinitialise la vélocité
-            
-            let anim;
-            if ((keyUP.isDown || keyZ.isDown) && this.physical.body.checkCollision.up) {
-                this.body.velocity.y -= this.speed
+
+            let anim;   
+            if ((keyUP.isDown || keyZ.isDown) ) {
+                this.setVelocityY(-this.speed)
                 anim = 'walk-up' 
                 this.orientation = "North"
             } 
-            else if ((keyDOWN.isDown || keyS.isDown) && this.physical.body.checkCollision.down) {
-                this.body.velocity.y += this.speed
+            else if ((keyDOWN.isDown || keyS.isDown) ) {
+                this.setVelocityY(this.speed)
                 anim = 'walk-down'           
                 this.orientation = "South"
             }
 
-            if ((keyRIGHT.isDown || keyD.isDown) && this.physical.body.checkCollision.right) {
-                this.body.velocity.x += this.speed
+            if ((keyRIGHT.isDown || keyD.isDown) ) {
+                this.setVelocityX(+this.speed)
                 anim = 'walk-right'
                 this.orientation = "Est"
             }
-            else if ((keyLEFT.isDown  || keyQ.isDown) && this.physical.body.checkCollision.down) {
-                this.body.velocity.x -= this.speed
+            else if ((keyLEFT.isDown  || keyQ.isDown)) {
+                this.setVelocityX(-this.speed)
                 anim = 'walk-left'
                 this.orientation = "West"
             }
@@ -175,9 +201,10 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
 
     /** 
      * Méthode qui stoppe le déplacement et l'animation de marche du player
+     * 
     */
     stopMoving(){
-        this.body.setVelocity(0)
+        this.setVelocity(0)
         this.anims.stop()
     }
 
@@ -203,7 +230,6 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
         if (!restricted_interactions){
             if (this.interaction_possible){
                 this.showDialogBubble()
-                this.interaction_possible = false // lors de l'overlap, remis à true (pour la gestion losqu'il n'y a pas d'overlap)
     
                 if (keySPACE.isDown || keyE.isDown || keyENTER.isDown){ // lorsque le player choisit d'interagir
                     this.character_to_interact.interact("listen", true) 
@@ -318,6 +344,47 @@ export default class Player extends Phaser.Physics.Arcade.Sprite
                 break; 
         }
     }
+
+    // /**
+    //  * Méthode similaire à interact() des characters qui permet de se parler à soi même.
+    // */
+    // autoTalk(){
+    //     this.stopControls()
+
+    //     console.info("AutoTalk started")
+
+        
+    //     let dialog_box = this.scene.dialog_box
+    //     dialog_box.open()
+
+    //     dialog_box.actual_dialog_tree = this.dialog["AutoTalk"+this.autoTalkNum]
+    //     let actual_dialog_tree = this.dialog["AutoTalk"+this.autoTalkNum]
+
+    //     if (typeof actual_dialog_tree != "undefined"){
+    //         let text = actual_dialog_tree["character"]["text"]
+            
+            
+    //         dialog_box.displayText(this, text, action, actual_dialog_tree["character"]["frame"], actual_dialog_tree["character"]["name"])  // On affiche la phrase prononcée par le personnage
+
+
+
+    //         // Si la phrase prononcée par le personnage attend une réponse du player
+    //         if ("player_choices" in actual_dialog_tree){ 
+    //             Object.entries(actual_dialog_tree["player_choices"]).forEach(([key, choice]) => {
+    //                 dialog_box.addOption(choice["text"])
+    //             });
+    //         }
+    //         else{ // Sinon, on termine le dialogue
+    //             this.scene.dialog_box.actual_dialog_tree = undefined
+    //             this.meetnumber +=1
+    //             dialog_box.close()
+    //         }
+    //     }
+    //     else{
+    //         console.error(`AutoTalk inexistant`)
+    //     }
+    //     this.autoTalkNum += 1
+    // }
 
     
     /** 

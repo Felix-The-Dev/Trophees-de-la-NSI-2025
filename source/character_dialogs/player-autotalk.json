@@ -1,0 +1,21 @@
+﻿{
+    "AutoTalk1": {
+        "character": {"name":"Vous", "frame":4, "text":"Oh ! Comment est ce que j'ai atterris ici ?"},
+        "player_choices": {
+            "choice 1": {
+                "text": "Partir explorer",
+                "action": "close()"
+            }
+        }
+    },
+    "AutoTalk2": {
+        "character": {"name":"Vous", "frame":4, "text":
+        "Deuxième autoTalk"},
+        "player_choices": {
+            "choice 1": {
+                "text": "Partir explorer",
+                "action": "close()"
+            }
+        }
+    }
+}

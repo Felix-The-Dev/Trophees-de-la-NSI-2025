@@ -1,4 +1,10 @@
-﻿body{
+﻿/*-----------PAGE D ACCUEIl-----------*/
+#theme-button{
+    
+}
+
+/*-----------IN GAME-----------*/
+body{
     text-align: center;
     margin: 0px;
     user-select: none; /* Propriété standard */

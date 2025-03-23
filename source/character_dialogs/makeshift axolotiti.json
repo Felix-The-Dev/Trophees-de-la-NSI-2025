@@ -1,0 +1,56 @@
+{
+    "FirstMeet": {
+        "character": {"name":"Samia Axolotiti", "frame":4, "text":"Oh ! Bonjour ! Ca faisait bien longtemps que je n'avais pas vu de visiteurs ici ! Qui es-tu, voyageur ?"},
+        "player_choices": {
+            "choice 1": {
+                "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
+                "response": {
+                    "character": {"name":"Samia Axolotiti", "frame":4, "text":"Enchanté, {player_name}, moi je suis Axolotiti. Je me sens un peu seule sur cette petite île et je suis contente que tu sois venu ! A l'origine, mes créateurs avaient prévu plusieurs personnages comme moi qui proposaient aux passants des tests sur des sujets  divers comme la culture générale, la mémoire, la stratégie, l'agilité au clavier ou les langues. Hélas, par manque de temps, ils n'ont pas vraiment réussi à parvenir à ce résultat. Mais ils m'ont quand même créé moi ! :) Je te proposes donc de passer un test de culture générale, qu'en-dis tu ?"},
+                    "player_choices": {
+                        "choice 1": {
+                            "text": "Oui, je veux bien",
+                            "action": "changePage() : boss3.py"
+                        },
+                        "choice 2": {
+                            "text": "Non, merci",
+                            "action": "close()"
+                        }
+                    }
+                }
+            },
+            "choice 2": {
+                "text": "Où sommes nous ?",
+                "response": {
+                    "character": {"name":"Samia Axolotiti", "frame":4, "text":"Nous sommes sur mon île. Tu vas peut être dire qu'elle es toute petite, mais mes créateurs avaient pour projet était d'en faire une beaucoup plus grande ! Si ils avait eu le temps pour réaliser leur projet, dans chacune des régions de cette grande ile, un personnage comme moi aurait fait passer aux joueurs tels que toi des tests sur des sujets divers comme la culture générale, la mémoire, la stratégie, l'agilité au clavier ou les langues. Actuellement, il ne subsiste que moi et mon test est un test de culture générale. Que dis tu de cela ?"},
+                    "player_choices": {
+                        "choice 1": {
+                            "text": "C'est d'accord, Allons y !",
+                            "action": "changePage() : boss3.py"
+                        },
+                        "choice 2": {
+                            "text": "Non, merci",
+                            "action": "close()"
+                        }
+                    }
+                }
+            },
+            "choice 3": {
+                "text": "Je veux partir",
+                "action": "close()"
+            }
+        }
+    },
+    "OthertMeets": {
+        "character": {"name":"Samia Axolotiti", "frame":4, "text":"Recoucou ! Tu veux passer ce test finalement ?"},
+        "player_choices": {
+            "choice 1": {
+                "text": "Oui, je veux bien",
+                "action": "changePage() : boss3.py"
+            },
+            "choice 2": {
+                "text": "Non, merci",
+                "action": "close()"
+            }
+        }
+    }
+}

@@ -121,7 +121,7 @@ export default class DialogBox extends Phaser.GameObjects.Image
 
         this.current_speaker_image = this.scene.add.image(this.x, this.y, "")
             .setScrollFactor(0).setOrigin(0.5, 0.55).setDepth(10).setVisible(false)
-            .setScale(10)
+            .setScale(5)
 
         this.current_speaker_text_background = this.scene.add.image(this.x*0.985, this.y-this.height*0.56, "name-scroll")
             .setScrollFactor(0).setOrigin(0.5, 0.5).setDepth(11).setVisible(false)
@@ -269,6 +269,8 @@ export default class DialogBox extends Phaser.GameObjects.Image
         this.text.setVisible(true)
         this.darkLayer.setVisible(true)
 
+        this.scene.minimap.switchVisibility(false)
+
         // Animation pour augmenter la largeur
         this.scene.tweens.add({
             targets: this,
@@ -291,7 +293,7 @@ export default class DialogBox extends Phaser.GameObjects.Image
             this.scene.tweens.add({
                 targets: this.current_speaker_image,
                 y: this.y-this.height*0.76, // hauteur finale
-                scale: 10, // Largeur finale
+                scale: 5, // Largeur finale
                 duration: 500, // Durée de l'animation en millisecondes
                 ease: 'Power2', // Type d'interpolation
                 yoyo: false, // Faire l'animation inverse après la première
@@ -324,6 +326,7 @@ export default class DialogBox extends Phaser.GameObjects.Image
         this.darkLayer.setVisible(false)
         this.up_text_triangle.setVisible(false)
         this.down_text_triangle.setVisible(false)
+        this.scene.minimap.switchVisibility(true)
 
         this.finishCurrentLettersQueue()
         this.displayed_lines = [0,5]
@@ -333,7 +336,7 @@ export default class DialogBox extends Phaser.GameObjects.Image
 
         this.scene.tweens.add({
             targets: this.current_speaker_image,
-            y: this.current_speaker_image.y+this.current_speaker_image.height*6, // Largeur finale
+            y: this.current_speaker_image.y+this.current_speaker_image.height*2, // hauteur finale
             scale: 3, // Largeur finale
             duration: 500, // Durée de l'animation en millisecondes
             ease: 'Power2', // Type d'interpolation
@@ -436,22 +439,31 @@ export default class DialogBox extends Phaser.GameObjects.Image
      * @param {Function} action - Une action à effectuer après que le personnage ai parlé
      * @param {String} speaker - la texture affichée (par défaut celle de base du peronnage qui parle)
     */
-    displayText(speaker, text, action=undefined, speaker_sprite=undefined){
+    displayText(speaker, text, action=undefined, speaker_sprite_frame=undefined, speaker_name_to_display=undefined){
         this.current_speaker = speaker
-        if (typeof speaker_sprite == "undefined"){ 
-            speaker_sprite = speaker.texture_key
-        }
 
         if (!this.visible){ // Si elle on ne l'a pas déjà fait, on fait apparaître la boite de dialoque
             this.open()
         }
         
         this.resetOptions() // On met à zéro les option puisqu'une nouvelle page de dialogue est commencée
-        this.current_speaker_image.setTexture(speaker_sprite).setScale(10)
+
+        if (speaker_sprite_frame != undefined){
+            this.current_speaker_image.setTexture(speaker.texture_key, speaker_sprite_frame).setScale(5)
+        }
+        else{
+            this.current_speaker_image.setTexture(speaker.texture_key, 4).setScale(5)
+        }
         
-        this.current_speaker_text.text = speaker.name.charAt(0).toUpperCase() + speaker.name.slice(1) // nom du personnage avec une majuscule au début
         
-        this.current_speaker_text_background.scaleX = speaker.name.length/8
+        if (speaker_name_to_display != undefined){
+            this.current_speaker_text.text = speaker_name_to_display.charAt(0).toUpperCase() + speaker_name_to_display.slice(1) // nom du personnage avec une majuscule au début
+        }
+        else{
+            this.current_speaker_text.text = speaker.name.charAt(0).toUpperCase() + speaker.name.slice(1) // nom du personnage avec une majuscule au début
+        }
+        
+        this.current_speaker_text_background.scaleX = this.current_speaker_text.text.length/8
 
         if (typeof action != "undefined"){
             this.queueText(text, action)
@@ -472,7 +484,7 @@ export default class DialogBox extends Phaser.GameObjects.Image
     }
 
     /**
-     * Méthode pour faire descende le texte affiché d'une ligne
+     * Méthode pour faire descendre le texte affiché d'une ligne
     */
     move_text_down(){
         if(!this.displayed_lines[1] <= this.displayed_text.length){ // Si on affiche pas la dernière line

@@ -184,7 +184,7 @@ function no_pressed() {
             window.location.href = "map.py";
 
 
-        }, 5000);
+        }, 2000);
     
     }, 1000);
 

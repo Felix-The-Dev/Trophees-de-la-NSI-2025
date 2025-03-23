@@ -1,6 +1,6 @@
 ﻿import Phaser from '../../lib/phaser.js'
 
-export default class Character extends Phaser.Physics.Arcade.Sprite
+export default class Character extends Phaser.Physics.Matter.Sprite
 {
     /**
      * Objet-Sprite représentant n'importe quel personnage avec lequel le joueur peut interagir pour parler
@@ -13,7 +13,7 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
     */
     constructor(scene, x, y, name, sprite_texture, dialog_file)
     {
-        super(scene, x, y, sprite_texture)
+        super(scene.matter.world, x, y, sprite_texture, 4, { isStatic: true })
         this.scene = scene
         this.name = name
         this.texture_key = sprite_texture
@@ -21,16 +21,18 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
 
         // Ajout du sprite à la scène
         this.scene.add.existing(this);
-        this.scene.physics.add.existing(this);
 
-        this.setScale(3.5)
+        // this.scene.physics.add.existing(this);
+        const ratio = this.displayWidth/this.displayHeight
+        this.displayHeight = 75
+        this.displayWidth = 75*ratio
+
         this.setDepth(-1);
 
         this.meetnumber = 1
 
         this.dialog = this.getDialog()
 
-        this.body.immovable = true
     }
 
     /**
@@ -77,15 +79,17 @@ export default class Character extends Phaser.Physics.Arcade.Sprite
 
         if (method == "listen"){ // Méthode listen pour afficher ce que dit le personnage
             if (typeof actual_dialog_tree != "undefined"){
-                let text = actual_dialog_tree[this.name]
-
+                let text = actual_dialog_tree["character"]["text"]
+                
+                let action = undefined
                 // Si la phrase prononcée doit être suivie d'une action
                 if(typeof actual_dialog_tree["action"] != "undefined" && actual_dialog_tree["action"] != ""){
-                    dialog_box.displayText(this, text, this.interpreteAction(actual_dialog_tree["action"]) )  // On affiche la phrase prononcée par le personnage
+                    action = this.interpreteAction(actual_dialog_tree["action"])
                 }
-                else{
-                    dialog_box.displayText(this, text)  // On affiche la phrase prononcée par le personnage
-                }
+                
+                dialog_box.displayText(this, text, action, actual_dialog_tree["character"]["frame"], actual_dialog_tree["character"]["name"])  // On affiche la phrase prononcée par le personnage
+
+
 
                 // Si la phrase prononcée par le personnage attend une réponse du player
                 if ("player_choices" in actual_dialog_tree){ 

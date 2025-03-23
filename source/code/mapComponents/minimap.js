@@ -23,7 +23,7 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
         this.setZoom(0.05)
         this.setBackgroundColor(0x6bf2f8)
 
-        
+
         // Bordure blanche de la minimap
         this.setBorder(4, 0xffffff)
 
@@ -31,7 +31,6 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
 
         this.coordinatesIndication = this.scene.add.text(this.x+this.width/5, this.y+this.height+5, `x: ? ; y: ?`, { font: "20px calibri", fill: "white", align:"center" }).setOrigin(0).setScrollFactor(0)
         
-
         this.visibility = true
         this.visibility_recently_changed = false
     }
@@ -109,19 +108,26 @@ export default class Minimap extends Phaser.Cameras.Scene2D.Camera
             this.visibility_recently_changed = false
         }
 
+        
     }
+    /**
+     * Méthode qui permet de changer la visibilité de la minimap
+     * @param {Boolean} value - La valeur de la visibilité à appliquer (par défaut l'opposé de celle actuelle)
+    */
     switchVisibility(value = !this.visible){
         if (value){
             this.visibility = true
             this.setVisible(true)
             this.border.setVisible(true)
             this.playerMinimapIcon.setVisible(true)
+            this.coordinatesIndication.setVisible(true)
         }
         else{
             this.visibility = false
             this.setVisible(false)
             this.border.setVisible(false)
             this.playerMinimapIcon.setVisible(false)
+            this.coordinatesIndication.setVisible(false)
         }
     }
 

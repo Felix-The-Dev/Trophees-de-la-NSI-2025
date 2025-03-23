@@ -85,13 +85,13 @@ def app(environ, start_response):
                 Ce mini jeu est en cours de développement. Vous devrez attendre les prochaines mises à jour pour y jouer !
                 Il vous est conseillé de retourner sur <a href="map.py">map.py</a>
                 
-                Choisissez le thème du quiz :
-                <ul>
-                    <li id="all-theme-button" class="theme-button" onclick="sendData({action:'boss3.py', minigameTheme:'all'}, 'minigamesDataProcessing.py', true)"> Tous les thèmes</li>
-                    <li id="art-theme-button" class="theme-button" onclick="sendData({action:'boss3.py', minigameTheme:'art'}, 'minigamesDataProcessing.py', true)"> Art</li>
-                    <li id="science-theme-button" class="theme-button" onclick="sendData({action:'boss3.py', minigameTheme:'science'}, 'minigamesDataProcessing.py', true)"> Sciences</li>
-                    <li id="history-theme-button" class="theme-button" onclick="sendData({action:'boss3.py', minigameTheme:'history'}, 'minigamesDataProcessing.py', true)"> Histoire</li>
-                </ul>
+                Choisissez le thème de votre quiz :
+                
+                <button id="all-theme-button" class="theme-button" onclick="sendData({action:'boss3.py', minigameTheme:'all'}, 'minigamesDataProcessing.py', true)"> Tous les thèmes</button>
+                <button id="art-theme-button" class="theme-button" onclick="sendData({action:'boss3.py', minigameTheme:'art'}, 'minigamesDataProcessing.py', true)"> Art</button>
+                <button id="science-theme-button" class="theme-button" onclick="sendData({action:'boss3.py', minigameTheme:'science'}, 'minigamesDataProcessing.py', true)"> Sciences</button>
+                <button id="history-theme-button" class="theme-button" onclick="sendData({action:'boss3.py', minigameTheme:'history'}, 'minigamesDataProcessing.py', true)"> Histoire</button>
+            
 
 
                 <script src="code/global.js"></script>

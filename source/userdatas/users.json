@@ -9,15 +9,15 @@
         "userFirstChoice": "true"
     },
     "127.0.0.1": {
-        "userName": "The amazing Player",
+        "userName": "Joueur",
         "Date": "17/02/2025 15:13 03s",
-        "userAge": "unknown",
+        "userAge": "15",
         "e": "",
         "userFavoriteColor": "#000000",
-        "userIntelligence": "5",
+        "userIntelligence": "9",
         "userFirstChoice": "true",
         "gameProgression": 1,
-        "lastPageOpened": "map.py",
+        "lastPageOpened": "boss3.py",
         "bossesDatas": {
             "boss1": {
                 "maxLevel": 0,
@@ -28,7 +28,7 @@
                 "actualLevel": 0
             },
             "boss3": {
-                "maxLevel": 9,
+                "maxLevel": 0,
                 "actualTheme": "all",
                 "actualLevel": 1
             },

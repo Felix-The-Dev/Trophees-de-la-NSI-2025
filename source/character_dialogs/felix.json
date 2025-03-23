@@ -1,0 +1,56 @@
+{
+    "FirstMeet": {
+        "character": {"name":"???" , "frame":4, "text":"Oh ! Bonjour ! Ca faisait bien longtemps que je n'avais pas vu de visiteurs ici ! Qui es-tu, voyageur ?"},
+        "player_choices": {
+            "choice 1": {
+                "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
+                "response": {
+                    "character": {"name":"Félix" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Axolotiti, l'esprit de cette forêt. Je vis depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "player_choices": {
+                        "choice 1": {
+                            "text": "Oui, je veux bien",
+                            "action": "changePage() : boss1.py"
+                        },
+                        "choice 2": {
+                            "text": "Non, merci",
+                            "action": "close()"
+                        }
+                    }
+                }
+            },
+            "choice 2": {
+                "text": "Où sommes nous ?",
+                "response": {
+                    "character": {"name":"Félix" , "frame":4, "text":"Nous sommes dans ma forêt.  Je vis ici depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire. Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "player_choices": {
+                        "choice 1": {
+                            "text": "Oui, je veux bien",
+                            "action": "changePage() : boss1.py"
+                        },
+                        "choice 2": {
+                            "text": "Non, merci",
+                            "action": "close()"
+                        }
+                    }
+                }
+            },
+            "choice 3": {
+                "text": "Je veux partir",
+                "action": "close()"
+            }
+        }
+    },
+    "OthertMeets": {
+        "character": {"name":"Félix" , "frame":4, "text":"Recoucou ! Tu veux passer ce test finalement ?"},
+        "player_choices": {
+            "choice 1": {
+                "text": "Oui, je veux bien",
+                "action": "changePage() : boss1.py"
+            },
+            "choice 2": {
+                "text": "Non, merci",
+                "action": "close()"
+            }
+        }
+    }
+}
