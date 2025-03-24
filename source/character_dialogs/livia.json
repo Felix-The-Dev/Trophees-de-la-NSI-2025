@@ -1,14 +1,14 @@
 {
     "FirstMeet": {
-        "character": {"name":"???" , "frame":4, "text":"Oh ! Bonjour ! Ca faisait bien longtemps que je n'avais pas vu de visiteurs ici ! Qui es-tu, voyageur ?"},
+        "character": {"name":"???" , "frame":4, "text":"Haha tu es arrivé jusque ici !"},
         "player_choices": {
             "choice 1": {
                 "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
                 "response": {
-                    "character": {"name":"Livia Des Fontaines" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Axolotiti, l'esprit de cette forêt. Je vis depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "character": {"name":"Livia Des Fontaines" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Livia, l'esprit de ce labyrinthe. J'ai toujours été seule, tellement que j'ai appris par coeur les livres d'histoire, d'art, de science que j'avais à ma disposition. Que dirais tu de te confronter à mes connaissances ?"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien",
+                            "text": "Oui, je veux bien !",
                             "action": "changePage() : boss1.py"
                         },
                         "choice 2": {
@@ -21,7 +21,7 @@
             "choice 2": {
                 "text": "Où sommes nous ?",
                 "response": {
-                    "character": {"name":"Livia Des Fontaines" , "frame":4, "text":"Nous sommes dans ma forêt.  Je vis ici depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire. Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "character": {"name":"Livia Des Fontaines" , "frame":4, "text":"Nous sommes dans mon labyrinthe. Ici tu pourras te confronter à mes connaissances. Tu veus essayer"},
                     "player_choices": {
                         "choice 1": {
                             "text": "Oui, je veux bien",

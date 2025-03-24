@@ -137,12 +137,23 @@ export class Game extends Phaser.Scene{
         // this.player.setDebug(true, true, 0xff0000);
 
 
-
-        // this.axolotiti.body.onOverlap()
-        this.dialog_box = new DialogBox(this, this.scale.width/2, this.scale.height-10, "dialog-box")
-
-        this.player.dialog_bubble = this.add.image(this.player.x, this.player.y, "dialog-bubble").setOrigin(0).setScale(0.05).setVisible(false);
+        this.movingIndication = this.add.text(20, 20, `ZQSD ou flèches pour se déplacer`, { font: "20px calibri", fill: "white", align:"left" }).setOrigin(0).setScrollFactor(0).setVisible(true)
         
+        this.time.delayedCall(3000, ()=>{ 
+            // this.movingIndication.setVisible(false)
+            this.tweens.add({
+                targets: this.movingIndication,
+                x: -this.movingIndication.width*1.25, // Largeur finale
+                duration: 2000, // Durée de l'animation en millisecondes
+                ease: 'Power2', // Type d'interpolation
+                yoyo: false, // Faire l'animation inverse après la premières
+            });
+        }, [], this)
+        
+
+        this.interactIndication = this.add.text(20, 40, `[Espace] pour interagir`, { font: "20px calibri", fill: "white", align:"left" }).setOrigin(0).setScrollFactor(0).setVisible(false)
+
+
 
 
 
@@ -166,6 +177,13 @@ export class Game extends Phaser.Scene{
             0xff0000, 1
         ).setOrigin(0)
         this.cameras.main.ignore([this.minimap.playerMinimapIcon])
+
+
+
+        // ------ BOITE DE DIALOGUE ------ :
+        this.dialog_box = new DialogBox(this, this.scale.width/2, this.scale.height-10, "dialog-box")
+
+        this.player.dialog_bubble = this.add.image(this.player.x, this.player.y, "dialog-bubble").setOrigin(0).setScale(0.05).setVisible(false);
         
     }
 
@@ -187,6 +205,13 @@ export class Game extends Phaser.Scene{
             this.player.manageInteractions(true) //seule sont possibles les interactions d'options dans les dialogues
         }
 
+        
+        if (this.player.interaction_possible){
+            this.interactIndication.setVisible(true)
+        }
+        else{
+            this.interactIndication.setVisible(false)
+        }
 
         // ----- Boite de dialogue ----
         this.dialog_box.updateInterface() 

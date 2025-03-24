@@ -17,7 +17,7 @@
         "userIntelligence": "9",
         "userFirstChoice": "true",
         "gameProgression": 1,
-        "lastPageOpened": "boss3.py",
+        "lastPageOpened": "map.py",
         "bossesDatas": {
             "boss1": {
                 "maxLevel": 0,
@@ -28,9 +28,9 @@
                 "actualLevel": 0
             },
             "boss3": {
-                "maxLevel": 0,
+                "maxLevel": 3,
                 "actualTheme": "all",
-                "actualLevel": 1
+                "actualLevel": 3
             },
             "boss4": {
                 "maxLevel": 0,

@@ -5,11 +5,11 @@
             "choice 1": {
                 "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
                 "response": {
-                    "character": {"name":"Gustin" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Axolotiti, l'esprit de cette forêt. Je vis depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "character": {"name":"Gustin" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Gustin, je suis l'esprit l'esprit de cette colline et je la garde depuis des siecles"},
                     "player_choices": {
                         "choice 1": {
                             "text": "Oui, je veux bien",
-                            "action": "changePage() : boss1.py"
+                            "action": "close()"
                         },
                         "choice 2": {
                             "text": "Non, merci",
@@ -19,24 +19,27 @@
                 }
             },
             "choice 2": {
-                "text": "Où sommes nous ?",
+                "text": "Je cherche Livia des fontaines l'avez vous vu ?",
                 "response": {
-                    "character": {"name":"Gustin" , "frame":4, "text":"Nous sommes dans ma forêt.  Je vis ici depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire. Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "character": {"name":"Gustin" , "frame":4, "text":"Hahaha toi aussi tu la cherche d'après se que l'on ma dit elle serait loin dans les terres tu peux demander au autres ils auront peut-etre plus d'info"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien",
-                            "action": "changePage() : boss1.py"
+                            "text": "Merci beaucoup",
+                            "action": "close()"
                         },
                         "choice 2": {
-                            "text": "Non, merci",
+                            "text": "ok pas très utile votre info ",
                             "action": "close()"
                         }
                     }
                 }
             },
             "choice 3": {
-                "text": "Je veux partir",
-                "action": "close()"
+                "text": "Finalement je ne veux pas vous parler",
+                "action": "close()",
+                "response": {
+                    "character": {"name":"Gustin" , "frame":4, "text":"Ah ok..."}
+                }
             }
         }
     },
