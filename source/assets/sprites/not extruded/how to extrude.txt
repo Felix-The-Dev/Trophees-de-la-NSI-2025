@@ -1,14 +1,20 @@
+
 tileset : 
 tile-extruder --tileWidth 32 --tileHeight 32 --input ./player-spriteNOT-EXTRUDED.png --output ./player-sprite.png
 
+
 player sprite : 
 tile-extruder --tileWidth 28 --tileHeight 50 --margin 2 --spacing 2 --input ./player-spriteNOT-EXTRUDED.png --output ./player-sprite.png
+
 
 axolotiti sprite : 
 tile-extruder --tileWidth 38 --tileHeight 42 --margin 2 --spacing 2 --input ./axolotiti-spriteNOT-EXTRUDED.png --output ./axolotiti-sprite.png
 
 livia sprite : 
 tile-extruder --tileWidth 44 --tileHeight 66 --margin 2 --spacing 2 --input ./livia-spriteNOT-EXTRUDED.png --output ./livia-sprite.png
+
+platon sprite : 
+tile-extruder --tileWidth 42 --tileHeight 64 --margin 2 --spacing 2 --input ./platon-spriteNOT-EXTRUDED.png --output ./platon-sprite.png
 
 gustin sprite : 
 tile-extruder --tileWidth 36 --tileHeight 38 --margin 2 --spacing 2 --input ./gustin-spriteNOT-EXTRUDED.png --output ./gustin-sprite.png

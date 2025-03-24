@@ -23,6 +23,7 @@ export class Game extends Phaser.Scene{
         // Charger le sprite des pnjs
         this.load.spritesheet('axolotiti', '../assets/sprites/axolotiti-sprite.png', { frameWidth: 40, frameHeight: 44, spacing: 2, margin: 1});
         this.load.spritesheet('livia', '../assets/sprites/livia-sprite.png', { frameWidth: 46, frameHeight: 68, spacing: 2, margin: 1});
+        this.load.spritesheet('platon', '../assets/sprites/platon-sprite.png', { frameWidth: 43, frameHeight: 65, spacing: 2, margin: 1});
         this.load.spritesheet('gustin', '../assets/sprites/gustin-sprite.png', { frameWidth: 38, frameHeight: 40, spacing: 2, margin: 1});
         this.load.spritesheet('felix', '../assets/sprites/felix-sprite.png', { frameWidth: 28, frameHeight: 38, spacing: 2, margin: 1});
         
@@ -46,7 +47,7 @@ export class Game extends Phaser.Scene{
         // ----- Contrôles -----
         this.keybord_manager = new KeybordManager(this)
         this.keybord_manager.loadControls()
-        
+
         // ----- Carte, Layers et Tilesets -----
 
         // On crée la carte
@@ -80,11 +81,13 @@ export class Game extends Phaser.Scene{
         
         this.livia = new Character(this, 7583, 2663, 'Livia Des Fontaines', 'livia', 'livia.json')
 
+        this.platon = new Character(this, 5007, 5743, 'Platon', 'platon', 'platon.json')
+
         this.gustin = new Character(this, 8281, 8558, 'Gustin', 'gustin', 'gustin.json')
 
         this.felix = new Character(this, 12319, 6244, 'Félix', 'felix', 'felix.json')
         
-        let characters = [this.axolotiti, this.livia, this.gustin, this.felix]
+        this.characters = [this.axolotiti, this.livia, this.gustin, this.felix]
 
         // ------ Collisions ------
         // Ajouter la collision avec la couche du monde
@@ -113,16 +116,16 @@ export class Game extends Phaser.Scene{
 
         // Détectez les chevauchements
         this.matter.world.on('collisionstart', (event, bodyA, bodyB) => {
-            if ((bodyA.gameObject === this.player.interaction && characters.includes(bodyB.gameObject)) ||
-                (bodyB.gameObject === this.player.interaction && characters.includes(bodyA.gameObject))) {
+            if ((bodyA.gameObject === this.player.interaction && this.characters.includes(bodyB.gameObject)) ||
+                (bodyB.gameObject === this.player.interaction && this.characters.includes(bodyA.gameObject))) {
                 this.player.interaction_possible = true;
                 this.player.character_to_interact = bodyB.gameObject
             }
         });
     
         this.matter.world.on('collisionend', (event, bodyA, bodyB) => {
-            if ((bodyA.gameObject === this.player.interaction && characters.includes(bodyB.gameObject)) ||
-                (bodyB.gameObject === this.player.interaction && characters.includes(bodyA.gameObject))) {
+            if ((bodyA.gameObject === this.player.interaction && this.characters.includes(bodyB.gameObject)) ||
+                (bodyB.gameObject === this.player.interaction && this.characters.includes(bodyA.gameObject))) {
                 this.player.interaction_possible = false;
                 this.player.character_to_interact = undefined
             }
@@ -205,13 +208,21 @@ export class Game extends Phaser.Scene{
             this.player.manageInteractions(true) //seule sont possibles les interactions d'options dans les dialogues
         }
 
-        
         if (this.player.interaction_possible){
             this.interactIndication.setVisible(true)
         }
         else{
             this.interactIndication.setVisible(false)
         }
+
+
+        // ----- Mouvemens et Interactions du joueur ----
+        for (let i = 0; i < this.characters.length; i++) {
+            const character = this.characters[i];
+            character.roamFreely()
+        }
+
+
 
         // ----- Boite de dialogue ----
         this.dialog_box.updateInterface() 

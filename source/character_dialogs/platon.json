@@ -5,7 +5,7 @@
             "choice 1": {
                 "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
                 "response": {
-                    "character": {"name":"Platon", "frame":4, "text":"Enchanté, {player_name}, moi je suis Platon tu dois etre persu je vais t'expliquer le but de ce jeu. Le but trouver la bonne personne la maitressse Livia des fontaines de se jeux et passser son défi.Tu as des questions"},
+                    "character": {"name":"Platon", "frame":4, "text":"Enchanté, {player_name}, moi je suis Platon tu dois être perdu je vais t'expliquer le but de ce jeu. Le but trouver la bonne personne la maitressse Livia des fontaines de se jeux et passser son défi.Tu as des questions"},
                     "player_choices": {
                         "choice 1": {
                             "text": "Oh interessant et où puis je la trouver ?",

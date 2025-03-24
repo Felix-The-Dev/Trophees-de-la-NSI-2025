@@ -1,0 +1,41 @@
+﻿body{
+    font-size: 20px;
+    text-align: center;
+    user-select: none; 
+}
+#efieldset{border: none;}
+#popup{
+    visibility: hidden;
+
+    position: absolute;
+    top: 50%; left: 50%; 
+    transform: translate(-50%, -50%); /* décalage de 50% de sa propre taille (centrage parfait)*/
+    transition: transform 0.1s;
+
+    width: 825px;     
+    height: 500px;       
+    padding: 50px;
+
+    font-size: 35px;
+    font-family: "Fira Sans", "serif";;
+    text-align: left;
+
+            
+    background-color:rgb(203, 203, 203);
+    border: solid rgb(90, 90, 90) 5px ;
+
+}
+
+#popup div{
+    margin-block: 25px;
+}
+button{
+    font-size: 25px;
+}
+button:hover{
+    font-size: 27px;
+    cursor: pointer;
+}
+.big_question{
+    visibility: hidden;
+}

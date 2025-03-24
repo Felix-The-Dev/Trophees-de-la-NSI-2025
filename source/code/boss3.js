@@ -11,25 +11,6 @@
 
 // ---------------------------------In game ------------------------
 
-
-function getRandom(min, max) {
-    return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-function getRandomInDictionnary(dictionnaire, getKey=false) {
-    var keys = Object.keys(dictionnaire);
-    var randomKey = keys[Math.floor(Math.random() * keys.length)];
-    
-    if (getKey) {
-        return [dictionnaire[randomKey], randomKey];
-    }
-    else{
-        return dictionnaire[randomKey];
-    }
-}
-
-
-
-
 class QuestionsManager {
     constructor() {
         this.availableQuestions = this.getQuestions()

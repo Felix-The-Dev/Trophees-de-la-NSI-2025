@@ -104,6 +104,7 @@ def app(environ, start_response):
 
         
 
+        <script src="code/global.js"></script>
         <script type="module" src="code/map.js"></script>
         <script src="code/test.js"></script>
     </body>

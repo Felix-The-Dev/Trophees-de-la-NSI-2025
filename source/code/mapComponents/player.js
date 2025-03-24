@@ -21,7 +21,7 @@ export default class Player extends Phaser.Physics.Matter.Sprite
         this.setScale(1.5)
         this.createAnimations()
         this.can_move = true
-        this.initial_speed = 7
+        this.initial_speed = 5
         this.initial_walk_anim_speed = 8
 
         this.running = false
@@ -63,6 +63,7 @@ export default class Player extends Phaser.Physics.Matter.Sprite
         
 
         this.interaction_possible = false
+        this.character_to_interact = undefined
         this.dialog_bubble
 
         // this.dialog_file = "player-autotalk.json"
@@ -101,6 +102,8 @@ export default class Player extends Phaser.Physics.Matter.Sprite
         let keyS = keybord_manager.keyS
         let keyD = keybord_manager.keyD
         let keyCTRL = keybord_manager.keyCTRL
+        let keySHIFT = keybord_manager.keySHIFT
+
         // On s'assure que les évennements des touches flèches et ZQSD ont bien été définies dans le init
         console.assert(typeof keyUP !== 'undefined', "Phaser game error : [player.move()] La touche UP n'a pas été définis dans create")
         console.assert(typeof keyDOWN !== 'undefined', "Phaser game error : [player.move()] La touche DOWN n'a pas été définis dans create")
@@ -111,6 +114,7 @@ export default class Player extends Phaser.Physics.Matter.Sprite
         console.assert(typeof keyS !== 'undefined', "Phaser game error : [player.move()] La touche S n'a pas été définis dans create")
         console.assert(typeof keyD !== 'undefined', "Phaser game error : [player.move()] La touche D n'a pas été définis dans create")
         console.assert(typeof keyCTRL !== 'undefined', "Phaser game error : [player.move()] La touche CTRL n'a pas été définis dans create")
+        console.assert(typeof keySHIFT !== 'undefined', "Phaser game error : [player.move()] La touche SHIFT n'a pas été définie dans create")
         
 
         // this.interaction.rotation = 0
@@ -119,8 +123,16 @@ export default class Player extends Phaser.Physics.Matter.Sprite
 
             // --- Courir ---
             if (keyCTRL.isDown) {
-                this.speed = this.initial_speed*3
-                this.walk_anim_speed = this.initial_walk_anim_speed * 2
+                if (keySHIFT.isDown){ // super course
+                    this.speed = this.initial_speed*5
+                    this.walk_anim_speed = this.initial_walk_anim_speed * 2.5
+                }
+                else{ // course moyenne
+                    this.speed = this.initial_speed*2
+                    this.walk_anim_speed = this.initial_walk_anim_speed * 1.25
+                }
+                
+                
                 if (this.running == false) { // Lorsque l'état de course change
                     this.anims.stop()
                     this.running = true
@@ -210,7 +222,7 @@ export default class Player extends Phaser.Physics.Matter.Sprite
 
 
     /** 
-     * Méthode qui gère les interaction entre le joueur et les personnages (dialogues)
+     * Méthode à utiliser dans update qui réalise les updates d'interactions entre le joueur et les personnages (dialogues)
      * @param {KeybordManager} keybord_manager - Le gestionnaire des contrôles
     */
     manageInteractions(restricted_interactions, keybord_manager = this.scene.keybord_manager){
@@ -230,17 +242,25 @@ export default class Player extends Phaser.Physics.Matter.Sprite
         if (!restricted_interactions){
             if (this.interaction_possible){
                 this.showDialogBubble()
-    
+
+                this.character_to_interact.currentlyInteracting = true
+
                 if (keySPACE.isDown || keyE.isDown || keyENTER.isDown){ // lorsque le player choisit d'interagir
                     this.character_to_interact.interact("listen", true) 
                 }
             } 
             else{
+                
+                if (this.character_to_interact != undefined){
+                    this.character_to_interact.currentlyInteracting = false
+
+                }
                 this.showDialogBubble(false)
             }
         }
         else{
             this.showDialogBubble()
+
             
             if (keyONE.isDown){ // choix un validé
                 this.character_to_interact.interact("talk", false, "1")

@@ -82,10 +82,10 @@ def app(environ, start_response):
                     <div id="noJS"> JS inaccessible</div>
                 </div>
                 
-                Ce mini jeu est en cours de développement. Vous devrez attendre les prochaines mises à jour pour y jouer !
-                Il vous est conseillé de retourner sur <a href="map.py">map.py</a>
+                <!--Ce mini jeu est en cours de développement. Vous devrez attendre les prochaines mises à jour pour y jouer !
+                Il vous est conseillé de retourner sur <a href="map.py">map.py</a>--> <br><br> 
                 
-                Choisissez le thème de votre quiz :
+                Choisissez le thème de votre quiz : <br>
                 
                 <button id="all-theme-button" class="theme-button" onclick="sendData({action:'boss3.py', minigameTheme:'all'}, 'minigamesDataProcessing.py', true)"> Tous les thèmes</button>
                 <button id="art-theme-button" class="theme-button" onclick="sendData({action:'boss3.py', minigameTheme:'art'}, 'minigamesDataProcessing.py', true)"> Art</button>

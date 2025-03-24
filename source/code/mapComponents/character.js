@@ -30,6 +30,13 @@ export default class Character extends Phaser.Physics.Matter.Sprite
         this.setDepth(-1);
 
         this.meetnumber = 1
+        this.currentlyInteracting = false
+
+        this.createAnimations()
+        this.speed = 2
+        this.walk_anim_speed = 6
+        this.movementEnded = true
+        this.movementDirection = "down"
 
         this.dialog = this.getDialog()
 
@@ -146,6 +153,123 @@ export default class Character extends Phaser.Physics.Matter.Sprite
         }
 
 
+    }
+
+    /** 
+     * Méthode qui crée les différentes animations du personnage
+    */
+    createAnimations(){
+        this.anims.create({
+            key: 'idle-down',
+            frames: this.anims.generateFrameNumbers(this.texture_keyty, { start: 4, end: 5 }),
+            frameRate: 40,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'idle-right',
+            frames: this.anims.generateFrameNumbers(this.texture_key, { start: 9, end: 9 }),
+            frameRate: 40,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'idle-left',
+            frames: this.anims.generateFrameNumbers(this.texture_key, { start: 12, end: 12 }),
+            frameRate: 40,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'idle-up',
+            frames: this.anims.generateFrameNumbers(this.texture_key, { start: 16, end: 16 }),
+            frameRate: 40,
+            repeat: -1
+        }); 
+
+        this.anims.create({
+            key: 'walk-down',
+            frames: this.anims.generateFrameNumbers(this.texture_key, { start: 4, end: 7 }),
+            frameRate: 10,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'walk-right',
+            frames: this.anims.generateFrameNumbers(this.texture_key, { start: 8, end: 11 }),
+            frameRate: 10,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'walk-left',
+            frames: this.anims.generateFrameNumbers(this.texture_key, { start: 12, end: 15 }),
+            frameRate: 10,
+            repeat: -1
+        });
+        this.anims.create({
+            key: 'walk-up',
+            frames: this.anims.generateFrameNumbers(this.texture_key, { start: 16, end: 19 }),
+            frameRate: 10,
+            repeat: -1
+        }); 
+    }
+
+
+    /** 
+    * Méthode à utiliser dans update qui réalise les updates de déplacement du personnage (errance autour d'un point)
+    */
+    roamFreely(){
+        if (!this.currentlyInteracting){
+            this.setVelocity(0); // On réinitialise la vélocité
+
+            if (this.movementEnded){
+                this.movementDirection = ["up", "down", "right", "left"][getRandom(0, 3)]
+                let movementDuration = getRandom(100, 3000)
+                this.movementEnded = false
+                this.scene.time.delayedCall(movementDuration, ()=>{
+                    this.movementEnded = true
+                }, [], this.scene)
+                
+                console.log("\n\n", this.name, "a commencé un mouvement dans la direction", this.movementDirection, "pour", movementDuration, "ms")
+            }
+            else{
+                let anim;   
+                if (this.movementDirection == "up") {
+                    this.setVelocityY(-this.speed)
+                    anim = 'walk-up' 
+                    this.orientation = "North"
+
+                } 
+                else if (this.movementDirection == "down") {
+                    this.setVelocityY(this.speed)
+                    anim = 'walk-down'           
+                    this.orientation = "South"
+                }
+    
+                if (this.movementDirection == "right") {
+                    this.setVelocityX(+this.speed)
+                    anim = 'walk-right'
+                    this.orientation = "Est"
+                }
+                else if (this.movementDirection == "left") {
+                    this.setVelocityX(-this.speed)
+                    anim = 'walk-left'
+                    this.orientation = "West"
+                }
+                console.log(this.body.velocity)
+
+                 // Si le personnage est immobile, on stoppe les animations
+                if (this.body.velocity.x == 0 && this.body.velocity.y == 0){
+                    this.anims.stop()
+                }
+                else{ // Sinon on joue son animation de marche
+                    this.anims.play({ key: anim, frameRate: this.walk_anim_speed }, true); // animation de marche
+                }
+
+            }
+        }
+        else{
+            this.setVelocity(0); // On réinitialise la vélocité
+            this.anims.stop()
+            this.anims.play({ key: "idle-down"}, true); // animation idle
+
+        }
     }
 
     /**

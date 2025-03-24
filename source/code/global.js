@@ -33,3 +33,26 @@ function sendData(data, traitement_page, reload=false) {
         console.error("Erreur :", error);
     });
 }
+
+
+/**
+* Fonction qui renvoie un nombre aléatoire entre les bornes passées
+*/
+function getRandom(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+/**
+* Fonction qui renvoie un objet aléatoire dans le disctionnaire passé
+*/
+function getRandomInDictionnary(dictionnaire, getKey=false) {
+    var keys = Object.keys(dictionnaire);
+    var randomKey = keys[Math.floor(Math.random() * keys.length)];
+    
+    if (getKey) {
+        return [dictionnaire[randomKey], randomKey];
+    }
+    else{
+        return dictionnaire[randomKey];
+    }
+}
