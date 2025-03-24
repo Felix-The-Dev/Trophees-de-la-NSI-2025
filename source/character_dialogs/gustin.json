@@ -8,11 +8,11 @@
                     "character": {"name":"Gustin" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Gustin, je suis l'esprit l'esprit de cette colline et je la garde depuis des siecles"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien",
+                            "text": "super info",
                             "action": "close()"
                         },
                         "choice 2": {
-                            "text": "Non, merci",
+                            "text": "enchanté",
                             "action": "close()"
                         }
                     }
@@ -36,22 +36,22 @@
             },
             "choice 3": {
                 "text": "Finalement je ne veux pas vous parler",
-                "action": "close()",
                 "response": {
-                    "character": {"name":"Gustin" , "frame":4, "text":"Ah ok..."}
+                    "character": {"name":"Gustin" , "frame":4, "text":"Ah ok..."},
+                    "action": "close()"
                 }
             }
         }
     },
     "OthertMeets": {
-        "character": {"name":"Gustin" , "frame":4, "text":"Recoucou ! Tu veux passer ce test finalement ?"},
+        "character": {"name":"Gustin" , "frame":4, "text":"Recoucou !trop tard pour les infos va voir les autres."},
         "player_choices": {
             "choice 1": {
-                "text": "Oui, je veux bien",
-                "action": "changePage() : boss1.py"
+                "text": "mince j'aurais du demander la premiere fois",
+                "action": "close()"
             },
             "choice 2": {
-                "text": "Non, merci",
+                "text": "ok",
                 "action": "close()"
             }
         }

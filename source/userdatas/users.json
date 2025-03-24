@@ -9,12 +9,12 @@
         "userFirstChoice": "true"
     },
     "127.0.0.1": {
-        "userName": "Joueur",
+        "userName": "efzsdxc",
         "Date": "17/02/2025 15:13 03s",
-        "userAge": "15",
+        "userAge": "265",
         "e": "",
         "userFavoriteColor": "#000000",
-        "userIntelligence": "9",
+        "userIntelligence": "2",
         "userFirstChoice": "true",
         "gameProgression": 1,
         "lastPageOpened": "map.py",
@@ -28,9 +28,9 @@
                 "actualLevel": 0
             },
             "boss3": {
-                "maxLevel": 3,
+                "maxLevel": 5,
                 "actualTheme": "all",
-                "actualLevel": 3
+                "actualLevel": 1
             },
             "boss4": {
                 "maxLevel": 0,

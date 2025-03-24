@@ -1,34 +1,34 @@
 {
     "FirstMeet": {
-        "character": {"name":"???", "frame":4, "text":"Oh ! Bonjour ! Ca faisait bien longtemps que je n'avais pas vu de visiteurs ici ! Qui es-tu, voyageur ?"},
+        "character": {"name":"???", "frame":4, "text":"Coucou mon petit loulou ça va hahahahhahahahahhahahhahha j'adore l'eauuuuuuu enfin bref tu es qui?"},
         "player_choices": {
             "choice 1": {
                 "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
                 "response": {
-                    "character": {"name":"Samia Axolotiti", "frame":4, "text":"Enchanté, {player_name}, moi je suis Axolotiti, l'esprit de cette forêt. Je vis depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "character": {"name":"Samia Axolotiti", "frame":4, "text":"Enchanté, {player_name}, moi je suis Axolotiti, l'esprit de cette forêt. Je vis depuis aussi longtemps qu'elle existe et au fil du temps tu es super mignon toi , tu dois boire de l'eau c'est sur"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien",
-                            "action": "changePage() : boss1.py"
+                            "text": "ahaha c'est gentil merciiiii...",
+                            "action": "close()"
                         },
                         "choice 2": {
-                            "text": "Non, merci",
+                            "text": "Ok tu es un peu étrange",
                             "action": "close()"
                         }
                     }
                 }
             },
             "choice 2": {
-                "text": "Où sommes nous ?",
+                "text": "Tu sais ou je peux trouver Livia des fontaines ?",
                 "response": {
-                    "character": {"name":"Samia Axolotiti", "frame":4, "text":"Nous sommes dans ma forêt.  Je vis ici depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire. Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "character": {"name":"Samia Axolotiti", "frame":4, "text":"Hihihihi ouiiiiiiii je sais enfinn un peu pas trop enfin on m'a dit que L'EAUUUUUUU c'est ça elle se trouve près de l'eau"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien",
-                            "action": "changePage() : boss1.py"
+                            "text": "j'ai pas tout compris mais Merci",
+                            "action": "close()"
                         },
                         "choice 2": {
-                            "text": "Non, merci",
+                            "text": "Merci , aurevoir et bonne eau...",
                             "action": "close()"
                         }
                     }
@@ -41,14 +41,14 @@
         }
     },
     "OthertMeets": {
-        "character": {"name":"Samia Axolotiti", "frame":4, "text":"Recoucou ! Tu veux passer ce test finalement ?"},
+        "character": {"name":"Samia Axolotiti", "frame":4, "text":"hohohoohohoohohoohohoh  ! je bois de l'eau hohohoh?"},
         "player_choices": {
             "choice 1": {
-                "text": "Oui, je veux bien",
-                "action": "changePage() : boss1.py"
+                "text": "ah elle est trop occupé",
+                "action": "close()"
             },
             "choice 2": {
-                "text": "Non, merci",
+                "text": "Mince",
                 "action": "close()"
             }
         }

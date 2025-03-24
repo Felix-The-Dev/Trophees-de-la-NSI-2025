@@ -5,30 +5,30 @@
             "choice 1": {
                 "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
                 "response": {
-                    "character": {"name":"Félix" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Axolotiti, l'esprit de cette forêt. Je vis depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "character": {"name":"Félix" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Felix je suis le gardiens de ce labirynthe .  ça te pose un probleme peut-être?"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien",
-                            "action": "changePage() : boss1.py"
+                            "text": "Non non pas dutout , enchanté",
+                            "action": "close()"
                         },
                         "choice 2": {
-                            "text": "Non, merci",
+                            "text": "Non ( pas cool ce guardien )",
                             "action": "close()"
                         }
                     }
                 }
             },
             "choice 2": {
-                "text": "Où sommes nous ?",
+                "text": "Je cherche Livia l'aurez tu vus ?",
                 "response": {
-                    "character": {"name":"Félix" , "frame":4, "text":"Nous sommes dans ma forêt.  Je vis ici depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire. Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "character": {"name":"Félix" , "frame":4, "text":"Ouais un peu plus loin , enfin si tu y arrives tu as pas l'air dégourdi PFFFFFFFF"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien",
-                            "action": "changePage() : boss1.py"
+                            "text": "merci pour l'info",
+                            "action": "close()"
                         },
                         "choice 2": {
-                            "text": "Non, merci",
+                            "text": "ok ..........................",
                             "action": "close()"
                         }
                     }
@@ -41,14 +41,14 @@
         }
     },
     "OthertMeets": {
-        "character": {"name":"Félix" , "frame":4, "text":"Recoucou ! Tu veux passer ce test finalement ?"},
+        "character": {"name":"Félix" , "frame":4, "text":"Tu es de retour ... tu auras pas d'info ....................?"},
         "player_choices": {
             "choice 1": {
-                "text": "Oui, je veux bien",
-                "action": "changePage() : boss1.py"
+                "text": "ah...",
+                "action": "close()"
             },
             "choice 2": {
-                "text": "Non, merci",
+                "text": "Meric tu es vraiment super sympa toi",
                 "action": "close()"
             }
         }

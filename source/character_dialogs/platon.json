@@ -1,54 +1,46 @@
 {
     "FirstMeet": {
-        "character": {"name":"???", "frame":4, "text":"Oh ! Bonjour ! Ca faisait bien longtemps que je n'avais pas vu de visiteurs ici ! Qui es-tu, voyageur ?"},
+        "character": {"name":"???", "frame":4, "text":"Oh ! Bonjour ! Tu es le voyageur je suppose"},
         "player_choices": {
             "choice 1": {
                 "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
                 "response": {
-                    "character": {"name":"Samia Axolotiti", "frame":4, "text":"Enchanté, {player_name}, moi je suis Axolotiti, l'esprit de cette forêt. Je vis depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
+                    "character": {"name":"Platon", "frame":4, "text":"Enchanté, {player_name}, moi je suis Platon tu dois etre persu je vais t'expliquer le but de ce jeu. Le but trouver la bonne personne la maitressse Livia des fontaines de se jeux et passser son défi.Tu as des questions"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien",
-                            "action": "changePage() : boss1.py"
+                            "text": "Oh interessant et où puis je la trouver ?",
+                            "response": {
+                                "character": {"name":"Platon", "frame":4, "text":"Va vers le nord ou vers le sud tu trouveras des infos suplementaires mais attention il ne donne des infos qu'une fois"},
+                                "player_choices": {
+                                    "choice 1": {
+                                        "text": "Merci beaucoup",
+                                        "action": "close()"
+                                    },
+                                    "choice 2": {
+                                        "text": "D'accord j'y vais de ce pas",
+                                        "action": "close()"
+                                    }
+                                }
+                            }
                         },
                         "choice 2": {
-                            "text": "Non, merci",
+                            "text": "Non...",
                             "action": "close()"
                         }
                     }
                 }
-            },
-            "choice 2": {
-                "text": "Où sommes nous ?",
-                "response": {
-                    "character": {"name":"Samia Axolotiti", "frame":4, "text":"Nous sommes dans ma forêt.  Je vis ici depuis aussi longtemps qu'elle existe et au fil du temps, j'ai travaillé ma mémoire. Désormais, je teste la mémoire de ceux qui passent. Veux-tu tester ta mémoire avec moi ?"},
-                    "player_choices": {
-                        "choice 1": {
-                            "text": "Oui, je veux bien",
-                            "action": "changePage() : boss1.py"
-                        },
-                        "choice 2": {
-                            "text": "Non, merci",
-                            "action": "close()"
-                        }
-                    }
-                }
-            },
-            "choice 3": {
-                "text": "Je veux partir",
-                "action": "close()"
             }
         }
     },
     "OthertMeets": {
-        "character": {"name":"Samia Axolotiti", "frame":4, "text":"Recoucou ! Tu veux passer ce test finalement ?"},
+        "character": {"name":"Samia Axolotiti", "frame":4, "text":"Re alors ?"},
         "player_choices": {
             "choice 1": {
-                "text": "Oui, je veux bien",
-                "action": "changePage() : boss1.py"
+                "text": "J'ai trouvé , merci",
+                "action": "close()"
             },
             "choice 2": {
-                "text": "Non, merci",
+                "text": "pas grand chose",
                 "action": "close()"
             }
         }
