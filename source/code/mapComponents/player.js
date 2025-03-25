@@ -40,6 +40,7 @@ export default class Player extends Phaser.Physics.Matter.Sprite
         this.setOrigin(0.5, 0.9)
 
 
+        this.setFixedRotation();
         
         // Corps de collision normal
 
@@ -51,9 +52,8 @@ export default class Player extends Phaser.Physics.Matter.Sprite
         this.interaction = this.scene.matter.add.sprite(this.x, this.y, null);
         this.interaction.setVisible(false); // Définissez la forme du corps d'interaction
         this.interaction.setCircle(75); // Définissez la forme du corps d'interaction
-        this.setOrigin(0.5, 0.5)
         this.interaction.setSensor(true); // Définissez-le comme un capteur pour qu'il ne soit pas affecté par la physique
-
+        
         // this.interaction = scene.matter.add.sprite(this.x, this.y);
         // this.interaction.setSize(this.width*3, this.height*2.5);
         // this.interaction.setCollisionCategory(2);
@@ -117,7 +117,6 @@ export default class Player extends Phaser.Physics.Matter.Sprite
         console.assert(typeof keySHIFT !== 'undefined', "Phaser game error : [player.move()] La touche SHIFT n'a pas été définie dans create")
         
 
-        // this.interaction.rotation = 0
         this.setVelocity(0); // On réinitialise la vélocité
         if (this.can_move){
 

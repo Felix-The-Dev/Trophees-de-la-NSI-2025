@@ -13,8 +13,9 @@ export default class Character extends Phaser.Physics.Matter.Sprite
     */
     constructor(scene, x, y, name, sprite_texture, dialog_file)
     {
-        super(scene.matter.world, x, y, sprite_texture, 4, { isStatic: true })
+        super(scene.matter.world, x, y, sprite_texture, 4)
         this.scene = scene
+        this.spawnPoint = [x,y]
         this.name = name
         this.texture_key = sprite_texture
         this.dialog_file = dialog_file
@@ -22,21 +23,30 @@ export default class Character extends Phaser.Physics.Matter.Sprite
         // Ajout du sprite à la scène
         this.scene.add.existing(this);
 
+        // On met la masse du personnage à une valeur très élevée pour que le personnage ne soit pas déplaçable mais puisse lui se déplacer
+        // this.scene.matter.enable(sprite);
+        // this.body.setMass(10000);
+
         // this.scene.physics.add.existing(this);
         const ratio = this.displayWidth/this.displayHeight
         this.displayHeight = 75
         this.displayWidth = 75*ratio
+
+        this.setFixedRotation();
 
         this.setDepth(-1);
 
         this.meetnumber = 1
         this.currentlyInteracting = false
 
+        this.setMass(10000000)
         this.createAnimations()
-        this.speed = 2
+        this.speed = 1
         this.walk_anim_speed = 6
         this.movementEnded = true
         this.movementDirection = "down"
+        /*this.isColliding = false*/
+        this.roamRadius = 300  // Le rayon dans lequel le personnage peut se déplacer dans en sortir
 
         this.dialog = this.getDialog()
 
@@ -210,7 +220,7 @@ export default class Character extends Phaser.Physics.Matter.Sprite
         }); 
     }
 
-
+    
     /** 
     * Méthode à utiliser dans update qui réalise les updates de déplacement du personnage (errance autour d'un point)
     */
@@ -218,43 +228,116 @@ export default class Character extends Phaser.Physics.Matter.Sprite
         if (!this.currentlyInteracting){
             this.setVelocity(0); // On réinitialise la vélocité
 
+            // nouveau mouvement
             if (this.movementEnded){
-                this.movementDirection = ["up", "down", "right", "left"][getRandom(0, 3)]
-                let movementDuration = getRandom(100, 3000)
+                this.movementDirection = ["up", "down", "right", "left", "pause", "pause", "pause", "pause"][getRandom(0, 7)]
+                let movementDuration = getRandom(1000, 3000)
                 this.movementEnded = false
                 this.scene.time.delayedCall(movementDuration, ()=>{
                     this.movementEnded = true
                 }, [], this.scene)
                 
-                console.log("\n\n", this.name, "a commencé un mouvement dans la direction", this.movementDirection, "pour", movementDuration, "ms")
+                // console.log("\n\n", this.name, "a commencé un mouvement dans la direction", this.movementDirection, "pour", movementDuration, "ms, à une vitesse de :", this.speed)
             }
+            // jouer le mouvement en cours
             else{
-                let anim;   
-                if (this.movementDirection == "up") {
-                    this.setVelocityY(-this.speed)
-                    anim = 'walk-up' 
-                    this.orientation = "North"
+                
+                // On calcule la distance au point d'encrage (= de spawn) du personnage
+                const dx = this.x - this.spawnPoint[0];
+                const dy = this.y - this.spawnPoint[1];
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
-                } 
-                else if (this.movementDirection == "down") {
-                    this.setVelocityY(this.speed)
-                    anim = 'walk-down'           
-                    this.orientation = "South"
-                }
+
+                let anim = "walk-down";
+
+                if (distance < this.roamRadius){
+                    if (this.movementDirection == "up") {
+                        this.setVelocityY(-this.speed)
+                        anim = 'walk-up'
+                        this.orientation = "North"
     
-                if (this.movementDirection == "right") {
-                    this.setVelocityX(+this.speed)
-                    anim = 'walk-right'
-                    this.orientation = "Est"
-                }
-                else if (this.movementDirection == "left") {
-                    this.setVelocityX(-this.speed)
-                    anim = 'walk-left'
-                    this.orientation = "West"
-                }
-                console.log(this.body.velocity)
+                    } 
+                    else if (this.movementDirection == "down") {
+                        this.setVelocityY(this.speed)
+                        anim = 'walk-down'           
+                        this.orientation = "South"
+                    }
+        
+                    if (this.movementDirection == "right") {
+                        this.setVelocityX(+this.speed)
+                        anim = 'walk-right'
+                        this.orientation = "Est"
+                    }
+                    else if (this.movementDirection == "left") {
+                        this.setVelocityX(-this.speed)
+                        anim = 'walk-left'
+                        this.orientation = "West"
+                    }
+                    else if (this.movementDirection == "pause") {
+                        this.setVelocity(0)
+                        this.anims.stop()
+                    }
 
-                 // Si le personnage est immobile, on stoppe les animations
+                    /*
+                    // Si le personnage est en collision avec quelquechose qu'il l'empêche d'avancé, on lui fait chanegr de mouvement
+                    if (this.isColliding){
+                        this.movementEnded = true
+                        if (this.name == "Platon"){
+                            console.log("en collision")
+                        }
+                    }
+                    */
+
+                }
+                else{
+                    this.x = this.spawnPoint[0]; 
+                    this.y = this.spawnPoint[1];
+                    /*
+                    // Calculer l'angle dans la direction duquel est le spawn point par rapport au sprite
+                    const angle = Math.atan2(this.spawnPoint[0] - this.x, this.spawnPoint[1] - this.y);
+
+                    // Déterminer la direction
+                    if (angle >= -3 * Math.PI / 4 && angle < -Math.PI / 4) {
+                        
+                        if (this.name == "Platon"){console.log("Le spawnpoint est en haut du sprite.")}
+                        this.setVelocityY(-this.speed*3)
+                        anim = 'walk-up'
+                        this.orientation = "North"
+                    } 
+                    else if (angle >= Math.PI / 4 && angle < 3 * Math.PI / 4) {
+                        
+                        if (this.name == "Platon"){console.log("Le spawnpoint est en bas du sprite.")}
+                        this.setVelocityY(this.speed*3)
+                        anim = 'walk-down'
+                        this.orientation = "South"
+                    }
+                    else if (angle >= -Math.PI / 4 && angle < Math.PI / 4) {
+                        
+                        if (this.name == "Platon"){console.log("Le spawnpoint est à droite du sprite.")}
+                        this.setVelocityX(this.speed*3)
+                        anim = 'walk-right'
+                        this.orientation = "Est"
+                    }
+                    else{
+                        if (this.name == "Platon"){
+                        console.log("Le spawnpoint est à gauche du sprite.")}
+                        this.setVelocityX(-this.speed*3)
+                        anim = 'walk-left'
+                        this.orientation = "West"
+                    }
+
+                    
+                    if (this.name == "Platon"){
+                        console.log(this.name, " est sorti de sa zone avec une distance de ", distance, "il doit se diriger dans la direction : ", this.orientation)
+                    }
+                    
+                    
+                    
+                    this.movementEnded = true
+                    */
+                }
+
+                // Si le personnage est immobile, on stoppe les animations
                 if (this.body.velocity.x == 0 && this.body.velocity.y == 0){
                     this.anims.stop()
                 }
@@ -267,8 +350,8 @@ export default class Character extends Phaser.Physics.Matter.Sprite
         else{
             this.setVelocity(0); // On réinitialise la vélocité
             this.anims.stop()
-            this.anims.play({ key: "idle-down"}, true); // animation idle
-
+            this.setFrame(4)
+            console.log(this.name, "interagit avec le player")
         }
     }
 

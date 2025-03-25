@@ -42,15 +42,15 @@ export default class DialogBox extends Phaser.GameObjects.Image
         // On ajoute le texte de chaque option que le player peut sélectionner 
         this.options_y_position = [this.y-this.height*0.15, this.y-this.height*0.21, this.y-this.height*0.27]
 
-        this.option1 = this.scene.add.text(this.x*1.85, this.options_y_position[2], "Test", 
+        this.option1 = this.scene.add.text(this.x*1.67, this.options_y_position[2], "Test", 
             { font: "20px calibri", fill: "#000066", align:"right" })
             .setScrollFactor(0).setOrigin(1, 0).setDepth(11).setVisible(false).setInteractive({ useHandCursor: true })
 
-        this.option2 = this.scene.add.text(this.x*1.85, this.options_y_position[1], "Test Test Test", 
+        this.option2 = this.scene.add.text(this.x*1.67, this.options_y_position[1], "Test Test Test", 
             { font: "20px calibri", fill: "#000066", align:"right" })
             .setScrollFactor(0).setOrigin(1, 0).setDepth(11).setVisible(false).setInteractive({ useHandCursor: true })
 
-        this.option3 = this.scene.add.text(this.x*1.85, this.options_y_position[0], "Test Test Test Test Test Test", 
+        this.option3 = this.scene.add.text(this.x*1.67, this.options_y_position[0], "Test Test Test Test Test Test", 
             { font: "20px calibri", fill: "#000066", align:"right" })
             .setScrollFactor(0).setOrigin(1, 0).setDepth(11).setVisible(false).setInteractive({ useHandCursor: true })
 

@@ -87,7 +87,7 @@ export class Game extends Phaser.Scene{
 
         this.felix = new Character(this, 12319, 6244, 'Félix', 'felix', 'felix.json')
         
-        this.characters = [this.axolotiti, this.livia, this.gustin, this.felix]
+        this.characters = [this.axolotiti, this.livia, this.gustin, this.felix, this.platon]
 
         // ------ Collisions ------
         // Ajouter la collision avec la couche du monde
@@ -116,18 +116,23 @@ export class Game extends Phaser.Scene{
 
         // Détectez les chevauchements
         this.matter.world.on('collisionstart', (event, bodyA, bodyB) => {
-            if ((bodyA.gameObject === this.player.interaction && this.characters.includes(bodyB.gameObject)) ||
-                (bodyB.gameObject === this.player.interaction && this.characters.includes(bodyA.gameObject))) {
+            if (bodyA.gameObject === this.player.interaction && this.characters.includes(bodyB.gameObject)) {
                 this.player.interaction_possible = true;
+
+                
                 this.player.character_to_interact = bodyB.gameObject
+                this.player.character_to_interact.setStatic(true)
+                this.player.character_to_interact.currentlyInteracting = true
             }
+            
         });
     
         this.matter.world.on('collisionend', (event, bodyA, bodyB) => {
-            if ((bodyA.gameObject === this.player.interaction && this.characters.includes(bodyB.gameObject)) ||
-                (bodyB.gameObject === this.player.interaction && this.characters.includes(bodyA.gameObject))) {
+            if (bodyA.gameObject === this.player.interaction && this.characters.includes(bodyB.gameObject)) {
                 this.player.interaction_possible = false;
-                this.player.character_to_interact = undefined
+
+                this.player.character_to_interact.setStatic(false)
+                this.player.character_to_interact.currentlyInteracting = false
             }
         });
 
@@ -196,7 +201,6 @@ export class Game extends Phaser.Scene{
         
         // ----- Mouvemens et Interactions du joueur ----
         // On effectue les updates du player lorsqu'il se déplace (touches du clavier passées par défaut)
-        this.player.rotation = 0
         if (this.player.can_move){
             this.player.move()
         }
@@ -216,7 +220,7 @@ export class Game extends Phaser.Scene{
         }
 
 
-        // ----- Mouvemens et Interactions du joueur ----
+        // ----- Mouvemens et Interactions des personnages ----
         for (let i = 0; i < this.characters.length; i++) {
             const character = this.characters[i];
             character.roamFreely()
@@ -285,8 +289,8 @@ export class Game extends Phaser.Scene{
 export default new Phaser.Game({
     type: Phaser.AUTO,
     parent: 'game', // ID du div parent
-    width: 800,
-    height: 600,
+    width: 1000,
+    height: 750,
     pixelArt: true,
     antialias: false,
     autoRound: true,

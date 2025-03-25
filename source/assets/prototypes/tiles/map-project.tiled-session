@@ -1,5 +1,5 @@
 {
-    "activeFile": "makeshif tilemap.tmx",
+    "activeFile": "",
     "expandedProjectPaths": [
         "."
     ],
@@ -22,6 +22,17 @@
             }
         },
         "makeshif tilemap.tmx#tileset": {
+            "scaleInDock": 1
+        },
+        "makeshift tilemap.tmx": {
+            "scale": 0.12660845588235292,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 3313.364791288567,
+                "y": 3265.974591651543
+            }
+        },
+        "makeshift tilemap.tmx#tileset": {
             "scaleInDock": 1
         },
         "test.tmx": {
@@ -72,11 +83,11 @@
             "scaleInEditor": 1
         },
         "tilemap.tmx": {
-            "scale": 0.33,
+            "scale": 1,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 4309.090909090909,
-                "y": 4333.333333333333
+                "x": 5505,
+                "y": 3124
             }
         },
         "tilemap.tmx#tileset": {
@@ -93,13 +104,12 @@
     "lastUsedTilesetExportFilter": "Tous les Fichiers (*)",
     "map.lastUsedExportFilter": "Tous les Fichiers (*)",
     "openFiles": [
-        "tilemap.tmx",
-        "makeshif tilemap.tmx"
     ],
     "project": "map-project.tiled-project",
     "property.type": "bool",
     "recentFiles": [
         "tilemap.tmx",
+        "makeshift tilemap.tmx",
         "makeshif tilemap.tmx",
         "tilemap (2).tmx",
         "tilemap (1).tmx",
