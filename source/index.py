@@ -46,7 +46,7 @@ def app(environ, start_response):
             <div class="letter_by_letter">Vous pensez avoir un niveau de culture générale de : <span id="popupIntelligence"></span>/10</div>
             <div class="big_question">
                 <div>
-                    <strong><span class="letter_by_letter2">Que diriez vous de le </span><span class="text_glitch"><span class="letter_by_letter2"> vérifier </span></span><span class="letter_by_letter2"> ? </span><br></strong>
+                    <strong><span class="letter_by_letter2">Que diriez-vous de le </span><span class="text_glitch"><span class="letter_by_letter2"> vérifier </span></span><span class="letter_by_letter2"> ? </span><br></strong>
                 </div>
                 <div id="buttons_do_you_want_to_check">
 

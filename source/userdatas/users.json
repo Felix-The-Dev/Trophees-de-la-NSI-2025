@@ -9,13 +9,13 @@
         "userFirstChoice": "true"
     },
     "127.0.0.1": {
-        "userName": "Pompon",
+        "userName": "x",
         "Date": "17/02/2025 15:13 03s",
-        "userAge": "56",
+        "userAge": "77",
         "e": "",
-        "userFavoriteColor": "#ff1a1a",
-        "userIntelligence": "8",
-        "userFirstChoice": "false",
+        "userFavoriteColor": "#000000",
+        "userIntelligence": "5",
+        "userFirstChoice": "true",
         "gameProgression": 1,
         "lastPageOpened": "boss3.py",
         "bossesDatas": {
@@ -28,9 +28,9 @@
                 "actualLevel": 0
             },
             "boss3": {
-                "maxLevel": 0,
-                "actualTheme": "all",
-                "actualLevel": 1
+                "maxLevel": 10,
+                "actualTheme": "history",
+                "actualLevel": 10
             },
             "boss4": {
                 "maxLevel": 0,

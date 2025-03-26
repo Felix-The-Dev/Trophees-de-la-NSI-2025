@@ -68,7 +68,7 @@ export class Game extends Phaser.Scene{
         this.buildings1Layer = map.createLayer('Bâtiments et Arbres niveau 1', tileset).setScale(2).setDepth(-7);
         this.buildings2Layer = map.createLayer('Bâtiments et Arbres niveau 2', tileset).setScale(2).setDepth(-7);
 
-        // ----- Joueur et Personnages
+        // ----- Joueur et Personnages -----
         
         // On ajoute le joueur depuis sa classe dans player.js
         this.player = new Player(this, 3000, 5600, 'player')
@@ -169,7 +169,7 @@ export class Game extends Phaser.Scene{
 
 
 
-        // ------ MINIMAP ------ : https://www.youtube.com/watch?v=E5R3op1NUnY
+        // ------ MINIMAP ------ :
         
         this.minimap = new Minimap(this, 
             this.scale.width - 210, 
@@ -193,12 +193,12 @@ export class Game extends Phaser.Scene{
 
 
         // ------ BOITE DE DIALOGUE ------ :
+
         this.dialog_box = new DialogBox(this, this.scale.width/2, this.scale.height-10, "dialog-box")
 
         this.player.dialog_bubble = this.add.image(this.player.x, this.player.y, "dialog-bubble").setOrigin(0).setScale(0.05).setVisible(false);
         
-    }
-
+    } 
     
     update()
     { 

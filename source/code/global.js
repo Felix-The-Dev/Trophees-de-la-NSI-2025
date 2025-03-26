@@ -67,15 +67,14 @@ function getRandomInDictionnary(dictionnaire, getKey=false) {
 
 
 
-if (document.getElementById("canvas1")){
-    // seting up canvas //
-    const canvas = document.getElementById("canvas1");
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    let ctx = canvas.getContext("2d");
-    
-    var smokeArray = []
-}
+// if (document.getElementById("canvas1")){
+// seting up canvas //
+const canvas = document.getElementById("canvas1");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let ctx = canvas.getContext("2d");
+
+var smokeArray = []
 
 function SmokeCircle(x,y,radius,volX,volY,alphaValue,R,G,B){
     this.x = x;
@@ -120,9 +119,10 @@ function SmokeCircle(x,y,radius,volX,volY,alphaValue,R,G,B){
         this.draw();
     }
     this.update();
-
+    
 }
 
+// fonction qui défini une rockett de feu d'artifice
 function Rocket(x,y,width,height,yVol,R,G,B){
     this.x = x;
     this.y = y;
@@ -194,8 +194,7 @@ function Rocket(x,y,width,height,yVol,R,G,B){
     this.update();
 }
 
-
-// Making Rocket
+// Fonction qui définit les feux d'artifice
 function Firework(){
     var rocketArray = [];
     
@@ -231,14 +230,11 @@ function Firework(){
     window.addEventListener("resize", function(){
         canvas.width = window.innerWidth;
         canvas.height = window.innerHeight;
-    });
-
-    
+    });    
 }
 
 /*
 canvas.className = "Hide";
-
 function Firework(time){
     canvas.className = "unHide";
     setTimeout(function(){
@@ -247,3 +243,14 @@ function Firework(time){
 }
 */
 
+
+
+
+
+
+
+
+
+
+
+// Si tu veux, je te donne des exemples, mm.. le pre essayer de trouver

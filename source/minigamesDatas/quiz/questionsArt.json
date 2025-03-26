@@ -254,7 +254,7 @@
         },
         "NotreDame": {
             "question": "Quel est le style architectural de la cath\u00e9drale Notre-Dame de Paris ?",
-            "image": "assets/minigames/quiz/banksy.jpg",
+            "image": "undefined",
             "propositions": {
                 "1": {
                     "text": "Gothique",

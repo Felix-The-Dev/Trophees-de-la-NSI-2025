@@ -83,11 +83,11 @@
             "scaleInEditor": 1
         },
         "tilemap.tmx": {
-            "scale": 1,
+            "scale": 0.25,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 5413,
-                "y": 3218
+                "x": 3392,
+                "y": 2248
             }
         },
         "tilemap.tmx#tileset": {

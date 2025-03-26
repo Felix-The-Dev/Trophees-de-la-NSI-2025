@@ -119,6 +119,12 @@ function print_datas() {
 
 
 
+
+
+/**
+ * 
+* Synchronise l'indication 
+*/
 function sync_range() {
         var inputIntelligence = document.getElementById("inputIntelligence")
         var labelIntelligence = document.getElementById("labelIntelligence")
