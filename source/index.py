@@ -14,7 +14,7 @@ def app(environ, start_response):
         <link rel="stylesheet" href="styles/test.css">
     </head>
     <body>
-        <div id="tests">
+        <div id="tests" style="display:none">
             <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Index.py
             <div id="nocss"> CSS inaccessible</div>
             <div id="noJS"> JS inaccessible</div>

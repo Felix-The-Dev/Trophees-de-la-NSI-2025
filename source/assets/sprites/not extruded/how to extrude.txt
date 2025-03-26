@@ -23,3 +23,8 @@ felix sprite :
 tile-extruder --tileWidth 26 --tileHeight 36 --margin 2 --spacing 2 --input ./felix-spriteNOT-EXTRUDED.png --output ./felix-sprite.png
 
 
+
+buisson sprite : 
+tile-extruder --tileWidth 64 --tileHeight 62 --margin 2 --spacing 2 --input ./buisson-spriteNOT-EXTRUDED.png --output ./buisson-sprite.png
+
+

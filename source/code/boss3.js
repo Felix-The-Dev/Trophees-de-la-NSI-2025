@@ -42,6 +42,10 @@ class QuestionsManager {
             this.loadNewQuestion()
         }   
         document.getElementById("next_question_button").addEventListener("click", this.nextQuestionButtonOnclickFunction)
+        this.retryButtonOnclickFunction = () => {
+            this.retry()
+        } 
+        document.getElementById("retry_button").addEventListener("click", this.retryButtonOnclickFunction)
         
         console.log("nombre de questions pour ce niveau : ",Object.keys(this.getQuestions()).length)
         // On crée le bon nombre de units dans la barre de progrès en fonction du nombre de questions
@@ -54,7 +58,7 @@ class QuestionsManager {
             if (i == 0) {
                 unit.classList.add("first_unit")
             }
-            else if (i >= this.maxQuestionNumberForThisLevel) {
+            else if (i >= this.maxQuestionNumberForThisLevel-1) {
                 unit.classList.add("last_unit")
             }
             progressBar.appendChild(unit)
@@ -211,16 +215,40 @@ class QuestionsManager {
 
     launchNextLevel(){
         console.log("---- Niveau suivant ----");
-        const levelNum = document.getElementById("level_num");
-        makeFireworkOn(levelNum);
-        sendData({action:'boss3.py', levelReached:this.currentLevel+1}, 'minigamesDataProcessing.py', true);
-        // On envoie les données au serveur
-        // sendData({level: this.currentQuestion["level"]}, "/next_level", true)
+        if (this.currentLevel < 10) {
+            makeFireworkOn(document.getElementById("level_num"));
+            // On envoie les données au serveur
+            sendData({action:'boss3.py', levelReached:this.currentLevel+1}, 'minigamesDataProcessing.py', true);
+        }
+        else{
+            let nexQuestionButton = document.getElementById("next_question_button")
+            nexQuestionButton.removeEventListener('click', this.nextQuestionButtonOnclickFunction);
+            for (let i = 0; i < document.querySelectorAll('#choices *').length; i++) {
+                const choice = document.querySelectorAll('#choices *')[i];
+                console.log(choice)
+                choice.removeEventListener('click', this.verifChoice);
+            }
+
+            document.getElementById("winPopup").style.display = "block"
+
+            Firework();
+        }
     }
 
     playerLost(){
-        console.log("---- Perdu----");
-        sendData({action:'boss3.py', playerLost:true}, 'minigamesDataProcessing.py', true);
+        let nexQuestionButton = document.getElementById("next_question_button")
+        nexQuestionButton.removeEventListener('click', this.nextQuestionButtonOnclickFunction);
+        for (let i = 0; i < document.querySelectorAll('#choices *').length; i++) {
+            const choice = document.querySelectorAll('#choices *')[i];
+            console.log(choice)
+            choice.removeEventListener('click', this.verifChoice);
+        }
+        document.getElementById("resultPopup").style.display = "block"
+    }
+
+    retry(){
+        sendData({action:'boss3.py', playerLost:true}, 'minigamesDataProcessing.py');
+        window.location.href = 'boss3.py';
     }
      
 }

@@ -436,13 +436,59 @@
 
 
     "level9": {
-
+        "Maxwell": {
+            "question": "Quel scientifique est connu pour ses travaux sur l'électromagnétisme ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Michael Faraday",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "James Clerk Maxwell",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Nikola Tesla",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Thomas Edison",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "2",
+            "explications" : "James Clerk Maxwell a unifié les théories de l'électricité et du magnétisme dans ses équations, publiées en 1861-1862."
+        }
     },
 
 
 
 
     "level10": {
-
+        "composantCroute": {
+            "question": "Quel est le principal composant de la croûte terrestre ?",
+            "image": "",
+            "propositions": {
+                "1": {
+                    "text": "Fer",
+                    "image": "undefined"
+                },
+                "2": {
+                    "text": "Silicium",
+                    "image": "undefined"
+                },
+                "3": {
+                    "text": "Potatium",
+                    "image": "undefined"
+                },
+                "4": {
+                    "text": "Oxygène",
+                    "image": "undefined"
+                }
+            },
+            "goodAnswer": "4",
+            "explications" : "L'oxygène est le principal composant de la croûte terrestre, principalement sous forme d'oxydes, notamment de silicates."
+        }
     }
 }

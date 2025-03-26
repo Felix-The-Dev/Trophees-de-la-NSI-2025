@@ -1,0 +1,26 @@
+{
+    "FirstMeet": {
+        "character": {"name":"Vous", "frame":0, "text":"Hmm... Ce buisson me bloque le passage... Je devrais partir explorer autour de moi."},
+        "player_choices": {
+            "choice 1": {
+                "text": "Peut-être trouverai-je quelqu'un qui pourra m'aider à passer ?",
+                "action": "close()"
+                
+            },
+            "choice 2": {
+                "text": "Zut. C'est vraiment pas de chance...",
+                "action": "close()"
+                
+            }
+        }
+    },
+    "OthertMeets": {
+        "character": {"name":"Vous", "frame":0, "text":"Non, impossible de passer... même un concour de regard ne le déplacerai pas !"},
+        "player_choices": {
+            "choice 1": {
+                "text": "Je vais retourner explorer",
+                "action": "close()"
+            }
+        }
+    }
+}

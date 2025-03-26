@@ -3,29 +3,13 @@
         "character": {"name":"???" , "frame":4, "text":"Haha tu es arrivé jusque ici !"},
         "player_choices": {
             "choice 1": {
-                "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
+                "text": "Je m'appelle {player_name}! Tu est Livia Des Fontaines, c'est cela ?",
                 "response": {
-                    "character": {"name":"Livia Des Fontaines" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Livia, l'esprit de ce labyrinthe. J'ai toujours été seule, tellement que j'ai appris par coeur les livres d'histoire, d'art, de science que j'avais à ma disposition. Que dirais tu de te confronter à mes connaissances ?"},
+                    "character": {"name":"Livia Des Fontaines" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Livia, la maîtresse du labyrinthe. Après être partie vivre derrère le labyrinthe, je m'ennuyais beaucoup. Heureusement, j'avais emporté avec moi des quantités de livres d'histoire, d'art ou de science ! Je les ai donc tous lus et mémorisés et maintenant, je suis incollable !. Que dirais tu de te confronter à mes connaissances ?"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oui, je veux bien !",
-                            "action": "changePage() : boss1.py"
-                        },
-                        "choice 2": {
-                            "text": "Non, merci",
-                            "action": "close()"
-                        }
-                    }
-                }
-            },
-            "choice 2": {
-                "text": "Où sommes nous ?",
-                "response": {
-                    "character": {"name":"Livia Des Fontaines" , "frame":4, "text":"Nous sommes dans mon labyrinthe. Ici tu pourras te confronter à mes connaissances. Tu veus essayer"},
-                    "player_choices": {
-                        "choice 1": {
-                            "text": "Oui, je veux bien",
-                            "action": "changePage() : boss1.py"
+                            "text": "Allons y !",
+                            "action": "changePage() : boss3.py"
                         },
                         "choice 2": {
                             "text": "Non, merci",
@@ -35,7 +19,7 @@
                 }
             },
             "choice 3": {
-                "text": "Je veux partir",
+                "text": "Non, je ne veux pas te voir !",
                 "action": "close()"
             }
         }
@@ -45,7 +29,7 @@
         "player_choices": {
             "choice 1": {
                 "text": "Oui, je veux bien",
-                "action": "changePage() : boss1.py"
+                "action": "changePage() : boss3.py"
             },
             "choice 2": {
                 "text": "Non, merci",

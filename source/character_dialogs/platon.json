@@ -5,12 +5,12 @@
             "choice 1": {
                 "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
                 "response": {
-                    "character": {"name":"Platon", "frame":4, "text":"Enchanté, {player_name}, moi je suis Platon tu dois être perdu je vais t'expliquer le but de ce jeu. Le but trouver la bonne personne la maitressse Livia des fontaines de se jeux et passser son défi.Tu as des questions"},
+                    "character": {"name":"Platon", "frame":4, "text":"Enchanté, {player_name}, moi je suis Platon. Tu dois être perdu. Je vais t'expliquer le but de ce jeu. Il te faut trouver la bonne personne pour continuer. Elle s'appelle Livia des Fontaines. Elle te proposera un défi, ce sera à toi de le relever."},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Oh interessant et où puis je la trouver ?",
+                            "text": "Oh interessant ! Et où puis je la trouver ?",
                             "response": {
-                                "character": {"name":"Platon", "frame":4, "text":"Va vers le nord ou vers le sud tu trouveras des infos suplementaires mais attention il ne donne des infos qu'une fois"},
+                                "character": {"name":"Platon", "frame":4, "text":"Va vers le nord ou vers le sud. Tu trouveras des sans doute des infos suplementaires en parlant aux habitants du continent !"},
                                 "player_choices": {
                                     "choice 1": {
                                         "text": "Merci beaucoup",
@@ -24,7 +24,7 @@
                             }
                         },
                         "choice 2": {
-                            "text": "Non...",
+                            "text": "Je vais chercher alors !",
                             "action": "close()"
                         }
                     }
@@ -33,14 +33,22 @@
         }
     },
     "OthertMeets": {
-        "character": {"name":"Samia Axolotiti", "frame":4, "text":"Re alors ?"},
+        "character": {"name":"Samia Axolotiti", "frame":4, "text":"Alors, ce défi ?"},
         "player_choices": {
             "choice 1": {
-                "text": "J'ai trouvé , merci",
-                "action": "close()"
+                "text": "J'ai réussi avec brio et on m'a félicité de mon intelligence !",
+                "response": {
+                    "character": {"name":"Platon", "frame":4, "text":"Mouaai, j'ai du mal à te croire, le quiz de Livia est vraiment difficile !"},
+                    "player_choices": {
+                        "choice 1": {
+                            "text": "Bon, c'est vrai j'avoue, je ne l'ai pas encore trouvée !",
+                            "action": "close()"
+                        }
+                    }
+                }
             },
             "choice 2": {
-                "text": "pas grand chose",
+                "text": "Je cherche, je cherche",
                 "action": "close()"
             }
         }

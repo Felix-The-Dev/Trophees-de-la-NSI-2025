@@ -24,30 +24,6 @@
             "goodAnswer": "2",
             "explications": "Christophe Colomb a atteint l'Amérique le 12 octobre 1492, marquant le début de l'exploration européenne du continent."
         },
-        "napoleon": {
-            "question": "Qui était l'empereur des Français en 1804 ?",
-            "image": "",
-            "propositions": {
-            "1": {
-                "text": "Louis XVI",
-                "image": "undefined"
-            },
-            "2": {
-                "text": "Napoléon Bonaparte",
-                "image": "undefined"
-            },
-            "3": {
-                "text": "Charlemagne",
-                "image": "undefined"
-            },
-            "4": {
-                "text": "Henri IV",
-                "image": "undefined"
-            }
-            },
-            "goodAnswer": "2",
-            "explications": "Napoléon Bonaparte s'est proclamé empereur des Français en 1804."
-        },
         "revolutionFrancaiseDate": {
             "question": "En quelle année a eu lieu la Révolution française ?",
             "image": "",
@@ -70,7 +46,7 @@
             }
             },
             "goodAnswer": "1",
-            "explications": "La Révolution française a commencé en 1789, marquant la fin de l'Ancien Régime."
+            "explications": "La Révolution française a commencé en 1789 avec la prise de la Bastille le 14 juillet, marquant le début d'une période de changements politiques et sociaux majeurs en France."
         },
         "premiereGuerreMondiale": {
             "question": "Quelle guerre a eu lieu entre 1914 et 1918 ?",
@@ -168,6 +144,141 @@
             "goodAnswer": "3",
             "explications": "Marie-Antoinette était la reine de France pendant la Révolution française."
         },
+        "guerreFroide": {
+            "question": "Quelle période de tension a opposé les États-Unis et l'URSS après la Seconde Guerre mondiale ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "La Guerre de Corée",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "La Guerre froide",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "La Guerre du Vietnam",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "La Guerre du Golfe",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "2",
+            "explications": "La Guerre froide a opposé les États-Unis et l'URSS après la Seconde Guerre mondiale."
+        }
+               
+    },
+
+    "level2": {
+        "Toutankhamon": {
+            "question": "Quel pharaon est célèbre pour son masque funéraire en or ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Ramsès II",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Cléopâtre",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Akhenaton",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Toutankhamon",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "4",
+            "explications": "Le masque funéraire en or de Toutankhamon est l'un des artefacts les plus célèbres de l'Égypte ancienne, découvert dans sa tombe en 1922."
+        }
+    },
+
+    "level3": {
+        "chuteMurBerlin": {
+            "question": "En quelle année le mur de Berlin est-il tombé ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "1989",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "1991",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "1985",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "1995",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "1",
+            "explications": "Le mur de Berlin est tombé en 1989, marquant la fin de la division de l'Allemagne."
+        },
+        "auguste": {
+            "question": "Qui a été le premier empereur romain ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Néron",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Auguste",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Caligula",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Jules César",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "2",
+            "explications": "Auguste, né Caius Octavius, est considéré comme le premier empereur romain, régnant de 27 avant J.-C. à 14 après J.-C. Il a succédé à son grand-oncle et père adoptif, Jules César."
+        }
+
+    },
+
+    "level4": {
+        "napoleon": {
+            "question": "Qui était l'empereur des Français en 1804 ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Louis XVI",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Napoléon Bonaparte",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Charlemagne",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Henri IV",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "2",
+            "explications": "Napoléon Bonaparte s'est proclamé empereur des Français en 1804."
+        }
+
+    },
+
+    "level5": {
         "charlemagne": {
             "question": "Qui a été couronné empereur d'Occident en l'an 800 ?",
             "image": "",
@@ -192,90 +303,165 @@
             "goodAnswer": "1",
             "explications": "Charlemagne a été couronné empereur d'Occident en l'an 800."
         },
-        "guerreFroide": {
-            "question": "Quelle période de tension a opposé les États-Unis et l'URSS après la Seconde Guerre mondiale ?",
+        "traitéVersaille": {
+            "question": "Quel traité a mis fin à la Première Guerre mondiale ?",
             "image": "",
             "propositions": {
             "1": {
-                "text": "La Guerre de Corée",
+                "text": "Traité de Maastricht",
                 "image": "undefined"
             },
             "2": {
-                "text": "La Guerre froide",
+                "text": "Traité de Zurich",
                 "image": "undefined"
             },
             "3": {
-                "text": "La Guerre du Vietnam",
+                "text": "Traité de Versailles",
                 "image": "undefined"
             },
             "4": {
-                "text": "La Guerre du Golfe",
+                "text": "Traité de Lisbonne",
                 "image": "undefined"
             }
             },
-            "goodAnswer": "2",
-            "explications": "La Guerre froide a opposé les États-Unis et l'URSS après la Seconde Guerre mondiale."
-        },
-        "chuteMurBerlin": {
-            "question": "En quelle année le mur de Berlin est-il tombé ?",
-            "image": "",
-            "propositions": {
-            "1": {
-                "text": "1989",
-                "image": "undefined"
-            },
-            "2": {
-                "text": "1991",
-                "image": "undefined"
-            },
-            "3": {
-                "text": "1985",
-                "image": "undefined"
-            },
-            "4": {
-                "text": "1995",
-                "image": "undefined"
-            }
-            },
-            "goodAnswer": "1",
-            "explications": "Le mur de Berlin est tombé en 1989, marquant la fin de la division de l'Allemagne."
+            "goodAnswer": "3",
+            "explications": "Le Traité de Versailles, signé le 28 juin 1919, a officiellement mis fin à la Première Guerre mondiale entre les Alliés et l'Allemagne"
         }
-               
-    },
-
-    "level2": {
-
-    },
-
-    "level3": {
-
-    },
-
-    "level4": {
-
-    },
-
-    "level5": {
 
     },
 
     "level6": {
-
+        "Spartacus": {
+            "question": "Qui a dirigé la révolte des esclaves contre Rome appellée Troisième Guerre servile ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Jules César",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Pompée",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Spartacus",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Hannibal",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "3",
+            "explications": "Spartacus a mené la révolte des esclaves contre la République romaine de 73 à 71 avant J.-C., connue sous le nom de Troisième Guerre servile."
+        }
     },
 
     "level7": {
-
+        "traitéGuerreDeCentAns": {
+            "question": "Quel traité a mis fin à la guerre de Cent Ans ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Traité de Picquigny",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Traité de Paris",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Traité de Brétigny",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Traité de Troyes",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "4",
+            "explications": "Le Traité de Troyes, signé en 1420, a tenté de mettre fin à la guerre de Cent Ans en désignant Henri V d'Angleterre comme héritier du trône de France, mais il n'a pas été respecté."
+        }
     },
 
     "level8": {
-
+        "vascoGamma": {
+            "question": "Quel explorateur portugais a découvert la route maritime vers l'Inde en contournant l'Afrique ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Christophe Colomb",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Vasco de Gama",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Ferdinand Magellan",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Amerigo Vespucci",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "2",
+            "explications": "Vasco de Gama a atteint l'Inde en 1498 en contournant le cap de Bonne-Espérance, ouvrant ainsi une nouvelle route commerciale pour l'Europe."
+        }
     },
 
     "level9": {
-
+        "colisée": {
+            "question": "Quel empereur romain a construit le Colisée ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "Vespasien",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Auguste",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Néron",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "Trajan",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "1",
+            "explications": "La construction du Colisée a commencé sous l'empereur Vespasien et s'est achevée sous son fils Titus en 80 après J.-C."
+        }
     },
 
     "level10": {
-
+        "droitDeVoteFemmes": {
+            "question": "Quel pays a été le premier à accorder le droit de vote aux femmes ?",
+            "image": "",
+            "propositions": {
+            "1": {
+                "text": "États-Unis",
+                "image": "undefined"
+            },
+            "2": {
+                "text": "Royaume-Uni",
+                "image": "undefined"
+            },
+            "3": {
+                "text": "Nouvelle-Zélande",
+                "image": "undefined"
+            },
+            "4": {
+                "text": "France",
+                "image": "undefined"
+            }
+            },
+            "goodAnswer": "3",
+            "explications": "La Nouvelle-Zélande a été le premier pays à accorder le droit de vote aux femmes en 1893."
+        }
     }
 }

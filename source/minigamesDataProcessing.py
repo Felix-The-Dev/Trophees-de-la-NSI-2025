@@ -60,6 +60,7 @@ def app(environ, start_response):
 
                 # On met la page actuelle du joueur à 1 pour que quand il choisira so
                 user_datas["bossesDatas"]["boss3"]["actualTheme"] = post_data.get('minigameTheme', [None])[0]
+                user_datas["bossesDatas"]["boss3"]["actualLevel"] = 1
 
             # si on reçois un score :
             if isinstance(post_data.get('levelReached', [None])[0], str):
@@ -75,7 +76,7 @@ def app(environ, start_response):
             if isinstance(post_data.get('playerLost', [None])[0], str) and post_data.get('playerLost', [None])[0]:
                 
                 # On met le score du joueur dans son fichier
-                user_datas["bossesDatas"]["boss3"]["actualLevel"] = 0
+                user_datas["bossesDatas"]["boss3"]["actualLevel"] = 1
                 print("Le joueur a perdu !, réinitialisé à :", user_datas["bossesDatas"]["boss3"]["actualLevel"])
 
 

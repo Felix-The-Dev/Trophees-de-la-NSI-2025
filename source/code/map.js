@@ -26,6 +26,7 @@ export class Game extends Phaser.Scene{
         this.load.spritesheet('platon', '../assets/sprites/platon-sprite.png', { frameWidth: 43, frameHeight: 65, spacing: 2, margin: 1});
         this.load.spritesheet('gustin', '../assets/sprites/gustin-sprite.png', { frameWidth: 38, frameHeight: 40, spacing: 2, margin: 1});
         this.load.spritesheet('felix', '../assets/sprites/felix-sprite.png', { frameWidth: 28, frameHeight: 38, spacing: 2, margin: 1});
+        this.load.spritesheet('buisson', '../assets/sprites/buisson-sprite.png', { frameWidth: 66, frameHeight: 64, spacing: 2, margin: 1});
         
         // Charger l'image de la boite de dialogue
         this.load.image('dialog-box', '../assets/UI/dialog-box.png');
@@ -79,15 +80,17 @@ export class Game extends Phaser.Scene{
         // On ajoute les PNJs
         this.axolotiti = new Character(this, 5028, 3144, 'axolotiti', 'axolotiti', 'axolotiti.json')
         
-        this.livia = new Character(this, 7583, 2663, 'Livia Des Fontaines', 'livia', 'livia.json')
+        this.livia = new Character(this, 12319, 6244, 'Livia Des Fontaines', 'livia', 'livia.json')
 
         this.platon = new Character(this, 5007, 5743, 'Platon', 'platon', 'platon.json')
 
         this.gustin = new Character(this, 8281, 8558, 'Gustin', 'gustin', 'gustin.json')
 
-        this.felix = new Character(this, 12319, 6244, 'Félix', 'felix', 'felix.json')
+        this.felix = new Character(this, 7583, 2663, 'Félix', 'felix', 'felix.json')
+
+        this.buisson = new Character(this, 8138, 6390, 'Buisson', 'buisson', 'buisson-without-shears.json', false)
         
-        this.characters = [this.axolotiti, this.livia, this.gustin, this.felix, this.platon]
+        this.characters = [this.axolotiti, this.livia, this.gustin, this.felix, this.platon, this.buisson]
 
         // ------ Collisions ------
         // Ajouter la collision avec la couche du monde
@@ -130,8 +133,9 @@ export class Game extends Phaser.Scene{
         this.matter.world.on('collisionend', (event, bodyA, bodyB) => {
             if (bodyA.gameObject === this.player.interaction && this.characters.includes(bodyB.gameObject)) {
                 this.player.interaction_possible = false;
-
-                this.player.character_to_interact.setStatic(false)
+                if (this.player.character_to_interact.doRoaming){
+                    this.player.character_to_interact.setStatic(false)
+                }
                 this.player.character_to_interact.currentlyInteracting = false
             }
         });
@@ -212,7 +216,7 @@ export class Game extends Phaser.Scene{
             this.player.manageInteractions(true) //seule sont possibles les interactions d'options dans les dialogues
         }
 
-        if (this.player.interaction_possible){
+        if (this.player.interaction_possible && !this.dialog_box.all_displayed){
             this.interactIndication.setVisible(true)
         }
         else{
@@ -223,7 +227,9 @@ export class Game extends Phaser.Scene{
         // ----- Mouvemens et Interactions des personnages ----
         for (let i = 0; i < this.characters.length; i++) {
             const character = this.characters[i];
-            character.roamFreely()
+            if (character.doRoaming){
+                character.roamFreely()
+            }
         }
 
 

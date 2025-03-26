@@ -374,13 +374,6 @@ export default class DialogBox extends Phaser.GameObjects.Image
                 } // Quand l'animation est terminée, on fait disparaitre la boite de dialogue et on réactive les contrôles du player au bout d'une demis seconde
             });
         }, [], this.scene)
-        
-
-        
-
-        
-        
-        
     }
 
 

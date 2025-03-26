@@ -11,7 +11,7 @@ export default class Character extends Phaser.Physics.Matter.Sprite
      * @param {string} sprite_texture
      * @param {string} dialog_file
     */
-    constructor(scene, x, y, name, sprite_texture, dialog_file)
+    constructor(scene, x, y, name, sprite_texture, dialog_file, doRoaming = true)
     {
         super(scene.matter.world, x, y, sprite_texture, 4)
         this.scene = scene
@@ -19,6 +19,7 @@ export default class Character extends Phaser.Physics.Matter.Sprite
         this.name = name
         this.texture_key = sprite_texture
         this.dialog_file = dialog_file
+        this.doRoaming = doRoaming
 
         // Ajout du sprite à la scène
         this.scene.add.existing(this);
@@ -48,7 +49,6 @@ export default class Character extends Phaser.Physics.Matter.Sprite
         /*this.isColliding = false*/
         this.roamRadius = 300  // Le rayon dans lequel le personnage peut se déplacer dans en sortir
 
-        this.dialog = this.getDialog()
 
     }
 
@@ -83,10 +83,10 @@ export default class Character extends Phaser.Physics.Matter.Sprite
             this.scene.dialog_box.open()
             // on initialise au début du dialogue à effectuer
             if (this.meetnumber == 1){
-                this.scene.dialog_box.actual_dialog_tree = this.dialog["FirstMeet"]
+                this.scene.dialog_box.actual_dialog_tree = this.getDialog()["FirstMeet"]
             }
             else{
-                this.scene.dialog_box.actual_dialog_tree = this.dialog["OthertMeets"]                    
+                this.scene.dialog_box.actual_dialog_tree = this.getDialog()["OthertMeets"]                    
             }
         }
 
@@ -132,7 +132,7 @@ export default class Character extends Phaser.Physics.Matter.Sprite
                 // Si la réponse du player entraine une action spécifique
                 if (typeof actual_dialog_tree["player_choices"]["choice "+talk_value]["action"] != "undefined"){ 
                     if (actual_dialog_tree["player_choices"]["choice "+talk_value]["action"] != ""){
-                        this.interpreteAction(actual_dialog_tree["player_choices"]["choice "+talk_value]["action"])()
+                        this.interpreteAction(actual_dialog_tree["player_choices"]["choice "+talk_value]["action"])
                     }
                 }
 
@@ -230,7 +230,7 @@ export default class Character extends Phaser.Physics.Matter.Sprite
 
             // nouveau mouvement
             if (this.movementEnded){
-                this.movementDirection = ["up", "down", "right", "left", "pause", "pause", "pause", "pause"][getRandom(0, 7)]
+                this.movementDirection = ["up", "down", "right", "left", "pause", "pause", "pause"][getRandom(0, 6)]
                 let movementDuration = getRandom(1000, 3000)
                 this.movementEnded = false
                 this.scene.time.delayedCall(movementDuration, ()=>{
@@ -363,21 +363,35 @@ export default class Character extends Phaser.Physics.Matter.Sprite
     interpreteAction(action_str){
         for (let index = 0; index < action_str.split(";").length; index++) {
             const command = action_str.split(";")[index];
+            console.log("action interprétée : ", command)
 
 
             if (command.includes("changePage()")){
-                return () => {
-                    this.scene.changePage(action_str.substring(15)) // sous la forme "changePage() : nom_de_la_page.py"
-                }
+                this.scene.changePage(action_str.substring(15)) // sous la forme "changePage() : nom_de_la_page.py"
+            }
+            else if (command.includes("giveShears()")){
+                console.log(this.scene.buisson.getDialog())
+                this.scene.buisson.dialog_file = "buisson-with-shears.json"
+                console.log(this.scene.buisson.getDialog())
+                // fin du dialogue
+                this.scene.dialog_box.actual_dialog_tree = undefined
+                this.meetnumber +=1
+                this.scene.dialog_box.close()
+            }
+            else if (command.includes("destroy(buisson)")){
+                // fin du dialogue
+                this.scene.dialog_box.actual_dialog_tree = undefined
+                this.meetnumber +=1
+                this.scene.dialog_box.close()
+                this.scene.player.interaction_possible = false;
+                this.scene.buisson.x = 50000 //Au lieu de détruire l'objet, on le téléporte tr-s loins
             }
             else {
                 //if (action_str.split(";").includes("close()"))
-                return () => {
-                    // fin du dialogue
-                    this.scene.dialog_box.actual_dialog_tree = undefined
-                    this.meetnumber +=1
-                    this.scene.dialog_box.close()
-                }
+                // fin du dialogue
+                this.scene.dialog_box.actual_dialog_tree = undefined
+                this.meetnumber +=1
+                this.scene.dialog_box.close()
             }
         }
     }

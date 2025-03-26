@@ -1,54 +1,98 @@
 {
     "FirstMeet": {
-        "character": {"name":"???" , "frame":4, "text":"Oh ! Bonjour ! Ca faisait bien longtemps que je n'avais pas vu de visiteurs ici ! Qui es-tu, voyageur ?"},
+        "character": {"name":"???" , "frame":4, "text":"Toi là, qui es tu ? Un envahisseur ?!"},
         "player_choices": {
             "choice 1": {
-                "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
+                "text": "Non, non, du calme ! Je suis {player_name}, je me promène. Et toi, comment t'appelles-tu  ?",
                 "response": {
-                    "character": {"name":"Félix" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Felix je suis le gardiens de ce labirynthe .  ça te pose un probleme peut-être?"},
+                    "character": {"name":"Félix" , "frame":4, "text":"Bonjour, {player_name}, moi je suis Félix et je suis le maire de ce village élu à la majorité. Qu'est ce que tu fais ici ?"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Non non pas dutout , enchanté",
-                            "action": "close()"
+                            "text": "Hmm, il a pas l'air très habité ton village... Vous êtes combien ici ?",
+                            "response": {
+                                "character": {"name":"Félix" , "frame":4, "text":"Juste moi. Un problème ? "},
+                                "player_choices": {
+                                    "choice 1": {
+                                        "text": "non, non aucun (haha c'est un maire autoproclammé ! (^w^) )",
+                                        "action": "close()"
+                                    },
+                                    "choice 2": {
+                                        "text": "Je cherche un moyen d'entrer dans le grand labyrinthe, plus au sud...",
+                                        "response": {
+                                            "character": {"name":"Félix" , "frame":4, "text":"Je veux bien te PRETER mes cisailles... Attention, ne les perd surtout pas ! "},
+                                            "player_choices": {
+                                                "choice 1": {
+                                                    "text": "Super ! Merci beaucoup !",
+                                                    "action": "giveShears()"
+                                                },
+                                                "choice 2": {
+                                                    "text": "Non, c'est promis ! J'en prendrai bien soin !",
+                                                    "action": "giveShears()"
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
                         },
                         "choice 2": {
-                            "text": "Non ( pas cool ce guardien )",
-                            "action": "close()"
-                        }
-                    }
-                }
-            },
-            "choice 2": {
-                "text": "Je cherche Livia l'aurez tu vus ?",
-                "response": {
-                    "character": {"name":"Félix" , "frame":4, "text":"Ouais un peu plus loin , enfin si tu y arrives tu as pas l'air dégourdi PFFFFFFFF"},
-                    "player_choices": {
-                        "choice 1": {
-                            "text": "merci pour l'info",
-                            "action": "close()"
-                        },
-                        "choice 2": {
-                            "text": "ok ..........................",
-                            "action": "close()"
+                            "text": "Je cherche Livia l'aurais-tu vu ?",
+                            "response": {
+                                "character": {"name":"Félix" , "frame":4, "text":"Oui, elle habite après le grand labyrinthe. Mais ça fait bien longtemps qu'il est abandonné et l'accès doit être difficile..."},
+                                "player_choices": {
+                                    "choice 1": {
+                                        "text": "Saurais tu comment faire pour passer ?",
+                                        "response": {
+                                            "character": {"name":"Félix" , "frame":4, "text":"Je consent à te prêter mes cisailles.. Mais attention, si tu les abîmes, gare à toi !!"},
+                                            "player_choices": {
+                                                "choice 1": {
+                                                    "text": "Super ! Merci beaucoup !",
+                                                    "action": "giveShears()"
+                                                },
+                                                "choice 2": {
+                                                    "text": "Non, c'est promis ! J'en prendrai bien soin !",
+                                                    "action": "giveShears()"
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "choice 2": {
+                                        "text": "merci pour l'info",
+                                        "action": "close()"
+                                    }
+                                }
+                            }
                         }
                     }
                 }
             },
             "choice 3": {
-                "text": "Je veux partir",
+                "text": "Aah ! C'est bon, je m'en vais !",
                 "action": "close()"
             }
         }
     },
     "OthertMeets": {
-        "character": {"name":"Félix" , "frame":4, "text":"Tu es de retour ... tu auras pas d'info ....................?"},
+        "character": {"name":"Félix" , "frame":4, "text":"Tu es de retour ... C'est toi qui veux entrer dans le grand labyrinthe ?"},
         "player_choices": {
             "choice 1": {
-                "text": "ah...",
-                "action": "close()"
+                "text": "oui ! Mais je ne sais pas comment faire pour passer la grande haie...",
+                "response": {
+                    "character": {"name":"Félix" , "frame":4, "text":"Si tu veux, je peux te prêter mes cisailles.. Mais attention à ne pas les perdres !!!"},
+                    "player_choices": {
+                        "choice 1": {
+                            "text": "Merci beaucoup !",
+                            "action": "giveShears()"
+                        },
+                        "choice 2": {
+                            "text": "J'en prendrai bien soin !",
+                            "action": "giveShears()"
+                        }
+                    }
+                }
             },
             "choice 2": {
-                "text": "Meric tu es vraiment super sympa toi",
+                "text": "Non, non c'est bon, j'ai ce qu'il me faut !",
                 "action": "close()"
             }
         }

@@ -80,7 +80,7 @@ def app(environ, start_response):
         <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.min.js"></script>
     </head>
     <body>
-        <div id="tests">
+        <div id="tests" style="display:none">
             <img id="cat-test" src="assets/cat.png" alt="image d'un chat ici"> Map.py
             <div id="nocss"> CSS inaccessible</div>
             <div id="noJS"> JS inaccessible</div>
@@ -88,7 +88,7 @@ def app(environ, start_response):
 
         <div id="game" style="text-align:center"></div>
         
-        <div id="player_datas">
+        <div id="player_datas" style="display:none">
             <h2> Données détectées du joueur : </h2>
             {joueur_joueuse} s'appelle {user_datas["userName"]} <br>
             {joueur_joueuse} a {user_datas["userAge"]} ans <br>

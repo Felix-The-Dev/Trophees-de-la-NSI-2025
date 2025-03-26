@@ -5,53 +5,82 @@
             "choice 1": {
                 "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
                 "response": {
-                    "character": {"name":"Gustin" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Gustin, je suis l'esprit l'esprit de cette colline et je la garde depuis des siecles"},
+                    "character": {"name":"Gustin" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Gustin et j'habite sur cette colline. Je suis son gardien depuis des siècles !"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "super info",
-                            "action": "close()"
+                            "text": "Wow ! Quelle longevité !",
+                            "response": {
+                                "character": {"name":"Gustin" , "frame":4, "text":"Oui, ça c'est grâce à mon chapeau porte-bonheur magique !"},
+                                "player_choices": {
+                                    "choice 1": {
+                                        "text": "Un chapeau porte bonheur ! On aura tout vu !",
+                                        "action": "close()"
+                                    }
+                                }
+                            }
                         },
                         "choice 2": {
-                            "text": "enchanté",
-                            "action": "close()"
-                        }
-                    }
-                }
-            },
-            "choice 2": {
-                "text": "Je cherche Livia des fontaines l'avez vous vu ?",
-                "response": {
-                    "character": {"name":"Gustin" , "frame":4, "text":"Hahaha toi aussi tu la cherche d'après se que l'on ma dit elle serait loin dans les terres tu peux demander au autres ils auront peut-etre plus d'info"},
-                    "player_choices": {
-                        "choice 1": {
-                            "text": "Merci beaucoup",
-                            "action": "close()"
+                            "text": "Mais, qu'y a-t-il de si précieux à garder ?",
+                            "response": {
+                                "character": {"name":"Gustin" , "frame":4, "text":"Je tiens beaucoup à mon chapeau, si quelqu'un me le volait, je ne le pardonnerai jamais !"},
+                                "player_choices": {
+                                    "choice 1": {
+                                        "text": "ok...",
+                                        "action": "close()"
+                                    }
+                                }
+                            }
                         },
-                        "choice 2": {
-                            "text": "ok pas très utile votre info ",
-                            "action": "close()"
+                        "choice 3": {
+                            "text": "Je cherche une certaine Livia Des Fontaines... Sais tu où la trouver ?",
+                            "response": {
+                                "character": {"name":"Gustin" , "frame":4, "text":"Mmh, je suis sorti si peu à l'extérieur de ma colline ! Il me semble que la dernière fois que je l'ai vue, elle se trouvait dans le village au nord-est, mais elle a peut être déménagé..."},
+                                "player_choices": {
+                                    "choice 1": {
+                                        "text": "Mmh, j'espère que tes souvenirs sont justes !",
+                                        "action": "close()"
+                                    }
+                                }
+                            }
                         }
                     }
                 }
             },
             "choice 3": {
                 "text": "Finalement je ne veux pas vous parler",
-                "response": {
-                    "character": {"name":"Gustin" , "frame":4, "text":"Ah ok..."},
-                    "action": "close()"
-                }
+                "action": "close()"
             }
         }
     },
     "OthertMeets": {
-        "character": {"name":"Gustin" , "frame":4, "text":"Recoucou !trop tard pour les infos va voir les autres."},
+        "character": {"name":"Gustin" , "frame":4, "text":"Oh ! Qui es-tu ?"},
         "player_choices": {
             "choice 1": {
-                "text": "mince j'aurais du demander la premiere fois",
-                "action": "close()"
+                "text": "Mais... Tu ne te souviens pas de moi ? Je t'ai parlé il y a 3 minutes !",
+                "response": {
+                    "character": {"name":"Gustin" , "frame":4, "text":"Eeuuh.. Je ne sais plus..."},
+                    "player_choices": {
+                        "choice 1": {
+                            "text": "Je t'avais demandé où on pouvait trouver Livia Des Fontaines...",
+                            "response": {
+                                "character": {"name":"Gustin" , "frame":4, "text":"Oh, cette bonne vielle Livia ! Il me semble que la dernière fois que je l'ai vu elle se trouvait dans la grande forêt du nord-ouest !"},
+                                "player_choices": {
+                                    "choice 1": {
+                                        "text": "Super info venant d'un viel amnésique...",
+                                        "action": "close()"
+                                    }
+                                }
+                            }
+                        },
+                        "choice 2": {
+                            "text": "Haha, tu ne m'es pas d'une grande utilité !",
+                            "action": "close()"
+                        }
+                    }
+                }
             },
             "choice 2": {
-                "text": "ok",
+                "text": "Etrange...",
                 "action": "close()"
             }
         }

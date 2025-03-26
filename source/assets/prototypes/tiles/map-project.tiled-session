@@ -1,5 +1,5 @@
 {
-    "activeFile": "",
+    "activeFile": "tilemap.tmx",
     "expandedProjectPaths": [
         "."
     ],
@@ -86,8 +86,8 @@
             "scale": 1,
             "selectedLayer": 1,
             "viewCenter": {
-                "x": 5505,
-                "y": 3124
+                "x": 5413,
+                "y": 3218
             }
         },
         "tilemap.tmx#tileset": {
@@ -104,6 +104,7 @@
     "lastUsedTilesetExportFilter": "Tous les Fichiers (*)",
     "map.lastUsedExportFilter": "Tous les Fichiers (*)",
     "openFiles": [
+        "tilemap.tmx"
     ],
     "project": "map-project.tiled-project",
     "property.type": "bool",

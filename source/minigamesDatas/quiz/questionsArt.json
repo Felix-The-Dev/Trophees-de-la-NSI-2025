@@ -205,7 +205,7 @@
             "explications": "undefined"
         },
         "NuitEtoilee": {
-            "question": "Sauras-tu reconnaire ce tableau ? (indice, ça a un rapport avec mes cheveux)",
+            "question": "Sauras-tu reconnaire ce tableau ? ",
             "image": "assets/minigames/quiz/nuitetoilee.jpg",
             "propositions": {
                 "1": {
@@ -501,7 +501,7 @@
                     "image": "undefined"
                 }
             },
-            "goodAnswer": "1",
+            "goodAnswer": "3",
             "explications": "undefined"
         },
         "Fontaine": {
