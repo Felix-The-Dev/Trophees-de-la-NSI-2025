@@ -9,15 +9,19 @@
         "userFirstChoice": "true"
     },
     "127.0.0.1": {
-        "userName": "x",
+        "userName": "e",
         "Date": "17/02/2025 15:13 03s",
-        "userAge": "77",
+        "userAge": "unknown",
         "e": "",
         "userFavoriteColor": "#000000",
         "userIntelligence": "5",
         "userFirstChoice": "true",
         "gameProgression": 1,
-        "lastPageOpened": "boss3.py",
+        "userPosition": [
+            "5470.5082675979975",
+            "5788.582959750589"
+        ],
+        "lastPageOpened": "map.py",
         "bossesDatas": {
             "boss1": {
                 "maxLevel": 0,
@@ -28,9 +32,9 @@
                 "actualLevel": 0
             },
             "boss3": {
-                "maxLevel": 10,
-                "actualTheme": "history",
-                "actualLevel": 10
+                "maxLevel": 0,
+                "actualTheme": "undefined",
+                "actualLevel": 0
             },
             "boss4": {
                 "maxLevel": 0,

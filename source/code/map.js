@@ -71,7 +71,9 @@ export class Game extends Phaser.Scene{
         // ----- Joueur et Personnages -----
         
         // On ajoute le joueur depuis sa classe dans player.js
-        this.player = new Player(this, 3000, 5600, 'player')
+        const player_positionx = parseInt(document.getElementById("player-positionx").innerText)
+        const player_positiony = parseInt(document.getElementById("player-positiony").innerText)
+        this.player = new Player(this, player_positionx, player_positiony, 'player')
 
         // On positionne la caméra principale pour qu'elle suive le joueur
         this.cameras.main.startFollow(this.player);
@@ -133,10 +135,12 @@ export class Game extends Phaser.Scene{
         this.matter.world.on('collisionend', (event, bodyA, bodyB) => {
             if (bodyA.gameObject === this.player.interaction && this.characters.includes(bodyB.gameObject)) {
                 this.player.interaction_possible = false;
-                if (this.player.character_to_interact.doRoaming){
-                    this.player.character_to_interact.setStatic(false)
+                if (this.player.character_to_interact != undefined){
+                    if (this.player.character_to_interact.doRoaming){
+                        this.player.character_to_interact.setStatic(false)
+                    }
+                    this.player.character_to_interact.currentlyInteracting = false
                 }
-                this.player.character_to_interact.currentlyInteracting = false
             }
         });
 
@@ -198,6 +202,21 @@ export class Game extends Phaser.Scene{
 
         this.player.dialog_bubble = this.add.image(this.player.x, this.player.y, "dialog-bubble").setOrigin(0).setScale(0.05).setVisible(false);
         
+
+
+
+        // Toutes les 3s on enregistre la position du player
+        var postionTimer = this.time.addEvent({
+            delay: 3000, // ms
+            callback: function () { 
+                // Ici vous pouvez écrire la fonction que vous voulez exécuter
+                sendData({action:'map.py', userPositionX:this.player.x, userPositionY: this.player.y}, 'savePlayerPosition.py');
+            },
+            callbackScope: this,
+            loop: true
+        });
+
+
     } 
     
     update()

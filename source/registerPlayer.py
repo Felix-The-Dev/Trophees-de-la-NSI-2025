@@ -33,6 +33,7 @@ def app(environ, start_response):
         user_datas["userFirstChoice"] = "unknown"
 
     user_datas["gameProgression"] = 1
+    user_datas["userPosition"] = [3000, 5600]
     user_datas["lastPageOpened"] = "index.py"
     user_datas["bossesDatas"] = {
             "boss1":{
@@ -75,8 +76,8 @@ def app(environ, start_response):
         
 
         # Si l'utilisateur s'est déjà enregistré, on ne modifie pas la date de sa première "connection" au jeu
-        if userIP in users:
-            user_datas["Date"] = users[userIP]["Date"]
+        # if userIP in users:
+        #     user_datas["Date"] = users[userIP]["Date"]
         users[userIP] = user_datas
 
         json.dump(users, modified, indent=4, ensure_ascii=False)

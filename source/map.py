@@ -101,6 +101,8 @@ def app(environ, start_response):
             <h2> Dialogues :  </h2>
             {dialogues_str}
         </div>
+        <div id="player-positionx" style="display:none">{user_datas["userPosition"][0]}</div>
+        <div id="player-positiony" style="display:none">{user_datas["userPosition"][1]}</div>
 
         
 
