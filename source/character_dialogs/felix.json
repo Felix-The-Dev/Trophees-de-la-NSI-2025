@@ -1,14 +1,14 @@
 {
     "FirstMeet": {
-        "character": {"name":"???" , "frame":4, "text":"Toi là, qui es tu ? Un envahisseur ?!"},
+        "character": {"name":"???" , "frame":4, "text":"Toi là, qui es-tu ? Un envahisseur ?!"},
         "player_choices": {
             "choice 1": {
                 "text": "Non, non, du calme ! Je suis {player_name}, je me promène. Et toi, comment t'appelles-tu  ?",
                 "response": {
-                    "character": {"name":"Félix" , "frame":4, "text":"Bonjour, {player_name}, moi je suis Félix et je suis le maire de ce village élu à la majorité. Qu'est ce que tu fais ici ?"},
+                    "character": {"name":"Félix" , "frame":4, "text":"Bonjour, {player_name}, moi je suis Félix et je suis le maire de ce village élu à la majorité. Qu'est-ce que tu fais ici ?"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "Hmm, il a pas l'air très habité ton village... Vous êtes combien ici ?",
+                            "text": "Hmm, il a pas l'air très habité ce village... Vous êtes combien ici ?",
                             "response": {
                                 "character": {"name":"Félix" , "frame":4, "text":"Juste moi. Un problème ? "},
                                 "player_choices": {
@@ -19,7 +19,7 @@
                                     "choice 2": {
                                         "text": "Je cherche un moyen d'entrer dans le grand labyrinthe, plus au sud...",
                                         "response": {
-                                            "character": {"name":"Félix" , "frame":4, "text":"Je veux bien te PRETER mes cisailles... Attention, ne les perd surtout pas ! "},
+                                            "character": {"name":"Félix" , "frame":4, "text":"Je veux bien te PRÊTER mes cisailles... Attention, ne les perds surtout pas ! "},
                                             "player_choices": {
                                                 "choice 1": {
                                                     "text": "Super ! Merci beaucoup !",
@@ -41,9 +41,9 @@
                                 "character": {"name":"Félix" , "frame":4, "text":"Oui, elle habite après le grand labyrinthe. Mais ça fait bien longtemps qu'il est abandonné et l'accès doit être difficile..."},
                                 "player_choices": {
                                     "choice 1": {
-                                        "text": "Saurais tu comment faire pour passer ?",
+                                        "text": "Saurais-tu comment faire pour passer ?",
                                         "response": {
-                                            "character": {"name":"Félix" , "frame":4, "text":"Je consent à te prêter mes cisailles.. Mais attention, si tu les abîmes, gare à toi !!"},
+                                            "character": {"name":"Félix" , "frame":4, "text":"Je consens à te prêter mes cisailles.. Mais attention, si tu les abîmes, gare à toi !!"},
                                             "player_choices": {
                                                 "choice 1": {
                                                     "text": "Super ! Merci beaucoup !",
@@ -78,7 +78,7 @@
             "choice 1": {
                 "text": "oui ! Mais je ne sais pas comment faire pour passer la grande haie...",
                 "response": {
-                    "character": {"name":"Félix" , "frame":4, "text":"Si tu veux, je peux te prêter mes cisailles.. Mais attention à ne pas les perdres !!!"},
+                    "character": {"name":"Félix" , "frame":4, "text":"Si tu veux, je peux te prêter mes cisailles.. Mais attention à ne pas les perdre !!!"},
                     "player_choices": {
                         "choice 1": {
                             "text": "Merci beaucoup !",

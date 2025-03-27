@@ -10,7 +10,7 @@
                         "choice 1": {
                             "text": "Oh interessant ! Et où puis je la trouver ?",
                             "response": {
-                                "character": {"name":"Platon", "frame":4, "text":"Va vers le nord ou vers le sud. Tu trouveras des sans doute des infos suplementaires en parlant aux habitants du continent !"},
+                                "character": {"name":"Platon", "frame":4, "text":"Va vers le nord ou vers le sud. Tu trouveras sans doute des infos suplémentaires en parlant aux habitants du continent !"},
                                 "player_choices": {
                                     "choice 1": {
                                         "text": "Merci beaucoup",

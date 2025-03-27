@@ -1,6 +1,6 @@
 {
     "FirstMeet": {
-        "character": {"name":"???" , "frame":4, "text":"Oh ! Bonjour ! Ca faisait bien longtemps que je n'avais pas vu de visiteurs ici ! Qui es-tu, voyageur ?"},
+        "character": {"name":"???" , "frame":4, "text":"Oh ! Bonjour ! Ça faisait bien longtemps que je n'avais pas vu de visiteurs ici ! Qui es-tu, voyageur ?"},
         "player_choices": {
             "choice 1": {
                 "text": "Je m'appelle {player_name} et toi ? Qui es-tu ?",
@@ -22,7 +22,7 @@
                         "choice 2": {
                             "text": "Mais, qu'y a-t-il de si précieux à garder ?",
                             "response": {
-                                "character": {"name":"Gustin" , "frame":4, "text":"Je tiens beaucoup à mon chapeau, si quelqu'un me le volait, je ne le pardonnerai jamais !"},
+                                "character": {"name":"Gustin" , "frame":4, "text":"Je tiens beaucoup à mon chapeau, si quelqu'un me le volait, je ne le pardonnerais jamais !"},
                                 "player_choices": {
                                     "choice 1": {
                                         "text": "ok...",
@@ -32,7 +32,7 @@
                             }
                         },
                         "choice 3": {
-                            "text": "Je cherche une certaine Livia Des Fontaines... Sais tu où la trouver ?",
+                            "text": "Je cherche une certaine Livia Des Fontaines... Sais-tu où la trouver ?",
                             "response": {
                                 "character": {"name":"Gustin" , "frame":4, "text":"Mmh, je suis sorti si peu à l'extérieur de ma colline ! Il me semble que la dernière fois que je l'ai vue, elle se trouvait dans le village au nord-est, mais elle a peut être déménagé..."},
                                 "player_choices": {

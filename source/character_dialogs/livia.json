@@ -3,9 +3,9 @@
         "character": {"name":"???" , "frame":4, "text":"Haha tu es arrivé jusque ici !"},
         "player_choices": {
             "choice 1": {
-                "text": "Je m'appelle {player_name}! Tu est Livia Des Fontaines, c'est cela ?",
+                "text": "Je m'appelle {player_name}! Tu es Livia Des Fontaines, c'est cela ?",
                 "response": {
-                    "character": {"name":"Livia Des Fontaines" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Livia, la maîtresse du labyrinthe. Après être partie vivre derrère le labyrinthe, je m'ennuyais beaucoup. Heureusement, j'avais emporté avec moi des quantités de livres d'histoire, d'art ou de science ! Je les ai donc tous lus et mémorisés et maintenant, je suis incollable !. Que dirais tu de te confronter à mes connaissances ?"},
+                    "character": {"name":"Livia Des Fontaines" , "frame":4, "text":"Enchanté, {player_name}, moi je suis Livia, la maîtresse du labyrinthe. Après être partie vivre derrière le labyrinthe, je m'ennuyais beaucoup. Heureusement, j'avais emporté avec moi des quantités de livres d'histoire, d'art ou de sciences ! Je les ai donc tous lus et mémorisés et maintenant, je suis incollable !. Que dirais-tu de te confronter à mes connaissances ?"},
                     "player_choices": {
                         "choice 1": {
                             "text": "Allons y !",

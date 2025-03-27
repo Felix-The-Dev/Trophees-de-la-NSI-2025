@@ -15,7 +15,7 @@
         }
     },
     "OthertMeets": {
-        "character": {"name":"Vous", "frame":0, "text":"Non, impossible de passer... même un concour de regard ne le déplacerai pas !"},
+        "character": {"name":"Vous", "frame":0, "text":"Non, impossible de passer... même un concours de regard ne le déplacerait pas !"},
         "player_choices": {
             "choice 1": {
                 "text": "Je vais retourner explorer",

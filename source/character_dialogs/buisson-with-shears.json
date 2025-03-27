@@ -3,14 +3,13 @@
         "character": {"name":"Vous", "frame":4, "text":"Maintenant que j'ai les cisailles, je vais pouvoir creuser un trou et me frayer un chemin !"},
         "player_choices": {
             "choice 1": {
-                "text": "Tout compte fait, n'abimons pas la flore locale...",
-                "action": "close()"
-                
-            },
-            "choice 2": {
                 "text": "C'est parti !",
                 "action": "destroy(buisson)"
                 
+            },
+            "choice 2": {
+                "text": "Tout compte fait, n'abimons pas la flore locale...",
+                "action": "close()"
             }
         }
     },
@@ -18,13 +17,12 @@
         "character": {"name":"Vous", "frame":4, "text":"J'ai l'air bloqué pourtant si je ne passe pas..."},
         "player_choices": {
             "choice 1": {
-                "text": "Non, j'attendrai l'hiver prochain.",
-                "action": "close()"
+                "text": "A nous deux, satané buisson !",
+                "action": "destroy(buisson)"
             },
             "choice 2": {
-                "text": "A nous deux satané buisson !",
-                "action": "destroy(buisson)"
-                
+                "text": "Non, j'attendrai l'hiver prochain.",
+                "action": "close()"
             }
         }
     }

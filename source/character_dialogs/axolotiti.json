@@ -8,7 +8,7 @@
                     "character": {"name":"Samia Axolotiti", "frame":4, "text":"HAha hihi ! Enchanté, {player_name}, moi je suis Samia Axolotiti, l'esprit de cette forêt. Tu sais que l'eau est très important pour les arbres ? Glouglou Youpi !"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "ahaha super info merciiiii...(qu'est ce qu'elle a avec l'eau ?! )",
+                            "text": "ahaha super info merciiiii...(qu'est-ce qu'elle a avec l'eau ?! )",
                             "action": "close()"
                         },
                         "choice 2": {
@@ -19,16 +19,16 @@
                 }
             },
             "choice 2": {
-                "text": "Sais-tu ou je peux trouver Livia des fontaines ?",
+                "text": "Sais-tu où je peux trouver Livia des fontaines ?",
                 "response": {
-                    "character": {"name":"Samia Axolotiti", "frame":4, "text":"Hihihihi ouiiiiiiii je sais enfinn un peu pas trop enfin on m'a dit que L'EAUUUUUUU c'est ça elle se trouve près de l'eau, ah et aussi à l'ouest !"},
+                    "character": {"name":"Samia Axolotiti", "frame":4, "text":"Hihihihi ouiiiiiiii je sais enfinn un peu pas trop enfin on m'a dit que... L'EAUUUUUUU ! Voila, c'est ça, elle se trouve près de l'eau, ah et aussi à l'est !"},
                     "player_choices": {
                         "choice 1": {
-                            "text": "j'ai pas tout compris mais Merci",
+                            "text": "J'ai pas tout compris mais merci",
                             "action": "close()"
                         },
                         "choice 2": {
-                            "text": "Merci , aurevoir et bonne eau...",
+                            "text": "Merci ! Au revoir et bonne eau...",
                             "action": "close()"
                         }
                     }
@@ -44,7 +44,7 @@
         "character": {"name":"Samia Axolotiti", "frame":4, "text":"hohohoohohoohohoohohoh  ! je bois de l'eau hohohoh?"},
         "player_choices": {
             "choice 1": {
-                "text": "Oulala, elle me parait trop occupée...",
+                "text": "Oulala, elle me paraît trop occupée...",
                 "action": "close()"
             },
             "choice 2": {

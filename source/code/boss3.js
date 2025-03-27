@@ -1,17 +1,9 @@
-﻿// -----------------------------Page d'accueil -----------------------
-
-
-
-
-
-
-
-
-
-
-// ---------------------------------In game ------------------------
+﻿// --------------------------- In game  -----------------------------
 
 class QuestionsManager {
+    /**
+     * Objet permettant de géner les questions
+    */
     constructor() {
         this.availableQuestions = this.getQuestions()
         this.currentLevel = parseInt(document.getElementById("level_num").innerText)

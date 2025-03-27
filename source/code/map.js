@@ -6,6 +6,9 @@ import DialogBox from './mapComponents/dialog_box.js';
 import KeybordManager from './mapComponents/keybord_manager.js';
 
 export class Game extends Phaser.Scene{
+    /**
+     * Scene du jeu représentant la carte
+    */
     constructor()
     {
         super('game')
