@@ -1,0 +1,96 @@
+Ce fichier correspond à la documentation technique du projet. Pour une explication du jeu, se rendre dans README.md
+
+
+############ technologies utilisées ############
+
+Nous avons choisi d'utiliser un serveur python WSGI qui sert les pages de notre jeu. Pour réaliser la page de carte, nous avons utilisé la 
+librairie javascript de game design Phaser.js . Le CSS permet également de définir les styles des pages.
+
+
+
+
+
+############ structuration du code ############
+
+- Le jeu est structurée en 3 pages principales : la page d'accueil, la page de carte et la page du quiz
+- La programmation orientée objet (POO) a été privilégiée lors de la conception de ce jeu. On la retrouve aussi bien dans les composants de la carte
+  que dans l'objet qui gère les questions du test de culture générale. C'est une manière de coder puissante, qui permet une organisation claire et 
+  structurée.
+- Les fonctions/classes sont documentées et des commentaires sont présent un peu partout pour comprendre le code.
+
+
+
+
+
+############ rôle des différents fichiers ############
+Les fichiers de code se situent dans le dossier /sources à la base de l'arborescence du projet. Ils sont organisés de la manière qui suit :
+
+
+-> main.py est le serveur Python de type WSGI, c'est celui qu'il faut exécuter via un interpreteur python tel que spyder pour lancer le jeu
+
+
+
+-> index.py est la toute première page du projet : elle contient un formulaire qui permet d'enregistrer des informations sur le joueur tels que le nom à utiliser lors des dialogues. 
+	Elle utilise le fichier javascript /code/index.js et la feuille de styles /styles/index.css.
+	Lorsque le joueur aura rempli ses informations et cliqué sur bouton Envoyer, la fonction print_datas() est executée. Elle fait apparaitre
+	un popup et affiche lettre par lettre, les informations qu'a rentré le joueur, puis lui demande sur un air de défi si il veut lancer le jeu. 
+	Dans un but humoristique, si le joueur clique sur non, la page fait mine de "crasher" avec plein de fenêtres qui apparaissent de partout et
+	finallement redirique quand même le joueur sur la page de carte map.py et enregistre les données de l'utilisateur dans le fichier json userDatas/users.json 
+	à l'aide de la fonction sendDatas() du fichier code/global.js
+
+
+
+-> map.py est la page de carte du jeu. Elle utilise le ficher de création du jeu phaser associé à la carte code/map.js 
+
+-> code/map.js est le ficher javascript qui crée l'instance de jeu phaser associé à la carte code/map.js. Il utilise les composants de 
+	map du dossier code/mapComponents, les assets situés dans le dossier /assets, les données utilisateurs du fichier /userDatas/users.json
+	et les fichiers de dialogue du dossier /character_dialogs
+
+-> code/mapComponents est le dossier qui répertorie les classes des composants de map.
+	code/mapComponents/player.js correspond à la classe du personnage du joueur
+	code/mapComponents/character.js correspond à la classe des personnages
+	code/mapComponents/dialog_box.js correspond à la classe de la boite de dialogue utilisée pour parler à un personnage
+	code/mapComponents/minimap.js correspond à la classe de la minimap en haut à droite
+	code/mapComponents/keybord_manager.js correspond à la classe qui gère et rassemble les touches de clavier
+	code/mapComponents/key.txt était un prototype de gestion améliorée de chaque touche du clavier
+
+-> /assets est le dossier qui contient les assets utilisés pour le jeu. 
+	/assets/font contient une des polices de texte utilisées
+	/assets/sprites contient les sprites (pixelarts) des personnages de la carte, 
+	/assets/tiles contient le tileset et les données de la carte,
+	/assets/minigames contient les images associées aux questions du questionnaire de culture générale, 
+	/assets/UI contient des éléments pour la boite de dialogue,
+	/assets/prototypes contient les prototypes utilisés pour créer les assets (fichiers pixil, tsx, ...)
+
+-> /userDatas/users.json contient les données enregistrées du joueur
+
+-> /character_dialogs contient les dialogues au format json utilisées pour faire parler tous les personnages
+
+
+
+-> boss3.py est la page d'accueil du minijeu de culture générale (sensé être le troisième dans notre perspective de départ) 
+	qui permet de sélectionner les thèmes pour accéder à des questions du thème choisi
+
+-> boss3 ingame.py est la page en jeu du minijeu de culture générale. Elle fait appel au fichier javascript code/boss3.js 
+	qui définit une classe QuestionsManager permettant de gérer les questions ainsi qu'aux fichiers CSS styles/boss3.css, 
+	styles/fire_work_animation_stylesheet.scss, et fireworks.css (il y a des feux d'artifices lorsqu'on réussit les dix niveaux du questionnaire)
+	et également au fichiers contenant les questions posables du dossier /minigamesDatas/quiz
+
+-> /minigamesDatas/quiz contient les fichiers json des questions posées lors du test de culture générale (quiz) rangées par thème
+
+
+-> minigamesDataProcessing.py est une page à laquelle boss3.py fait appel en post pour enregistrer dans le fichier userDatas/users.json les données
+	importantes concertant les niveaux atteints dans le questionnaire.
+	
+-> source/savePlayerPosition.py est une page à laquelle boss3.py fait appel en post pour enregistrer les données de position sur la map du joueur dans le fichier userDatas/users.json
+
+-> registerPlayer.py est une page à laquelle index.py fait appel en post pour enregistrer les données sur le joueur (nom, age, etc...) dans le fichier userDatas/users.json
+
+-> jsconfig.json sert à définir la norme javascript utilisée. Il est surtout utile pour un bon typage par vs code
+	
+-> Les fichiers boss1-2-4-5.py ne sont pas encore utilisés et devaient accueillir les minijeux des autres personnages (dit "boss") 
+
+-> Le dossier /lib contient un fichier source de phaser
+-> Le dossier /types contient les types utilisés pas phaser et la physique de jeu matter js (utile à vs code)
+-> Le dossier /__pycache__ contient des données d'execution python
+

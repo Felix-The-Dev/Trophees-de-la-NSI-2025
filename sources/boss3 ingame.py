@@ -154,6 +154,7 @@ def app(environ, start_response):
 
         <popup id="winPopup">
             Félicitation ! Vous avez réussi tous les niveaux du thème ! <br> <br>
+            Ce jeu vous a joyeusement été présenté par Samia, Félix, Olivia, Gustin et Platon ! <br> <br>
 
             > Envie de rejouer ? <br>            
             <button id="retry_button" onclick="retry()">Retenter le quiz</button> <br><br>  
