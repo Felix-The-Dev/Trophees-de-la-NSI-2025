@@ -101,6 +101,10 @@ function print_datas() {
                         
                         buttons_do_you_want_to_check = document.getElementById('buttons_do_you_want_to_check')
                         buttons_do_you_want_to_check.style.visibility="visible"
+                        
+                        datas = get_datas();
+                        datas["userFirstChoice"] = false // envoie provisoire des données
+                        sendData(datas, "registerPlayer.py");
 
                     }, 500)
                 })
@@ -161,6 +165,10 @@ function yes_pressed() {
 function no_pressed() {
     document.getElementById("shadow_if_no").style.display = "block"
 
+    datas = get_datas();
+    datas["userFirstChoice"] = false // On ajoute aux données le choix de l'utilisateur (oui ou non vérifier cette note d'intelligence = joueur au jeu)
+    sendData(datas, "registerPlayer.py");
+
     setTimeout(() => {
         
         document.querySelector('body').className = 'background_glitch'
@@ -184,9 +192,6 @@ function no_pressed() {
         setTimeout(() => {
 
 
-            datas = get_datas();
-            datas["userFirstChoice"] = false // On ajoute aux données le choix de l'utilisateur (oui ou non vérifier cette note d'intelligence = joueur au jeu)
-            sendData(datas, "registerPlayer.py");
             window.location.href = "map.py";
 
 

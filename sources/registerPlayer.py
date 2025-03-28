@@ -34,6 +34,7 @@ def app(environ, start_response):
 
     user_datas["gameProgression"] = 1
     user_datas["userPosition"] = [3000, 5600]
+    print("postion changée : ", user_datas["userPosition"])
     user_datas["lastPageOpened"] = "index.py"
     user_datas["bossesDatas"] = {
             "boss1":{

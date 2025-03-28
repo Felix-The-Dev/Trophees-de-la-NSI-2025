@@ -9,17 +9,17 @@
         "userFirstChoice": "true"
     },
     "127.0.0.1": {
-        "userName": "SuperJoueur",
-        "Date": "17/02/2025 15:13 03s",
-        "userAge": "unknown",
+        "userName": "4512",
+        "Date": "28/03/2025 18:42 33s",
+        "userAge": "65",
         "e": "",
-        "userFavoriteColor": "#000000",
-        "userIntelligence": "5",
-        "userFirstChoice": "true",
+        "userFavoriteColor": "#d75656",
+        "userIntelligence": "3",
+        "userFirstChoice": "false",
         "gameProgression": 1,
         "userPosition": [
-            "12308.191502184865",
-            "6318.531261333335"
+            "3000",
+            "5600"
         ],
         "lastPageOpened": "map.py",
         "bossesDatas": {
