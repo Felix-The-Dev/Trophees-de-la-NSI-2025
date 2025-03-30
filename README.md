@@ -17,6 +17,7 @@ Notre projet est un jeu qui permet à la fois de tester sa culture générale su
 - urllib.parse
 - json
 - datetime
+- cgi
 
 
 ## Utilisation
