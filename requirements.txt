@@ -1,7 +1,7 @@
-http.server
-wsgiref.simple_server
+http.server>=0.6
+wsgiref.simple_server>=0.2
 os
 mimetypes
 urllib.parse
-json
+json>=2.0.9
 datetime
