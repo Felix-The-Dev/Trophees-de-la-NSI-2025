@@ -57,8 +57,8 @@ Il est ammené à la page "boss3.py". Là, il peut choisir un thème pour son qu
 
 
 [Commandes secretes] ^^ : 
-- Si le joueur quitter le dialogue alors que le personnage parle, il peut utiliser la touche **échap** pour couper court à la discussion (utile aussi si jamais un bug se produit).
-- Pour courir sur la carte, il est possible d'appuyer sur **CTRL** (contrôle) en même temps que d'avancer. Le joueur peut même aller encore plus vite en maintenant à la fois **SHIFT (majuscule) et CTRL** ! Cela lui permet avec un peu d'effort de tranverse les murs et d'explorer les endroits inaccessibles auparavant.
+- Si le joueur souhaite quitter le dialogue alors que le personnage parle, il peut utiliser la touche **échap** pour couper court à la discussion (utile aussi si jamais un bug se produit).
+- Pour courir sur la carte, il est possible d'appuyer sur **CTRL** (contrôle) en même temps que d'avancer. Le joueur peut même aller encore plus vite en maintenant à la fois **SHIFT (majuscule) et CTRL** ! Cela lui permet avec un peu d'effort de traverser les murs et d'explorer les endroits inaccessibles auparavant.
 - Pour zoomer ou dézoomer sur la minimap, il est possible d'appuyer sur **+ et -**.
 - Pour zoomer ou dézoomer la vue principale, on peut maintenir la touche **CTRL** tout en appuyant sur **+ ou -**.
 
